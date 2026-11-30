@@ -40,7 +40,10 @@ Live site: https://chimileo.github.io/apf-2026-invitation/
   `build.py` swaps the page's Google Fonts links for `fonts/fonts.css` on the public site;
   claude.ai keeps loading them from Google. Re-run `python tools/fetch_fonts.py` only if the
   font families change.
-- `supabase/` has the database setup for the public selfie wall and how to run it.
+- `supabase/` has the database setup for the public selfie wall and how to run it. The live
+  project is `apf-2026-selfies` (ref `ideatzqzxzvycomnvcgr`, Singapore, free plan) in the
+  owner's Supabase organisation; `setup.sql` was run there on 2026-11-30. Only the owner can
+  open its dashboard.
 - `public/og.jpg` is the link-preview picture: a 1200×630 screenshot of the door scene. Retake it
   when the text on the building changes (dates, venue).
 - `public/` is copied to the site as is: `og.jpg` (link-preview picture), `photos.json` and `photos/`.
