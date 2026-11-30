@@ -2,25 +2,27 @@
 <meta charset="utf-8">
 <title>Build the entrance sound</title>
 <!--
-  Builds public/sound/welcome.mp3: the door opening, then a real lingm phrase.
+  Builds public/sound/welcome.mp3: the door opening, then (when LINGM is set) a real lingm phrase.
 
-  1. Download the lingm recording next to this file as lingm-source.mp3 (CC BY 4.0, RTB45):
-       https://cdn.freesound.org/previews/192/192148_2409224-hq.mp3
-     Page: https://freesound.org/people/RTB45/sounds/192148/  ("Thimphu Musical Instrument
-     Market - Bhutan": a merchant playing a lingm at the Thimphu weekly market).
+  1. If there is a lingm recording the organisers may use, put it next to this file as
+     lingm-source.mp3 (any format the browser decodes: mp3, m4a, ogg, wav) and set LINGM below
+     to the seconds to use. Not RTB45's "Thimphu Musical Instrument Market" on Freesound: it is
+     tagged lingm but the instrument is a jaling.
   2. Serve this folder with a server that accepts POST /save?name=… and open this page; or
      open it any way you like and use the "Download WAV" link it shows.
   3. Convert the WAV to MP3 (python tools/wav_to_mp3.py entrance.wav public/sound/welcome.mp3).
 
-  Everything except the flute is synthesised here. Sounds are kept in the range phone
+  The door sounds are synthesised here. Sounds are kept in the range phone
   speakers can play (roughly above 400 Hz) and the mix is levelled loud, because a phone
   speaker barely reproduces low thuds or low notes.
 -->
 <body style="font:14px system-ui;margin:24px">
 <p id="status">Rendering…</p>
 <script>
-const SR = 44100, LENGTH = 9.6;
-const LINGM = { file: 'lingm-source.mp3', from: 31.2, to: 38.4, at: 1.85 };   // the phrase used
+// The lingm phrase: e.g. { file: 'lingm-source.mp3', from: 12.0, to: 19.0, at: 1.85 } plays
+// seconds 12-19 of the recording, starting 1.85 s into the entrance. null = door sounds only.
+const LINGM = null;
+const SR = 44100, LENGTH = LINGM ? LINGM.at + (LINGM.to - LINGM.from) + 0.5 : 4.6;
 
 function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function noise(c, secs, seed){ const r = rng(seed), len = Math.max(1, Math.floor(c.sampleRate * secs)), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; return b; }
@@ -120,7 +122,7 @@ function wav(buffer){
   creak(c, bus, 0.72, 2.2, 57);
   air(c, bus, 0.7, 2.4);
   bell(c, bus, 1.05);
-  await lingm(c, bus);
+  if (LINGM) await lingm(c, bus);
   const out = await c.startRendering(), x = out.getChannelData(0);
   let peak = 0, sum = 0; for (const v of x){ peak = Math.max(peak, Math.abs(v)); sum += v * v; }
   const k = 0.89 / peak; for (let i = 0; i < x.length; i++) x[i] *= k;     // peak at -1 dBFS

@@ -679,9 +679,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <div>
         <p class="dz" lang="dz">བཀྲ་ཤིས་བདེ་ལེགས།</p>
         <h2>We look forward to welcoming you in Phuentsholing.</h2>
-        <p>Hosted by <span data-bind="hostShort">OCASC</span> · <span data-bind="venueName">Tashi Namgay Grand</span>, Phuentsholing</p>
-        <p class="foot-credit">Flute: lingm recorded in Thimphu by <a href="https://freesound.org/people/RTB45/sounds/192148/" target="_blank" rel="noopener">RTB45</a>, CC BY 4.0</p>
-      </div>
+        <p>Hosted by <span data-bind="hostShort">OCASC</span> · <span data-bind="venueName">Tashi Namgay Grand</span>, Phuentsholing</p>      </div>
       <button type="button" class="btn on-panel" id="replay">See the entrance again</button>
     </div>
   </footer>
@@ -852,8 +850,8 @@ const CAN_SHARE_FILES = (() => {
 })();
 
 /* ---------------- sound: one recorded file, played by the media player ----------------
-   sound/welcome.mp3 is the door opening followed by a real lingm phrase recorded in Thimphu
-   (built with tools/entrance-sound.html). An <audio> element plays at media volume and even
+   sound/welcome.mp3 is the door opening, built with tools/entrance-sound.html (which can add
+   a real lingm phrase once there is a recording). An <audio> element plays at media volume and even
    with an iPhone's silent switch on, which generated web audio did not reliably do. */
 const Sound = (() => {
   const audio = $('#welcomeSound');
