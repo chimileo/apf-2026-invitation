@@ -94,6 +94,15 @@ width (375 px) before asking for review.
     never a service_role or secret key.
   - On iPhones, Save shows the picture to press and hold (downloads would land in Files),
     and Share is labelled "Save or share".
+  - Every photo on the wall (and every Forum photo) opens in a viewer with Save / Share, so
+    guests can keep anyone's photo, not just their own. Right after posting, the status line
+    offers "Remove it"; later, "Remove" sits under the guest's own photos (same browser only,
+    because the removal token lives in that browser's storage).
+  - A floating "Add a selfie" button opens the phone's camera/gallery picker from anywhere;
+    it hides while the selfie section or footer is on screen.
+- The door scene greets a visitor once per device (`apf26-entered` in localStorage). After
+  that, and for links ending in `#agenda`, `#venue`, `#pictures` or `#selfies`, the invitation
+  opens directly. The footer button replays the door.
   - Forum photos come from `photos.json`.
   Test that changes work in public mode and do not break the claude.ai code paths.
 - Older browsers (no container query units or `color-mix`, roughly pre-2022 phones) skip the

@@ -371,6 +371,15 @@ dialog{overflow:auto;overscroll-behavior:contain}
 #lightbox svg{display:block;width:100%;height:auto;max-height:calc(100vh - 170px)}
 #lightbox .x{color:#bbb}
 .lb-cap{margin:0;font:italic 400 16px/1.45 var(--f-prose);color:#d9d6cc}
+#lightbox img{-webkit-touch-callout:default}
+.lb-actions{display:flex;flex-wrap:wrap;gap:8px}
+.lb-actions .lb-ghost{background:transparent;color:#f1efe8;border-color:rgba(255,255,255,.35)}
+.lb-note{margin:0;font-size:14px;color:#c9c6bd}
+.lb-note:empty{display:none}
+.fab{position:fixed;z-index:8;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;background:var(--kemar-bg);color:#fff6ec;font:600 14px/1 var(--f-ui);letter-spacing:.03em;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s ease,transform .25s ease}
+.fab svg{width:18px;height:18px}
+.fab.is-away{opacity:0;transform:translateY(12px);pointer-events:none}
+.shot-mine{color:var(--kemar-text)}
 .lb-cap b{font:400 18px/1.3 var(--f-display);font-style:normal;display:block;color:#fff}
 
 @media (prefers-reduced-motion: reduce){
@@ -662,6 +671,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <button type="button" class="btn on-panel" id="replay">Close the door and enter again</button>
     </div>
   </footer>
+  <button type="button" class="fab" id="fabSelfie"><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Add a selfie</span></button>
 </div>
 
 <dialog id="composer" aria-labelledby="compTitle">
@@ -682,6 +692,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <input id="compCaption" maxlength="100" autocomplete="off" placeholder="Group 3 after the field visit">
     </div>
     <label class="check" id="compConsentField" hidden><input type="checkbox" id="compConsent"><span>Everyone in this photo is happy for it to appear on the Forum page, which anyone with the invitation link can see.</span></label>
+    <p class="comp-hint" id="compRemoveNote" hidden>Posted by mistake? Tap Remove under your photo on the wall, from this same phone or computer.</p>
     <p class="comp-status" id="compStatus" role="status"></p>
     <div class="comp-actions">
       <button type="button" class="btn ghost" id="compSave" hidden>Save framed photo</button>
@@ -696,6 +707,11 @@ dialog{overflow:auto;overscroll-behavior:contain}
     <div class="dlg-head"><span></span><button type="button" class="x" id="lbClose" aria-label="Close">×</button></div>
     <div id="lbBody"></div>
     <p class="lb-cap" id="lbCap"></p>
+    <div class="lb-actions" id="lbActions" hidden>
+      <button type="button" class="btn" id="lbShare" hidden>Share</button>
+      <button type="button" class="btn lb-ghost" id="lbSave">Save to phone</button>
+    </div>
+    <p class="lb-note" id="lbNote" role="status"></p>
   </div>
 </dialog>
 
@@ -812,6 +828,15 @@ if (!(window.claude && typeof window.claude.use === 'function')) $('#calIcs').hi
 const MODERN = !!(window.CSS && CSS.supports && CSS.supports('width', '1cqw') && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)'));
 if (!MODERN) document.documentElement.classList.add('legacy');
 const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Snapchat|MicroMessenger|; wv\)/.test(navigator.userAgent);
+const IN_VIEWER = !!(window.claude && typeof window.claude.use === 'function');
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Web Share with files: the phone's share sheet (WhatsApp, Save Image, …). Not inside claude.ai.
+const CAN_SHARE_FILES = (() => {
+  if (IN_VIEWER || !navigator.canShare) return false;
+  try { return navigator.canShare({ files: [new File([new Blob(['x'], { type:'image/jpeg' })], 'x.jpg', { type:'image/jpeg' })] }); } catch (e) { return false; }
+})();
+// Remembered per device, so the door only greets a visitor the first time.
+const ENTERED_KEY = 'apf26-entered';
 
 /* ---------------- sound (synthesised, no files) ---------------- */
 const Sound = (() => {
@@ -995,7 +1020,7 @@ const Entrance = (() => {
     requestAnimationFrame(() => { try { door.focus({ preventScroll: true }); } catch (e) {} });
   }
   function finish(target, animate){
-    clear(); state = 'open'; entered = true;
+    clear(); state = 'open'; entered = true; store.set(ENTERED_KEY, '1');
     ent.hidden = true; lock(false); site.removeAttribute('inert'); Sky.stop();
     const sec = target && document.getElementById(target);
     if (sec) sec.scrollIntoView(); else window.scrollTo(0, 0);
@@ -1201,14 +1226,61 @@ const POSTCARDS = [
 /* ---------------- lightbox ---------------- */
 const Lightbox = (() => {
   const dlg = $('#lightbox'), body = $('#lbBody'), cap = $('#lbCap');
+  const actions = $('#lbActions'), saveBtn = $('#lbSave'), shareBtn = $('#lbShare'), note = $('#lbNote');
   const openDlg = () => { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); };
   const close = () => { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); };
   $('#lbClose').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   function setCap(title, text){ cap.replaceChildren(); if (title) cap.append(el('b', { text:title })); if (text) cap.append(text); }
+  // The photo being shown, fetched in advance so Share can open straight from the tap.
+  let current = null;
+  async function prepare(src, name){
+    const mine = current = { src, name, blob: null, file: null };
+    try {
+      const r = await fetch(src, { cache: 'force-cache' }); if (!r.ok) throw new Error(String(r.status));
+      const blob = await r.blob(); if (mine !== current) return;
+      mine.blob = blob; mine.file = new File([blob], name, { type: blob.type || 'image/jpeg' });
+      if (CAN_SHARE_FILES){ try { shareBtn.hidden = !navigator.canShare({ files: [mine.file] }); } catch (e) {} }
+    } catch (e) { /* Save falls back to opening the photo on its own */ }
+  }
+  shareBtn.addEventListener('click', async () => {
+    if (!current || !current.file) return;
+    try { await navigator.share({ files: [current.file], title: 'Annual Planning Forum 2026' }); note.textContent = ''; }
+    catch (e) { if (!e || e.name !== 'AbortError') note.textContent = IS_IOS ? 'Sharing did not work here. Press and hold the photo, then tap Save to Photos.' : 'Sharing did not work here. Tap Save to phone instead.'; }
+  });
+  saveBtn.addEventListener('click', async () => {
+    if (!current) return;
+    if (IN_VIEWER){
+      if (Caps.downloads && current.blob){
+        try { await Caps.downloads.save({ filename: current.name, data: current.blob }); note.textContent = 'Saved.'; }
+        catch (e) { note.textContent = e && e.code === 'declined' ? '' : 'Saving is not available here.'; }
+      } else note.textContent = 'Saving is not available here.';
+      return;
+    }
+    if (IS_IOS){ note.textContent = 'Press and hold the photo, then tap Save to Photos.'; return; }
+    if (current.blob){
+      const href = URL.createObjectURL(current.blob), a = el('a', { href, download: current.name });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(href), 60000);
+      note.textContent = 'Saved to your downloads.';
+    } else {
+      const a = el('a', { href: current.src, target: '_blank', rel: 'noopener' }); document.body.append(a); a.click(); a.remove();
+      note.textContent = 'The photo opened in a new tab. Save it from there.';
+    }
+  });
   return {
-    openSvg(svg, title, text){ body.innerHTML = svg; setCap(title, text); openDlg(); },
-    openImg(src, alt, title, text){ const im = el('img', { src, alt: alt || '' }); body.replaceChildren(im); setCap(title, text); openDlg(); },
+    openSvg(svg, title, text){ current = null; actions.hidden = true; note.textContent = ''; body.innerHTML = svg; setCap(title, text); openDlg(); },
+    // saveName: offer Save/Share for this photo (selfies and Forum photos).
+    openImg(src, alt, title, text, saveName){
+      const im = el('img', { src, alt: alt || '' }); body.replaceChildren(im); setCap(title, text); note.textContent = '';
+      const iosWeb = IS_IOS && !IN_VIEWER;
+      actions.hidden = !saveName; shareBtn.hidden = true;
+      shareBtn.textContent = iosWeb ? 'Save or share' : 'Share';
+      saveBtn.hidden = iosWeb && CAN_SHARE_FILES;
+      saveBtn.textContent = iosWeb ? 'Save to Photos' : 'Save to phone';
+      if (saveName) prepare(src, saveName); else current = null;
+      if (saveName && iosWeb) note.textContent = 'To keep it, press and hold the photo, then tap Save to Photos' + (CAN_SHARE_FILES ? ', or tap Save or share.' : '.');
+      openDlg();
+    },
   };
 })();
 
@@ -1308,7 +1380,7 @@ async function renderWall(){
   grid.replaceChildren(...list.map(item => {
     const name = (names[item.uid] && names[item.uid].name) || (item.uid === Caps.uid ? 'You' : 'A participant');
     const view = el('button', { type:'button', class:'view', 'aria-label':'View larger' }, imgOrPlaceholder(blobUrl(item.a), 'Selfie posted by ' + name));
-    view.addEventListener('click', () => Lightbox.openImg(blobUrl(item.a), 'Selfie posted by ' + name, item.c || 'Forum selfie', name + ' · ' + fmtDay(item.t)));
+    view.addEventListener('click', () => Lightbox.openImg(blobUrl(item.a), 'Selfie posted by ' + name, item.c || 'Forum selfie', name + ' · ' + fmtDay(item.t), 'APF-2026-selfie.jpg'));
     const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ item.c ? el('span', { class:'shot-cap', text:item.c }) : null, el('span', { class:'shot-by', text: name + ' · ' + fmtDay(item.t) }) ]) ]);
     if (Caps.db && (item.uid === Caps.uid || Caps.canEdit)) confirmRemove(fig, () => removeShot(item));
     return fig;
@@ -1328,7 +1400,7 @@ function renderGallery(){
   grid.replaceChildren(...galleryDocs.map(p => {
     const src = p.src || blobUrl(p.a);
     const view = el('button', { type:'button', class:'view', 'aria-label':'View larger' }, imgOrPlaceholder(src, p.c || 'Forum photo'));
-    view.addEventListener('click', () => Lightbox.openImg(src, p.c || 'Forum photo', p.c || 'Forum photo', p.t ? fmtDay(p.t) : ''));
+    view.addEventListener('click', () => Lightbox.openImg(src, p.c || 'Forum photo', p.c || 'Forum photo', p.t ? fmtDay(p.t) : '', 'APF-2026-photo.jpg'));
     const fig = el('figure', { class:'photo' }, view);
     if (p.id && Caps.canEdit && Caps.db) confirmRemove(fig, async () => { await retryOnce(() => Caps.db.doc('gallery/' + p.id).delete()); if (Caps.assets) Caps.assets.delete(p.a).catch(() => {}); });
     return fig;
@@ -1439,11 +1511,11 @@ const PublicWall = (() => {
     $('#wall').hidden = false;
     $('#wall').replaceChildren(...items.map(it => {
       const caption = typeof it.caption === 'string' ? it.caption.slice(0, 100) : '';
-      const when = 'Posted ' + fmtDay(Date.parse(it.created_at));
-      const view = el('button', { type:'button', class:'view', 'aria-label':'View larger' },
+      const own = !!mine[it.id], when = (own ? 'Your photo · ' : '') + 'Posted ' + fmtDay(Date.parse(it.created_at));
+      const view = el('button', { type:'button', class:'view', 'aria-label':'View larger, save or share' },
         imgOrPlaceholder(imgUrl(it.thumb_path), caption ? 'Forum selfie: ' + caption : 'Forum selfie', 'This photo could not be loaded.'));
-      view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when));
-      const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ caption ? el('span', { class:'shot-cap', text: caption }) : null, el('span', { class:'shot-by', text: when }) ]) ]);
+      view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when, 'APF-2026-selfie.jpg'));
+      const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ caption ? el('span', { class:'shot-cap', text: caption }) : null, el('span', { class:'shot-by' + (own ? ' shot-mine' : ''), text: when }) ]) ]);
       if (mine[it.id]) confirmRemove(fig, () => remove(it.id));
       return fig;
     }));
@@ -1470,6 +1542,7 @@ const PublicWall = (() => {
     if (!r.ok){ let msg = ''; try { msg = (await r.json()).message || ''; } catch (e) {} throw { code: /too many/i.test(msg) ? 'rate_limited' : 'insert', status: r.status }; }
     const m = tokens(); m[id] = token; setTokens(m);
     await refresh();
+    return id;
   }
   async function remove(id){
     const token = tokens()[id]; if (!token) return;
@@ -1484,18 +1557,31 @@ const PublicWall = (() => {
     setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 45000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && loaded) refresh(); });
   }
-  return { on, start, post, note: () => note };
+  return { on, start, post, remove, note: () => note };
 })();
 
 /* ---------------- selfie composer ---------------- */
 (function composer(){
   const dlg = $('#composer'), canvas = $('#compCanvas'), still = $('#compImg'), status = $('#compStatus'), hint = $('#compHint');
   const postBtn = $('#compPost'), saveBtn = $('#compSave'), shareBtn = $('#compShare'), cap = $('#compCaption'), zoom = $('#compZoom'), consent = $('#compConsent');
-  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const canShareFiles = (() => {
-    if (Caps.inViewer || !navigator.canShare) return false;
-    try { return navigator.canShare({ files: [new File([new Blob(['x'], { type:'image/jpeg' })], 'x.jpg', { type:'image/jpeg' })] }); } catch (e) { return false; }
-  })();
+  const isIOS = IS_IOS, canShareFiles = CAN_SHARE_FILES;
+  // After posting: confirm, and offer an immediate undo in case it was a mistake.
+  function posted(id){
+    const s = $('#wallState');
+    s.replaceChildren('Your selfie is on the wall. ');
+    if (id){
+      const undo = el('button', { type:'button', class:'link-btn', text:'Remove it' });
+      undo.addEventListener('click', async () => {
+        undo.disabled = true;
+        try { await PublicWall.remove(id); s.textContent = 'Your selfie was removed from the wall.'; }
+        catch (e) { s.textContent = 'It could not be removed just now. Tap Remove under your photo to try again.'; }
+      });
+      s.append(undo);
+    }
+    $('#selfies').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    const shown = s.textContent;
+    setTimeout(() => { if (s.textContent === shown) updateWallState(); }, 20000);
+  }
   const target = () => Caps.inViewer ? (canPost() ? 'claude' : null) : (PublicWall.on ? 'public' : null);
   let photo = null, view = null, busy = false, raf = 0, drag = null;
 
@@ -1544,6 +1630,7 @@ const PublicWall = (() => {
     cap.value = ''; consent.checked = false; status.textContent = '';
     $('#compCaptionField').hidden = !t;
     $('#compConsentField').hidden = t !== 'public';
+    $('#compRemoveNote').hidden = !t;
     postBtn.hidden = !t; postBtn.disabled = t === 'public'; postBtn.textContent = 'Post to the wall';
     shareBtn.hidden = !canShareFiles; shareBtn.textContent = isIOS ? 'Save or share' : 'Share photo';
     saveBtn.hidden = Caps.inViewer ? !Caps.downloads : (isIOS && canShareFiles);
@@ -1593,9 +1680,10 @@ const PublicWall = (() => {
       const caption = cap.value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 100);
       const sized = (w, h, q) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0, w, h); return toBlob(c, q); };
       const full = await sized(864, 1080, 0.86); if (!full) throw { code:'prep' };
+      let postedId = null;
       if (t === 'public'){
         const thumb = await sized(432, 540, 0.8); if (!thumb) throw { code:'prep' };
-        await PublicWall.post(full, thumb, caption);
+        postedId = await PublicWall.post(full, thumb, caption);
       } else {
         const mine = selfieDocs.find(d => d.uid === Caps.uid), shots = mine ? mine.shots.filter(s => s && okId(s.a)) : [];
         if (shots.length >= 12) throw { code:'limit' };
@@ -1604,8 +1692,7 @@ const PublicWall = (() => {
         await retryOnce(() => Caps.db.doc('selfies/' + Caps.uid).set({ shots: next, t: Date.now() }));
       }
       close();
-      $('#wallState').textContent = 'Your selfie is on the wall.';
-      setTimeout(() => { if ($('#wallState').textContent === 'Your selfie is on the wall.') updateWallState(); }, 5000);
+      posted(postedId);
     } catch (e) {
       status.textContent = e && e.code === 'limit' ? 'You have posted 12 selfies, the most each person can have on the wall. Remove one to add another.' : errText(e);
       postBtn.disabled = false; postBtn.textContent = 'Post to the wall';
@@ -1635,6 +1722,21 @@ const PublicWall = (() => {
   });
 })();
 
+/* ---------------- quick "Add a selfie" button ----------------
+   Opens the phone's picker (camera or gallery) from anywhere on the page; steps aside
+   while the selfie section or the footer is on screen. */
+(function fab(){
+  const btn = $('#fabSelfie');
+  btn.addEventListener('click', () => $('#selfieFile').click());
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  const io = new IntersectionObserver(ents => {
+    ents.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    btn.classList.toggle('is-away', seen.size > 0);
+  }, { threshold: 0.15 });
+  io.observe($('#selfies')); io.observe($('.foot'));
+})();
+
 /* ---------------- nav highlight ---------------- */
 (function nav(){
   const links = $$('.nav a'), ids = links.map(a => a.getAttribute('href').slice(1));
@@ -1647,7 +1749,7 @@ const PublicWall = (() => {
 const SECTIONS = ['invitation', 'agenda', 'venue', 'pictures', 'selfies'];
 function boot(data){
   const h = (location.hash || '').slice(1);
-  if (!MODERN) Entrance.finish(SECTIONS.includes(h) && h !== 'invitation' ? h : null, false);
+  if (!MODERN || store.get(ENTERED_KEY) === '1') Entrance.finish(SECTIONS.includes(h) && h !== 'invitation' ? h : null, false);
   else if (data && data.entered) Entrance.finish(SECTIONS.includes(h) ? h : null, false);
   else if (SECTIONS.includes(h) && h !== 'invitation') Entrance.finish(h, false);
   else Entrance.show();
