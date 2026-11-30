@@ -118,7 +118,12 @@ button{font:inherit}
 .d-welcome{font:400 3.2cqw/1 var(--f-display);letter-spacing:.24em;text-transform:uppercase}
 .leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;display:block;
   box-shadow:inset 0 0 0 .5cqw #4d120c,inset 0 0 0 .85cqw #d4a03a,inset 0 0 3cqw rgba(0,0,0,.38);
-  transition:transform 2.1s cubic-bezier(.45,.05,.2,1) .28s,filter 2.1s ease .28s;will-change:transform}
+  transition:transform 2.1s cubic-bezier(.45,.05,.2,1) .62s,filter 2.1s ease .62s;will-change:transform}
+.f-khadar{position:absolute;left:-3cqw;top:-1.4cqw;width:calc(100% + 6cqw);height:58%;z-index:4;pointer-events:none;overflow:visible;
+  filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.35));transform-origin:50% 0;
+  transition:transform .7s cubic-bezier(.55,0,.25,1),opacity .45s ease .2s;animation:khadarSway 5s ease-in-out infinite alternate}
+@keyframes khadarSway{from{transform:skewX(-.8deg)}to{transform:skewX(.8deg)}}
+.is-opening .f-khadar{animation:none;transform:translateY(-60%) scaleY(.3);opacity:0}
 .leaf.l{left:0;transform-origin:0 50%;background:linear-gradient(90deg,#7e1b13,#a72b1d 30%,#b13322 60%,#9a261b)}
 .leaf.r{right:0;transform-origin:100% 50%;background:linear-gradient(270deg,#7e1b13,#a72b1d 30%,#b13322 60%,#9a261b)}
 .is-opening .leaf.l{transform:rotateY(80deg);filter:brightness(.5)}
@@ -298,9 +303,10 @@ section{scroll-margin-top:84px}
 .pc{margin:0;display:grid;gap:12px;min-width:0}
 .pc-frame{background:#fbf9f3;padding:9px;border:1px solid #e2ddcf;box-shadow:var(--shadow);transition:transform .35s ease;cursor:zoom-in;display:block;width:100%;border-radius:0}
 .pc-frame:hover{transform:translateY(-3px) rotate(-.6deg)}
-.pc-frame svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.pc-frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pc-credit{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-decoration:none}
+.pc-credit:hover{text-decoration:underline}
 .pc figcaption b{display:block;font:400 18px/1.25 var(--f-display)}
-.pc figcaption span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .sub-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
 .sub-head h3{font-family:var(--f-display);font-size:1.6rem;margin:0}
 .sub-head p{margin:4px 0 0;color:var(--muted);font-size:15px}
@@ -425,7 +431,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
 <div id="entrance" class="entrance">
   <canvas id="sky" class="sky" aria-hidden="true"></canvas>
   <div class="ent-top">
-    <a href="#invitation" class="ent-skip" id="skipEntrance">Skip entrance</a>
+    <a href="#invitation" class="ent-skip" id="skipEntrance">Skip</a>
     <button type="button" class="ent-sound" id="soundToggle" aria-pressed="true">
       <svg aria-hidden="true"><use href="#i-sound"/></svg><span>Sound on</span>
     </button>
@@ -477,11 +483,31 @@ dialog{overflow:auto;overscroll-behavior:contain}
           </span>
           <span class="d-glint" aria-hidden="true"></span>
         </button>
+        <!-- White khadar: the scarf of welcome, draped across the doors. It lifts away as they open. -->
+        <svg class="f-khadar" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="khSilk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#f1ece0"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#e4dcc8"/>
+            </linearGradient>
+            <pattern id="khWeave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 3.5H7M3.5 0V7" stroke="#d6cbb2" stroke-width=".5" opacity=".6"/>
+            </pattern>
+          </defs>
+          <g stroke="rgba(110,90,60,.28)" stroke-width=".6">
+            <path d="M3 6Q10 3 18 6L20 103Q12 106 5 103Z" fill="url(#khSilk)"/>
+            <path d="M182 6Q190 3 197 6L195 103Q188 106 180 103Z" fill="url(#khSilk)"/>
+            <path d="M5 5C52 56 148 56 195 5L195 20C148 76 52 76 5 20Z" fill="url(#khSilk)"/>
+            <path d="M5 5C52 56 148 56 195 5L195 20C148 76 52 76 5 20Z" fill="url(#khWeave)" stroke="none"/>
+          </g>
+          <g stroke="#efe9da" stroke-width=".9" stroke-linecap="round">
+            <path d="M6 104v9M9 104v11M12 104v9M15 104v11M18 104v9M182 104v9M185 104v11M188 104v9M191 104v11M194 104v9"/>
+          </g>
+        </svg>
       </div>
       <div class="f-steps" aria-hidden="true"></div>
       <div class="f-spill" aria-hidden="true"></div>
     </div>
-    <p class="ent-hint"><span class="hint-dot" aria-hidden="true"></span>Tap the door to open your invitation</p>
+    <p class="ent-hint"><span class="hint-dot" aria-hidden="true"></span>Tap the door to enter</p>
   </div>
   <div class="ent-flash" aria-hidden="true"></div>
 </div>
@@ -516,14 +542,13 @@ dialog{overflow:auto;overscroll-behavior:contain}
           <h1 id="heroTitle" tabindex="-1">Annual Planning Forum <span>2026</span></h1>
           <p class="for">for Planning Officers</p>
           <p class="theme-line">“Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”</p>
-          <p class="when">from Sunday, 13 December to Tuesday, 15 December 2026<br>in Phuentsholing, Chhukha Dzongkhag</p>
-          <p class="purpose">Over three days, Planning Officers from across government will take stock of where we stand at the mid-point of the 13th Five Year Plan, look at the tools we need to deliver it, and name the bottlenecks to clear in its second half.</p>
+          <p class="when">13–15 December 2026<br>Tashi Namgay Grand, Phuentsholing</p>
           <p class="sign">With warm regards,<span data-bind="host">Office of Cabinet Affairs and Strategic Coordination</span></p>
         </article>
 
         <aside class="details" aria-label="Event details">
           <div class="datebox">
-            <span class="d-label">Save the dates</span>
+            <span class="d-label">Dates</span>
             <span class="d-num">13–15</span>
             <span class="d-month">December 2026</span>
             <ol class="weekdays" id="weekdays">
@@ -533,12 +558,11 @@ dialog{overflow:auto;overscroll-behavior:contain}
             </ol>
           </div>
           <dl class="facts">
-            <div><dt>Place</dt><dd>Phuentsholing, Chhukha Dzongkhag</dd></div>
-            <div><dt>Venue</dt><dd data-bind="venueName">Tashi Namgay Grand</dd></div>
-            <div><dt>Host</dt><dd data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</dd></div>
-            <div><dt>Registration</dt><dd>Sunday 13 December, from 09:00</dd></div>
-            <div><dt>Dress</dt><dd>National dress, with kabney or rachu for the opening and closing ceremonies</dd></div>
-            <div><dt>R.S.V.P.</dt><dd>Kindly confirm your participation with <span data-bind="hostShort">OCASC</span>.</dd></div>
+            <div><dt>Venue</dt><dd><span data-bind="venueName">Tashi Namgay Grand</span>, Phuentsholing</dd></div>
+            <div><dt>Host</dt><dd data-bind="hostShort">OCASC</dd></div>
+            <div><dt>Registration</dt><dd>Sun 13 Dec, 09:00</dd></div>
+            <div><dt>Dress</dt><dd>National dress</dd></div>
+            <div><dt>R.S.V.P.</dt><dd>Please confirm with <span data-bind="hostShort">OCASC</span></dd></div>
           </dl>
           <div>
             <div class="countdown" id="countdown" aria-label="Time until the opening">
@@ -546,12 +570,12 @@ dialog{overflow:auto;overscroll-behavior:contain}
               <div class="cd-cell"><b id="cdH">–</b><span>Hours</span></div>
               <div class="cd-cell"><b id="cdM">–</b><span>Minutes</span></div>
             </div>
-            <p class="cd-msg" id="cdMsg">until registration opens in Phuentsholing</p>
+            <p class="cd-msg" id="cdMsg">to go</p>
           </div>
           <div class="cal">
-            <a class="btn on-panel" id="calGoogle" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Add to Google Calendar</a>
-            <a class="btn on-panel" id="calIcs" href="apf-2026.ics" hidden><svg aria-hidden="true"><use href="#i-cal"/></svg>Apple or Outlook calendar</a>
-            <a class="btn on-panel" id="calOutlook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Outlook on the web</a>
+            <a class="btn on-panel" id="calGoogle" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Google Calendar</a>
+            <a class="btn on-panel" id="calIcs" href="apf-2026.ics" hidden><svg aria-hidden="true"><use href="#i-cal"/></svg>Apple / Outlook</a>
+            <a class="btn on-panel" id="calOutlook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Outlook</a>
           </div>
         </aside>
       </div>
@@ -561,9 +585,8 @@ dialog{overflow:auto;overscroll-behavior:contain}
     <section id="agenda" class="band band-alt">
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow">Programme</p>
           <h2>Agenda</h2>
-          <p class="sec-lede">Three days around one question: how planners carry the 13th Five Year Plan through its second half. This is a draft programme and timings may change.</p>
+          <p class="sec-lede">Draft programme. Timings may change.</p>
         </header>
         <div class="days" id="dayTabs" role="tablist" aria-label="Forum days"></div>
         <div id="dayPanel" role="tabpanel"></div>
@@ -574,28 +597,24 @@ dialog{overflow:auto;overscroll-behavior:contain}
     <section id="venue" class="band">
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow">Getting there</p>
           <h2>Venue</h2>
-          <p class="sec-lede">Phuentsholing is the gateway town on Bhutan's southern border, where the highway from Thimphu comes down from the hills to meet the plains.</p>
         </header>
         <div class="venue-grid">
           <figure class="map-card">
             <svg id="routeMap" viewBox="0 0 300 430" role="img" aria-label="Route from Thimphu to Phuentsholing via Chuzom, Chhukha, Gedu and Kharbandi"></svg>
-            <figcaption>Thimphu to Phuentsholing: about 170 km by road, usually 5 to 6 hours. Schematic, not to scale.</figcaption>
+            <figcaption>Thimphu to Phuentsholing: about 170 km, 5–6 hours by road</figcaption>
           </figure>
           <div class="venue-card">
-            <p class="eyebrow">Forum venue</p>
             <h3 data-bind="venueName">Tashi Namgay Grand</h3>
             <p class="venue-addr" data-bind="venueAddress">Phuentsholing, Chhukha Dzongkhag</p>
             <div class="venue-actions">
               <a class="btn" id="mapLink" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>
             </div>
             <dl class="info">
-              <div><dt>December weather</dt><dd>Mild and mostly dry. Expect warm afternoons around 22 °C and cool evenings around 12 °C.</dd></div>
-              <div><dt>By road</dt><dd>From Thimphu, the highway runs through Chuzom, Chhukha and Gedu. Plan to arrive on Saturday 12 December.</dd></div>
-              <div><dt>Accommodation</dt><dd>Details will be shared with confirmed participants.</dd></div>
-              <div><dt>Dress</dt><dd>National dress throughout, with kabney or rachu for the opening and closing ceremonies.</dd></div>
-              <div><dt>Bring</dt><dd>A laptop, your agency's latest plan progress figures, and a light jacket for the evenings.</dd></div>
+              <div><dt>Weather</dt><dd>About 22 °C by day, 12 °C at night</dd></div>
+              <div><dt>Arrival</dt><dd>By Saturday 12 December</dd></div>
+              <div><dt>Accommodation</dt><dd>To be shared with participants</dd></div>
+              <div><dt>Bring</dt><dd>Laptop and a light jacket</dd></div>
             </dl>
           </div>
         </div>
@@ -606,16 +625,13 @@ dialog{overflow:auto;overscroll-behavior:contain}
     <section id="pictures" class="band band-alt">
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow">Pictures</p>
-          <h2>Phuentsholing in postcards</h2>
-          <p class="sec-lede">A few places worth an evening walk during the Forum week. These are illustrations; photographs from the Forum will join them below.</p>
+          <h2>Phuentsholing</h2>
         </header>
         <div class="cards" id="postcards"></div>
 
         <div class="sub-head">
           <div>
             <h3>Forum photos</h3>
-            <p>Official photographs from each day of the Forum.</p>
           </div>
           <div>
             <button type="button" class="btn" id="galleryAdd" hidden><svg aria-hidden="true"><use href="#i-up"/></svg>Add forum photos</button>
@@ -625,8 +641,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
         <p class="status" id="galleryStatus" role="status"></p>
         <div class="photos" id="photos"></div>
         <div class="empty" id="photosEmpty">
-          <strong>Photographs will appear here during the Forum week.</strong>
-          <span>The organisers will add pictures from each day.</span>
+          <strong>Photos coming soon</strong>
         </div>
       </div>
     </section>
@@ -636,9 +651,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <div class="wrap">
         <header class="sec-head split">
           <div>
-            <p class="eyebrow">Selfie wall</p>
-            <h2>Moments from the Forum</h2>
-            <p class="sec-lede">Take a selfie with your working group, at the venue or on the field visit. Every photo gets the Forum frame before it goes on the wall.</p>
+            <h2>Selfie wall</h2>
           </div>
           <div class="wall-actions">
             <button type="button" class="btn" id="selfieCamBtn"><svg aria-hidden="true"><use href="#i-cam"/></svg>Take a selfie</button>
@@ -648,13 +661,11 @@ dialog{overflow:auto;overscroll-behavior:contain}
             <input type="file" id="selfieFile" accept="image/*" class="visually-hidden" tabindex="-1">
           </div>
         </header>
-        <p class="selfie-how" id="selfieHow" hidden>Your photo stays on your phone. The page adds the Forum frame, then you can save it or share it straight to your group chat.</p>
-        <p class="note-inline" id="inAppHint" hidden>If saving or sharing a photo doesn't work inside this app, open the invitation in Chrome or Safari: tap the ⋯ menu, then Open in browser.</p>
+        <p class="note-inline" id="inAppHint" hidden>Saving not working? Open this page in Chrome or Safari.</p>
         <p class="status" id="wallState" role="status"></p>
         <div class="wall" id="wall"></div>
         <div class="empty" id="wallEmpty">
-          <strong>The wall is waiting for its first photo.</strong>
-          <span>Selfies posted by participants appear here for everyone to see.</span>
+          <strong>No selfies yet</strong>
         </div>
       </div>
     </section>
@@ -666,9 +677,9 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <div>
         <p class="dz" lang="dz">བཀྲ་ཤིས་བདེ་ལེགས།</p>
         <h2>We look forward to welcoming you in Phuentsholing.</h2>
-        <p>Hosted by <span data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</span> at <span data-bind="venueName">Tashi Namgay Grand</span>, Phuentsholing. The agenda is a draft and the postcards are illustrations.</p>
+        <p>Hosted by <span data-bind="hostShort">OCASC</span> · <span data-bind="venueName">Tashi Namgay Grand</span>, Phuentsholing</p>
       </div>
-      <button type="button" class="btn on-panel" id="replay">Close the door and enter again</button>
+      <button type="button" class="btn on-panel" id="replay">See the entrance again</button>
     </div>
   </footer>
   <button type="button" class="fab" id="fabSelfie"><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Add a selfie</span></button>
@@ -676,7 +687,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
 
 <dialog id="composer" aria-labelledby="compTitle">
   <div class="dlg-in">
-    <div class="dlg-head"><h3 id="compTitle">Your Forum selfie</h3><button type="button" class="x" id="compClose" aria-label="Close">×</button></div>
+    <div class="dlg-head"><h3 id="compTitle">Your selfie</h3><button type="button" class="x" id="compClose" aria-label="Close">×</button></div>
     <div class="comp-preview">
       <canvas id="compCanvas" width="1080" height="1350" tabindex="0" aria-label="Framed photo preview. Drag, or use the arrow keys, to move the photo."></canvas>
       <img id="compImg" alt="Your framed Forum selfie" hidden>
@@ -686,18 +697,17 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <input type="range" id="compZoom" min="1" max="3" step="0.01" value="1">
       <button type="button" class="link-btn" id="compReset">Reset</button>
     </div>
-    <p class="comp-hint" id="compHint">Drag the photo to move it inside the frame.</p>
+    <p class="comp-hint" id="compHint">Drag to adjust</p>
     <div class="field" id="compCaptionField">
       <label for="compCaption">Caption (optional)</label>
       <input id="compCaption" maxlength="100" autocomplete="off" placeholder="Group 3 after the field visit">
     </div>
-    <label class="check" id="compConsentField" hidden><input type="checkbox" id="compConsent"><span>Everyone in this photo is happy for it to appear on the Forum page, which anyone with the invitation link can see.</span></label>
-    <p class="comp-hint" id="compRemoveNote" hidden>Posted by mistake? Tap Remove under your photo on the wall, from this same phone or computer.</p>
+    <label class="check" id="compConsentField" hidden><input type="checkbox" id="compConsent"><span>Everyone in this photo agrees to it being shown</span></label>
     <p class="comp-status" id="compStatus" role="status"></p>
     <div class="comp-actions">
-      <button type="button" class="btn ghost" id="compSave" hidden>Save framed photo</button>
-      <button type="button" class="btn" id="compShare" hidden>Share photo</button>
-      <button type="button" class="btn" id="compPost" hidden>Post to the wall</button>
+      <button type="button" class="btn ghost" id="compSave" hidden>Save</button>
+      <button type="button" class="btn" id="compShare" hidden>Share</button>
+      <button type="button" class="btn" id="compPost" hidden>Post</button>
     </div>
   </div>
 </dialog>
@@ -709,7 +719,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
     <p class="lb-cap" id="lbCap"></p>
     <div class="lb-actions" id="lbActions" hidden>
       <button type="button" class="btn" id="lbShare" hidden>Share</button>
-      <button type="button" class="btn lb-ghost" id="lbSave">Save to phone</button>
+      <button type="button" class="btn lb-ghost" id="lbSave">Save</button>
     </div>
     <p class="lb-note" id="lbNote" role="status"></p>
   </div>
@@ -821,7 +831,7 @@ $('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPL
 $('#calOutlook').href = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + encodeURIComponent(calTitle) + '&startdt=2026-12-13T03%3A00%3A00Z&enddt=2026-12-15T11%3A00%3A00Z&body=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
 if (EVENT.albumUrl){ const a = $('#albumLink'); a.href = EVENT.albumUrl; a.hidden = false; }
 // The .ics file only exists on the public website (build.py writes it), not on claude.ai.
-if (!(window.claude && typeof window.claude.use === 'function')) $('#calIcs').hidden = false;
+if (!(window.claude && typeof window.claude.use === 'function')){ $('#calIcs').hidden = false; $('#calOutlook').hidden = true; }
 
 // Phones and browsers from before late 2022 lack features the door scene is built on
 // (container query units, color-mix). They skip the door and open the invitation directly.
@@ -835,8 +845,6 @@ const CAN_SHARE_FILES = (() => {
   if (IN_VIEWER || !navigator.canShare) return false;
   try { return navigator.canShare({ files: [new File([new Blob(['x'], { type:'image/jpeg' })], 'x.jpg', { type:'image/jpeg' })] }); } catch (e) { return false; }
 })();
-// Remembered per device, so the door only greets a visitor the first time.
-const ENTERED_KEY = 'apf26-entered';
 
 /* ---------------- sound (synthesised, no files) ---------------- */
 const Sound = (() => {
@@ -863,37 +871,66 @@ const Sound = (() => {
     return master;
   }
   function env(g, t, peak, attack, release){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + attack + release); }
-  function latch(c, out, t){
-    const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(115, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.2);
-    const g = c.createGain(); env(g, t, 0.85, 0.006, 0.32); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.45);
-    const n = c.createBufferSource(); n.buffer = noise(c, 0.08, 3);
-    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 2.5;
-    const ng = c.createGain(); env(ng, t, 0.5, 0.002, 0.06); n.connect(bp); bp.connect(ng); ng.connect(out); n.start(t);
-    const m = c.createOscillator(); m.type = 'triangle'; m.frequency.value = 1290;
-    const mg = c.createGain(); env(mg, t + 0.01, 0.1, 0.004, 0.34); m.connect(mg); mg.connect(out); m.start(t); m.stop(t + 0.5);
+  const panned = (c, node, pan) => { if (!c.createStereoPanner) return node; const p = c.createStereoPanner(); p.pan.value = pan; node.connect(p); return p; };
+  // The silk khadar lifting away: a soft rising rustle.
+  function swish(c, out, t){
+    const n = c.createBufferSource(); n.buffer = noise(c, 0.75, 5);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
+    bp.frequency.setValueAtTime(700, t); bp.frequency.exponentialRampToValueAtTime(4200, t + 0.6);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.1, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+    n.connect(bp); bp.connect(g); g.connect(out); n.start(t);
   }
-  function creak(c, out, t, dur){
-    const sr = c.sampleRate, len = Math.floor(sr * dur), b = c.createBuffer(1, len, sr), d = b.getChannelData(0), r = rng(31);
+  // An iron bolt sliding back, its clack as it stops, and the heavy door thudding free.
+  function latch(c, out, t){
+    const n = c.createBufferSource(); n.buffer = noise(c, 0.24, 3);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5;
+    bp.frequency.setValueAtTime(1900, t); bp.frequency.linearRampToValueAtTime(1150, t + 0.2);
+    const ng = c.createGain(); ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(0.16, t + 0.04); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    n.connect(bp); bp.connect(ng); ng.connect(out); n.start(t);
+    const k = t + 0.21;
+    const click = c.createBufferSource(); click.buffer = noise(c, 0.05, 9);
+    const cb = c.createBiquadFilter(); cb.type = 'bandpass'; cb.frequency.value = 2500; cb.Q.value = 3;
+    const cg = c.createGain(); env(cg, k, 0.42, 0.002, 0.05); click.connect(cb); cb.connect(cg); cg.connect(out); click.start(k);
+    for (const [f, a, d] of [[1170, 0.07, 0.32], [1760, 0.04, 0.22], [2630, 0.02, 0.14]]){
+      const m = c.createOscillator(); m.type = 'sine'; m.frequency.value = f;
+      const mg = c.createGain(); env(mg, k, a, 0.003, d); m.connect(mg); mg.connect(out); m.start(k); m.stop(k + d + 0.05);
+    }
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(92, k); o.frequency.exponentialRampToValueAtTime(40, k + 0.28);
+    const g = c.createGain(); env(g, k, 0.5, 0.006, 0.38); o.connect(g); g.connect(out); o.start(k); o.stop(k + 0.5);
+  }
+  // One heavy wooden leaf turning on its hinge: slow stick-slip friction through the
+  // resonances of thick timber, with a thin hinge squeal on top.
+  function creak(c, out, t, dur, seed, pan){
+    const sr = c.sampleRate, len = Math.floor(sr * dur), b = c.createBuffer(1, len, sr), d = b.getChannelData(0), r = rng(seed);
     let pos = 0;
     while (pos < dur){
       const x = pos / dur;
-      const rate = 15 + 72 * Math.pow(Math.sin(Math.PI * Math.min(1, x * 1.1)), 0.7) + 14 * Math.sin(x * 19) + 9 * Math.sin(x * 53);
-      const e = Math.min(1, x * 10) * Math.min(1, (1 - x) * 4);
-      const amp = e * (0.55 + 0.45 * r());
-      const i0 = Math.floor(pos * sr), L = Math.floor(sr * 0.004);
-      for (let k = 0; k < L && i0 + k < len; k++) d[i0 + k] += amp * (r() * 2 - 1) * Math.exp(-k / (sr * 0.0009));
-      pos += (1 / Math.max(8, rate)) * (0.85 + 0.3 * r());
+      const rate = 8 + 40 * Math.pow(Math.sin(Math.PI * Math.min(1, x * 1.05)), 0.8) + 7 * Math.sin(x * 17 + seed) + 4 * Math.sin(x * 41);
+      const e = Math.min(1, x * 7) * Math.min(1, (1 - x) * 3);
+      const amp = e * (0.6 + 0.4 * r());
+      const i0 = Math.floor(pos * sr), L = Math.floor(sr * 0.006);
+      for (let k = 0; k < L && i0 + k < len; k++) d[i0 + k] += amp * (r() * 2 - 1) * Math.exp(-k / (sr * 0.0014));
+      pos += (1 / Math.max(6, rate)) * (0.8 + 0.4 * r());
     }
     const src = c.createBufferSource(); src.buffer = b;
-    const f1 = c.createBiquadFilter(); f1.type = 'bandpass'; f1.Q.value = 6;
-    f1.frequency.setValueAtTime(520, t); f1.frequency.linearRampToValueAtTime(780, t + dur * 0.55); f1.frequency.linearRampToValueAtTime(560, t + dur);
-    const f2 = c.createBiquadFilter(); f2.type = 'bandpass'; f2.Q.value = 8;
-    f2.frequency.setValueAtTime(1300, t); f2.frequency.linearRampToValueAtTime(1650, t + dur * 0.6); f2.frequency.linearRampToValueAtTime(1350, t + dur);
-    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
-    const g1 = c.createGain(); g1.gain.value = 2.2; const g2 = c.createGain(); g2.gain.value = 1.1;
-    const mix = c.createGain(); mix.gain.value = 0.85;
-    src.connect(f1); f1.connect(g1); g1.connect(mix); src.connect(f2); f2.connect(g2); g2.connect(mix); mix.connect(lp); lp.connect(out);
-    src.start(t);
+    const mix = c.createGain(); mix.gain.value = 1.4;
+    const band = (from, mid, to, q, gain) => {
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q;
+      f.frequency.setValueAtTime(from, t); f.frequency.linearRampToValueAtTime(mid, t + dur * 0.55); f.frequency.linearRampToValueAtTime(to, t + dur);
+      const g = c.createGain(); g.gain.value = gain; src.connect(f); f.connect(g); g.connect(mix);
+    };
+    band(230, 320, 250, 4, 2.8);     // body of the door
+    band(510, 680, 540, 6, 1.6);     // timber
+    band(990, 1270, 1040, 14, 0.6);  // hinge
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; mix.connect(lp);
+    panned(c, lp, pan).connect(out); src.start(t);
+  }
+  // Air moving as the doors swing wide.
+  function air(c, out, t, dur){
+    const n = c.createBufferSource(); n.buffer = noise(c, dur, 13);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(220, t); lp.frequency.linearRampToValueAtTime(520, t + dur * 0.6);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14, t + dur * 0.55); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    n.connect(lp); lp.connect(g); g.connect(out); n.start(t);
   }
   function bowl(c, out, t, f0, gain){
     const g = c.createGain(); g.gain.value = gain; g.connect(out);
@@ -908,20 +945,55 @@ const Sound = (() => {
     const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 1.4;
     const ng = c.createGain(); env(ng, t, 0.22, 0.002, 0.04); n.connect(bp); bp.connect(ng); ng.connect(g); n.start(t);
   }
-  function pad(c, out, t){
-    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(out);
-    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 1.4); g.gain.exponentialRampToValueAtTime(0.0001, t + 5.5); g.connect(lp);
-    for (const f of [87.31, 130.81, 174.61, 220]){ const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + 5.8); }
+  // A soft drone on D and A under the flute, like a held tanpura string.
+  function drone(c, out, t, dur){
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650; lp.connect(out);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 1.2); g.gain.setValueAtTime(0.05, t + dur - 1.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); g.connect(lp);
+    for (const [f, det] of [[73.42, 0], [146.83, 0.3], [220, -0.4]]){ const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f + det; o.connect(g); o.start(t); o.stop(t + dur + 0.1); }
+  }
+  // A short welcome on a bamboo flute: D major pentatonic, breathy, with gentle vibrato
+  // and a grace note before the last long D.
+  function flute(c, out, t){
+    const D5 = 587.33, hz = s => D5 * Math.pow(2, s / 12);
+    const tune = [[-5, 0.34], [0, 0.3], [2, 0.3], [4, 0.42], [9, 0.08], [7, 0.86], [4, 0.28], [2, 0.28], [4, 0.32], [2, 0.08], [0, 1.5]];
+    const end = t + tune.reduce((a, n) => a + n[1], 0);
+    const voice = c.createGain(); voice.gain.setValueAtTime(0.0001, t);
+    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 3400; voice.connect(tone); tone.connect(out);
+    const parts = [['sine', 1, 1], ['sine', 2, 0.16], ['triangle', 3, 0.04]].map(([type, mul, amp]) => {
+      const o = c.createOscillator(); o.type = type; const g = c.createGain(); g.gain.value = amp; o.connect(g); g.connect(voice);
+      const vib = c.createGain(); vib.gain.value = 0; return { o, mul, vib };
+    });
+    const lfo = c.createOscillator(); lfo.frequency.value = 5.3;
+    parts.forEach(p => { lfo.connect(p.vib); p.vib.connect(p.o.frequency); });
+    let at = t;
+    tune.forEach(([s, len], i) => {
+      const f = hz(s);
+      parts.forEach(p => { if (i === 0) p.o.frequency.setValueAtTime(f * p.mul, at); else p.o.frequency.setTargetAtTime(f * p.mul, at, 0.012); });
+      if (len >= 0.4) parts.forEach(p => { p.vib.gain.setValueAtTime(0, at); p.vib.gain.linearRampToValueAtTime(f * p.mul * 0.006, at + Math.min(0.5, len * 0.6)); });
+      else parts.forEach(p => p.vib.gain.setTargetAtTime(0, at, 0.02));
+      if (i === 0) voice.gain.exponentialRampToValueAtTime(0.15, at + 0.07);
+      else if (len > 0.1){ voice.gain.setTargetAtTime(0.1, at, 0.01); voice.gain.setTargetAtTime(0.15, at + 0.03, 0.03); }
+      at += len;
+    });
+    voice.gain.setTargetAtTime(0.0001, end - 0.25, 0.18);
+    const breath = c.createBufferSource(); breath.buffer = noise(c, end - t + 0.4, 21);
+    const bb = c.createBiquadFilter(); bb.type = 'bandpass'; bb.frequency.value = 1900; bb.Q.value = 0.9;
+    const bg = c.createGain(); bg.gain.setValueAtTime(0.0001, t); bg.gain.exponentialRampToValueAtTime(0.022, t + 0.08); bg.gain.setTargetAtTime(0.0001, end - 0.25, 0.18);
+    breath.connect(bb); bb.connect(bg); bg.connect(out); breath.start(t);
+    [...parts.map(p => p.o), lfo].forEach(o => { o.start(t); o.stop(end + 0.6); });
   }
   function play(){
     if (!on) return; const c = ensure(); if (!c) return;
     try {
       const out = bus(c), t = c.currentTime + 0.04;
-      latch(c, out, t);
-      creak(c, out, t + 0.22, 2.2);
-      bowl(c, out, t + 0.5, 174.61, 0.36);
-      bowl(c, out, t + 1.6, 523.25, 0.14);
-      pad(c, out, t + 1.4);
+      swish(c, out, t);                         // khadar lifts
+      latch(c, out, t + 0.32);                  // bolt slides back
+      creak(c, out, t + 0.6, 2.3, 31, -0.35);   // left leaf
+      creak(c, out, t + 0.72, 2.2, 57, 0.35);   // right leaf
+      air(c, out, t + 0.7, 2.4);
+      bowl(c, out, t + 1.05, 293.66, 0.28);     // singing bowl on D
+      drone(c, out, t + 1.9, 5.6);
+      flute(c, out, t + 2.2);                   // welcome tune as you step inside
     } catch (e) {}
   }
   return { play };
@@ -1020,7 +1092,7 @@ const Entrance = (() => {
     requestAnimationFrame(() => { try { door.focus({ preventScroll: true }); } catch (e) {} });
   }
   function finish(target, animate){
-    clear(); state = 'open'; entered = true; store.set(ENTERED_KEY, '1');
+    clear(); state = 'open'; entered = true;
     ent.hidden = true; lock(false); site.removeAttribute('inert'); Sky.stop();
     const sec = target && document.getElementById(target);
     if (sec) sec.scrollIntoView(); else window.scrollTo(0, 0);
@@ -1031,7 +1103,8 @@ const Entrance = (() => {
     if (state !== 'closed') return; state = 'opening';
     Sound.play();
     ent.classList.add('is-opening');
-    const z = reduceMotion ? 700 : 1500, gne = reduceMotion ? 1100 : 2500, fin = reduceMotion ? 1700 : 3300;
+    // Khadar lifts (0–0.7 s), doors swing (from 0.6 s), then the view moves through the doorway.
+    const z = reduceMotion ? 700 : 1900, gne = reduceMotion ? 1100 : 2900, fin = reduceMotion ? 1700 : 3700;
     timers.push(setTimeout(() => ent.classList.add('is-zooming'), z));
     timers.push(setTimeout(() => ent.classList.add('is-gone'), gne));
     timers.push(setTimeout(() => finish(null, true), fin));
@@ -1050,7 +1123,7 @@ function tick(){
     let m = Math.floor((EVENT.start - now) / 60000);
     const d = Math.floor(m / 1440); m -= d * 1440; const hh = Math.floor(m / 60); m -= hh * 60;
     cells[0].textContent = d; cells[1].textContent = String(hh).padStart(2, '0'); cells[2].textContent = String(m).padStart(2, '0');
-    msg.textContent = 'until registration opens in Phuentsholing';
+    msg.textContent = 'to go';
   } else {
     $('#countdown').hidden = true;
     if (now <= EVENT.end){ const i = AGENDA.findIndex(d => d.date === bttDate()); msg.textContent = i >= 0 ? 'The Forum is under way: Day ' + (i + 1) + ' of ' + AGENDA.length + '.' : 'The Forum is under way.'; }
@@ -1135,91 +1208,26 @@ tick(); setInterval(tick, 30000);
   svg.innerHTML = s;
 })();
 
-/* ---------------- postcards (illustrated) ---------------- */
-const PAL = { wall:'#f3eee2', kemar:'#8e2b1f', gold:'#c99a2e', goldHi:'#f0cd6a', win:'#3a2820', frame:'#b8862c', dark:'#3b302b' };
-function pcHill(base, amp, seed, fill){
-  const r = rng(seed), a = r()*6.28, b = r()*6.28, c = r()*6.28, f1 = 0.8 + r()*0.9, f2 = 2.2 + r()*1.6, f3 = 5 + r()*3;
-  let d = 'M0 300 L0 ';
-  for (let i = 0; i <= 50; i++){ const x = i / 50 * 400; const y = base - amp * (0.6*Math.sin(x/400*Math.PI*f1+a) + 0.28*Math.sin(x/400*Math.PI*f2+b) + 0.12*Math.sin(x/400*Math.PI*f3+c)); d += (i ? ' L' + x.toFixed(1) + ' ' : '') + y.toFixed(1); }
-  return '<path d="' + d + ' L400 300 Z" fill="' + fill + '"/>';
-}
-function pcTier(cx, yb, w, h, roof, o = {}){
-  const x = cx - w / 2, yt = yb - h, band = Math.max(5, h * 0.18);
-  let s = '<rect x="' + x + '" y="' + yt + '" width="' + w + '" height="' + h + '" fill="' + PAL.wall + '"/>';
-  s += '<rect x="' + x + '" y="' + yt + '" width="' + w + '" height="' + band + '" fill="' + PAL.kemar + '"/>';
-  const n = o.win != null ? o.win : Math.max(2, Math.round(w / 24)), ww = Math.min(9, w / (n * 2.4)), wh = Math.max(6, (h - band) * 0.42), gap = (w - n * ww) / (n + 1), wy = yt + band + (h - band - wh) * 0.42;
-  for (let i = 0; i < n; i++) s += '<rect x="' + (x + gap + i * (ww + gap)).toFixed(1) + '" y="' + wy.toFixed(1) + '" width="' + ww.toFixed(1) + '" height="' + wh.toFixed(1) + '" fill="' + PAL.win + '" stroke="' + PAL.frame + '" stroke-width="1"/>';
-  const ov = w * 0.12, rh = o.rh != null ? o.rh : Math.max(8, h * 0.26);
-  s += o.peak
-    ? '<polygon points="' + (x - ov) + ',' + yt + ' ' + (x + w + ov) + ',' + yt + ' ' + cx + ',' + (yt - rh) + '" fill="' + roof + '"/>'
-    : '<polygon points="' + (x - ov) + ',' + yt + ' ' + (x + w + ov) + ',' + yt + ' ' + (x + w + ov * 0.3) + ',' + (yt - rh) + ' ' + (x - ov * 0.3) + ',' + (yt - rh) + '" fill="' + roof + '"/>';
-  s += '<rect x="' + (x - ov) + '" y="' + (yt - 2) + '" width="' + (w + ov * 2) + '" height="3" fill="#5a1f17"/>';
-  return s;
-}
-const finial = (cx, y, k = 1) => '<g fill="' + PAL.goldHi + '"><rect x="' + (cx - 1.5*k) + '" y="' + (y - 16*k) + '" width="' + 3*k + '" height="' + 16*k + '"/><circle cx="' + cx + '" cy="' + (y - 18*k) + '" r="' + 3.4*k + '"/><ellipse cx="' + cx + '" cy="' + (y - 6*k) + '" rx="' + 4.5*k + '" ry="' + 3*k + '"/></g>';
-const tree = (x, yb, h, c = '#55704f') => '<rect x="' + (x - 1) + '" y="' + (yb - h * 0.3) + '" width="2" height="' + h * 0.3 + '" fill="#4a3a2c"/><ellipse cx="' + x + '" cy="' + (yb - h * 0.6) + '" rx="' + (h * 0.3).toFixed(1) + '" ry="' + (h * 0.5).toFixed(1) + '" fill="' + c + '"/>';
-const postmark = () => '<g transform="translate(336 56) rotate(-14)" fill="none" stroke="#5a2a1a" stroke-opacity=".5"><circle r="36" stroke-width="1.6"/><circle r="30" stroke-width=".8"/><g fill="#5a2a1a" fill-opacity=".6" stroke="none" font-family="Hanken Grotesk, Arial, sans-serif" text-anchor="middle" font-weight="600"><text y="-8" font-size="5.8" letter-spacing=".5">PHUENTSHOLING</text><text y="5" font-size="10">DEC 2026</text><text y="16" font-size="5.6" letter-spacing="1">APF · BHUTAN</text></g></g>';
-function flagsAcross(x0, y0, x1, y1, sag, n){
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + sag, cols = ['#3d63b8','#f4f1ea','#c0412f','#3c8a5a','#e2b23a'];
-  let s = '<path d="M' + x0 + ' ' + y0 + ' Q' + cx + ' ' + cy + ' ' + x1 + ' ' + y1 + '" fill="none" stroke="#6b5a4a" stroke-width="1"/>';
-  for (let i = 1; i < n; i++){ const t = i / n, u = 1 - t, x = u*u*x0 + 2*u*t*cx + t*t*x1, y = u*u*y0 + 2*u*t*cy + t*t*y1; s += '<rect x="' + (x - 3.5).toFixed(1) + '" y="' + y.toFixed(1) + '" width="7" height="9" fill="' + cols[i % 5] + '"/>'; }
-  return s;
-}
-const svgWrap = (id, label, body) => '<svg viewBox="0 0 400 300" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg">' + body + postmark() + '</svg>';
-const grad = (id, a, b) => '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="400" height="300" fill="url(#' + id + ')"/>';
+/* ---------------- postcards (photos from Wikimedia Commons, credited) ---------------- */
 const POSTCARDS = [
-  { title:'Zangtho Pelri Lhakhang', text:'The temple in the heart of town, built to represent the celestial palace of Guru Rinpoche.',
-    svg: () => svgWrap('a', 'Illustration of Zangtho Pelri Lhakhang', grad('pcA', '#f6c77c', '#fbeacb') +
-      '<circle cx="86" cy="80" r="26" fill="#fff3d6" opacity=".85"/>' + pcHill(170, 26, 3, '#b9c3a4') + pcHill(205, 20, 9, '#8fa585') +
-      '<rect y="252" width="400" height="48" fill="#d8c49a"/><rect y="252" width="400" height="3" fill="#bfa877"/>' +
-      tree(36, 254, 30) + tree(62, 254, 22) + tree(344, 254, 28) + tree(370, 254, 20) +
-      '<rect x="96" y="150" width="2" height="104" fill="#6b5a4a"/><rect x="98" y="152" width="9" height="64" fill="#fbfaf5"/>' +
-      '<rect x="302" y="150" width="2" height="104" fill="#6b5a4a"/><rect x="304" y="152" width="9" height="64" fill="#fbfaf5"/>' +
-      pcTier(200, 252, 176, 66, PAL.gold, { win:7 }) + pcTier(200, 170, 124, 44, PAL.gold, { win:5 }) + pcTier(200, 115, 72, 32, PAL.gold, { win:3, peak:true, rh:24 }) + finial(200, 59, 1.1) +
-      '<rect x="178" y="252" width="44" height="7" fill="#efe6d2"/>') },
-  { title:'Kharbandi Goenpa', text:'A monastery on the hillside above town, looking out over the plains.',
-    svg: () => svgWrap('b', 'Illustration of Kharbandi Goenpa on the hillside', grad('pcB', '#bcd3e3', '#f1f1e6') +
-      '<ellipse cx="90" cy="70" rx="46" ry="9" fill="#fff" opacity=".7"/><ellipse cx="130" cy="84" rx="30" ry="6" fill="#fff" opacity=".6"/>' +
-      '<rect y="228" width="400" height="72" fill="#e6dfc9"/><path d="M0 246H400M0 262H400M0 282H400" stroke="#d6cdb3"/>' +
-      '<path d="M0 300 L0 238 C80 214 140 176 210 156 C262 140 300 100 342 96 C372 94 400 112 400 122 L400 300 Z" fill="#6f8f6c"/>' +
-      '<path d="M0 300 L0 274 C120 254 230 236 400 206 L400 300 Z" fill="#57744f"/>' +
-      '<path d="M40 290 C110 262 180 214 236 176 C268 154 290 130 312 112" fill="none" stroke="#e8dcbc" stroke-width="2" stroke-dasharray="4 4"/>' +
-      tree(150, 200, 16, '#486a45') + tree(176, 186, 14, '#486a45') + tree(250, 166, 16, '#486a45') + tree(360, 140, 18, '#486a45') + tree(384, 150, 14, '#486a45') + tree(96, 236, 16, '#486a45') +
-      '<rect x="254" y="134" width="18" height="9" fill="#f6f2e8"/><ellipse cx="263" cy="128" rx="8" ry="7" fill="#f6f2e8"/><rect x="260" y="117" width="6" height="5" fill="' + PAL.kemar + '"/><polygon points="259,117 267,117 263,102" fill="' + PAL.goldHi + '"/>' +
-      pcTier(320, 110, 68, 32, PAL.dark, { win:3, rh:10 }) + finial(320, 68, 0.7)) },
-  { title:'The Bhutan Gate', text:'The ornate gateway where Phuentsholing meets the border town of Jaigaon.',
-    svg: () => {
-      let blocks = ''; for (let x = 112, i = 0; x < 288; x += 8, i++) blocks += '<rect x="' + x + '" y="116" width="6" height="8" fill="' + ['#2a4f9a','#e3b136','#c43d2a','#2f6b4f'][i % 4] + '"/>';
-      let town = ''; const r = rng(4); for (let x = 0; x < 400; x += 18 + r() * 14){ const hh = 16 + r() * 34; town += '<rect x="' + x.toFixed(0) + '" y="' + (240 - hh).toFixed(0) + '" width="' + (14 + r() * 10).toFixed(0) + '" height="' + hh.toFixed(0) + '" fill="#c98762" opacity=".55"/>'; }
-      return svgWrap('c', 'Illustration of the Bhutan Gate at the border', grad('pcC', '#f0a06a', '#fbd9a6') +
-        '<circle cx="300" cy="160" r="34" fill="#ffe7b8" opacity=".75"/>' + town +
-        '<rect y="240" width="400" height="60" fill="#8e8a80"/><polygon points="108,300 292,300 250,258 150,258" fill="#6f6b63"/><path d="M200 300 L200 262" stroke="#e8e0cc" stroke-width="2" stroke-dasharray="8 6"/>' +
-        '<rect x="126" y="148" width="26" height="112" fill="' + PAL.wall + '"/><rect x="248" y="148" width="26" height="112" fill="' + PAL.wall + '"/>' +
-        '<rect x="122" y="250" width="34" height="10" fill="#b5ab98"/><rect x="244" y="250" width="34" height="10" fill="#b5ab98"/>' +
-        '<rect x="126" y="148" width="26" height="12" fill="' + PAL.kemar + '"/><rect x="248" y="148" width="26" height="12" fill="' + PAL.kemar + '"/>' +
-        '<path d="M152 150 H248 V170 Q200 150 152 170 Z" fill="' + PAL.kemar + '"/>' +
-        '<rect x="114" y="124" width="172" height="26" fill="' + PAL.kemar + '"/><circle cx="142" cy="137" r="6" fill="' + PAL.goldHi + '"/><circle cx="200" cy="137" r="6" fill="' + PAL.goldHi + '"/><circle cx="258" cy="137" r="6" fill="' + PAL.goldHi + '"/>' +
-        blocks + '<polygon points="94,116 306,116 282,94 118,94" fill="' + PAL.dark + '"/><rect x="94" y="114" width="212" height="3" fill="#5a1f17"/>' +
-        '<rect x="168" y="80" width="64" height="14" fill="' + PAL.wall + '"/><rect x="168" y="80" width="64" height="4" fill="' + PAL.kemar + '"/><polygon points="156,80 244,80 226,62 174,62" fill="' + PAL.gold + '"/>' + finial(200, 62, 0.9));
-    } },
-  { title:'Amo Chhu', text:'The river that runs past Phuentsholing on its way down to the plains.',
-    svg: () => svgWrap('d', 'Illustration of the Amo Chhu river between forested hills', grad('pcD', '#9cc3c9', '#e7efe6') +
-      pcHill(150, 22, 21, '#88a89c') +
-      '<path d="M0 300 L0 96 C60 112 120 160 150 220 C162 246 168 272 172 300 Z" fill="#4f7461"/>' +
-      '<path d="M400 300 L400 82 C330 102 280 150 252 210 C238 242 232 270 230 300 Z" fill="#5d8270"/>' +
-      '<path d="M190 150 C202 180 180 220 194 252 C204 272 190 290 166 300 L240 300 C226 282 238 262 230 240 C220 210 236 176 210 150 Z" fill="#5f9fbd"/>' +
-      '<path d="M198 176 q4 6 0 12 M190 222 q6 8 2 16 M214 262 q-6 8 2 16" stroke="#e8f4f7" stroke-width="2" fill="none" opacity=".7"/>' +
-      '<ellipse cx="170" cy="282" rx="10" ry="5" fill="#9a9a90"/><ellipse cx="236" cy="268" rx="8" ry="4" fill="#9a9a90"/><ellipse cx="184" cy="238" rx="6" ry="3" fill="#9a9a90"/>' +
-      tree(40, 170, 20, '#3f6350') + tree(70, 190, 18, '#3f6350') + tree(340, 160, 20, '#4b705e') + tree(372, 150, 18, '#4b705e') + tree(310, 200, 16, '#4b705e') +
-      flagsAcross(60, 118, 340, 100, 34, 20)) },
+  { title:'Zangtho Pelri Lhakhang', src:'postcards/zangto-pelri.jpg', credit:'Vinayaraj', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Zangto_Pelri_Lhakhang,_Phuentsholing_during_LGFC_-_Bhutan_2019_(4).jpg' },
+  { title:'Kharbandi Goenpa', src:'postcards/kharbandi.jpg', credit:'Bernard Gagnon', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Kharbandi_Gompa,_Phuentsholing_01.jpg' },
+  { title:'The Bhutan Gate', src:'postcards/bhutan-gate.jpg', credit:'Vinayaraj', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Bhutan_gate_Phuentsholing_during_LGFC_-_Bhutan_2019_(1).jpg' },
+  { title:'By the river', src:'postcards/riverside.jpg', credit:'Hemchandra Mili', licence:'CC0',
+    link:'https://commons.wikimedia.org/wiki/File:Phuentsholing,_Bhutan.jpg' },
 ];
 (function postcards(){
   const host = $('#postcards');
   POSTCARDS.forEach(p => {
-    const btn = el('button', { type:'button', class:'pc-frame', 'aria-label':'View larger: ' + p.title });
-    btn.innerHTML = p.svg();
-    btn.addEventListener('click', () => Lightbox.openSvg(p.svg(), p.title, p.text));
-    host.append(el('figure', { class:'pc' }, [ btn, el('figcaption', {}, [ el('b', { text:p.title }), el('span', { text:p.text }) ]) ]));
+    const btn = el('button', { type:'button', class:'pc-frame', 'aria-label':'View larger: ' + p.title },
+      el('img', { src: p.src, alt: p.title, loading:'lazy', decoding:'async', width:'1200', height:'900' }));
+    const credit = 'Photo: ' + p.credit + ', ' + p.licence;
+    btn.addEventListener('click', () => Lightbox.openImg(p.src, p.title, p.title, credit));
+    host.append(el('figure', { class:'pc' }, [ btn, el('figcaption', {}, [ el('b', { text:p.title }),
+      el('a', { class:'pc-credit', href: p.link, target:'_blank', rel:'noopener', text: credit }) ]) ]));
   });
 })();
 
@@ -1246,7 +1254,7 @@ const Lightbox = (() => {
   shareBtn.addEventListener('click', async () => {
     if (!current || !current.file) return;
     try { await navigator.share({ files: [current.file], title: 'Annual Planning Forum 2026' }); note.textContent = ''; }
-    catch (e) { if (!e || e.name !== 'AbortError') note.textContent = IS_IOS ? 'Sharing did not work here. Press and hold the photo, then tap Save to Photos.' : 'Sharing did not work here. Tap Save to phone instead.'; }
+    catch (e) { if (!e || e.name !== 'AbortError') note.textContent = IS_IOS ? 'Sharing didn’t work. Press and hold the photo to save it.' : 'Sharing didn’t work. Try Save.'; }
   });
   saveBtn.addEventListener('click', async () => {
     if (!current) return;
@@ -1257,14 +1265,14 @@ const Lightbox = (() => {
       } else note.textContent = 'Saving is not available here.';
       return;
     }
-    if (IS_IOS){ note.textContent = 'Press and hold the photo, then tap Save to Photos.'; return; }
+    if (IS_IOS){ note.textContent = 'Press and hold the photo to save it.'; return; }
     if (current.blob){
       const href = URL.createObjectURL(current.blob), a = el('a', { href, download: current.name });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(href), 60000);
-      note.textContent = 'Saved to your downloads.';
+      note.textContent = 'Saved.';
     } else {
       const a = el('a', { href: current.src, target: '_blank', rel: 'noopener' }); document.body.append(a); a.click(); a.remove();
-      note.textContent = 'The photo opened in a new tab. Save it from there.';
+      note.textContent = 'Opened in a new tab.';
     }
   });
   return {
@@ -1276,9 +1284,9 @@ const Lightbox = (() => {
       actions.hidden = !saveName; shareBtn.hidden = true;
       shareBtn.textContent = iosWeb ? 'Save or share' : 'Share';
       saveBtn.hidden = iosWeb && CAN_SHARE_FILES;
-      saveBtn.textContent = iosWeb ? 'Save to Photos' : 'Save to phone';
+      saveBtn.textContent = 'Save';
       if (saveName) prepare(src, saveName); else current = null;
-      if (saveName && iosWeb) note.textContent = 'To keep it, press and hold the photo, then tap Save to Photos' + (CAN_SHARE_FILES ? ', or tap Save or share.' : '.');
+      if (saveName && iosWeb) note.textContent = 'Press and hold the photo to save it.';
       openDlg();
     },
   };
@@ -1304,16 +1312,15 @@ async function retryOnce(fn){ try { return await fn(); } catch (e) { if (e && (e
 
 function updateWallState(){
   const s = $('#wallState');
-  if (!Caps.ready){ s.textContent = 'Loading the selfie wall…'; return; }
+  if (!Caps.ready){ s.textContent = 'Loading…'; return; }
   if (!Caps.inViewer){
-    $('#selfieHow').hidden = false; $('#inAppHint').hidden = !IN_APP;
+    $('#inAppHint').hidden = !IN_APP;
     if (PublicWall.on){
       s.textContent = PublicWall.note();
-      $('#selfieHow').textContent = 'Every photo gets the Forum frame. Post it to the wall for everyone to see, or just save it or share it from your phone. Nothing is posted unless you tap Post to the wall.';
     } else { s.textContent = ''; $('#wall').hidden = true; $('#wallEmpty').hidden = true; }
   }
-  else if (!Caps.db) s.textContent = 'Sign in to claude.ai to see the shared wall. You can still frame a selfie here.';
-  else if (!canPost()) s.textContent = 'You can browse the wall. Posting is open to colleagues who have contributor access to this invitation.';
+  else if (!Caps.db) s.textContent = 'Sign in to see the wall.';
+  else if (!canPost()) s.textContent = 'Posting needs contributor access.';
   else s.textContent = '';
 }
 function updateGalleryState(){ $('#galleryAdd').hidden = !(Caps.assets && Caps.db && Caps.canEdit); }
@@ -1503,7 +1510,7 @@ const PublicWall = (() => {
       items = Array.isArray(rows) ? rows.filter(x => x && typeof x.id === 'string' && PATH.test(x.path) && PATH.test(x.thumb_path)) : [];
       loaded = true; setNote(''); render();
     } catch (e) {
-      if (!loaded) setNote('The selfie wall could not be loaded right now. It will try again in a minute.');
+      if (!loaded) setNote('Couldn’t load the wall. Retrying shortly.');
     }
   }
   function render(){
@@ -1511,7 +1518,7 @@ const PublicWall = (() => {
     $('#wall').hidden = false;
     $('#wall').replaceChildren(...items.map(it => {
       const caption = typeof it.caption === 'string' ? it.caption.slice(0, 100) : '';
-      const own = !!mine[it.id], when = (own ? 'Your photo · ' : '') + 'Posted ' + fmtDay(Date.parse(it.created_at));
+      const own = !!mine[it.id], when = (own ? 'You · ' : '') + fmtDay(Date.parse(it.created_at));
       const view = el('button', { type:'button', class:'view', 'aria-label':'View larger, save or share' },
         imgOrPlaceholder(imgUrl(it.thumb_path), caption ? 'Forum selfie: ' + caption : 'Forum selfie', 'This photo could not be loaded.'));
       view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when, 'APF-2026-selfie.jpg'));
@@ -1553,7 +1560,7 @@ const PublicWall = (() => {
   }
   function start(){
     if (!on || started) return; started = true;
-    setNote('Loading the selfie wall…'); refresh();
+    setNote('Loading…'); refresh();
     setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 45000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && loaded) refresh(); });
   }
@@ -1568,13 +1575,13 @@ const PublicWall = (() => {
   // After posting: confirm, and offer an immediate undo in case it was a mistake.
   function posted(id){
     const s = $('#wallState');
-    s.replaceChildren('Your selfie is on the wall. ');
+    s.replaceChildren('Posted. ');
     if (id){
-      const undo = el('button', { type:'button', class:'link-btn', text:'Remove it' });
+      const undo = el('button', { type:'button', class:'link-btn', text:'Undo' });
       undo.addEventListener('click', async () => {
         undo.disabled = true;
-        try { await PublicWall.remove(id); s.textContent = 'Your selfie was removed from the wall.'; }
-        catch (e) { s.textContent = 'It could not be removed just now. Tap Remove under your photo to try again.'; }
+        try { await PublicWall.remove(id); s.textContent = 'Removed.'; }
+        catch (e) { s.textContent = 'Couldn’t undo. Try Remove under the photo.'; }
       });
       s.append(undo);
     }
@@ -1630,13 +1637,12 @@ const PublicWall = (() => {
     cap.value = ''; consent.checked = false; status.textContent = '';
     $('#compCaptionField').hidden = !t;
     $('#compConsentField').hidden = t !== 'public';
-    $('#compRemoveNote').hidden = !t;
-    postBtn.hidden = !t; postBtn.disabled = t === 'public'; postBtn.textContent = 'Post to the wall';
-    shareBtn.hidden = !canShareFiles; shareBtn.textContent = isIOS ? 'Save or share' : 'Share photo';
+    postBtn.hidden = !t; postBtn.disabled = t === 'public'; postBtn.textContent = 'Post';
+    shareBtn.hidden = !canShareFiles; shareBtn.textContent = isIOS ? 'Save or share' : 'Share';
     saveBtn.hidden = Caps.inViewer ? !Caps.downloads : (isIOS && canShareFiles);
-    saveBtn.textContent = isIOS && !Caps.inViewer ? 'Save to Photos' : 'Save framed photo';
-    hint.textContent = 'Drag the photo to move it inside the frame, and use Zoom to get closer.' + (isIOS && canShareFiles ? ' To keep it, tap Save or share, then Save Image.' : '');
-    if (Caps.inViewer && !t) status.textContent = 'Posting is not available with your current access. You can save the framed photo instead.';
+    saveBtn.textContent = 'Save';
+    hint.textContent = 'Drag to adjust';
+    if (Caps.inViewer && !t) status.textContent = 'Posting isn’t available for your account here.';
     openDlg();
   }
   $('#selfieCamBtn').addEventListener('click', () => $('#selfieCam').click());
@@ -1649,7 +1655,7 @@ const PublicWall = (() => {
     try { await navigator.share({ files: [file], title: 'Annual Planning Forum 2026' }); status.textContent = ''; }
     catch (e) {
       if (e && e.name === 'AbortError') return;
-      status.textContent = isIOS ? 'Sharing did not work here. Tap Save to Photos instead.' : 'Sharing did not work here. Use Save framed photo instead.';
+      status.textContent = 'Sharing didn’t work. Try Save.';
       saveBtn.hidden = false;
     }
   });
@@ -1663,18 +1669,18 @@ const PublicWall = (() => {
     if (isIOS){
       // Safari sends downloads to the Files app, so show the picture to press and hold instead.
       still.src = canvas.toDataURL('image/jpeg', 0.92); still.hidden = false; canvas.hidden = true;
-      status.textContent = 'Press and hold the photo, then tap Save to Photos.';
+      status.textContent = 'Press and hold the photo to save it.';
       return;
     }
     const blob = await toBlob(canvas, 0.92); if (!blob){ status.textContent = 'The photo could not be prepared.'; return; }
     const href = URL.createObjectURL(blob), a = el('a', { href, download:'APF-2026-selfie.jpg' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(href), 60000);
-    status.textContent = 'Saved to your downloads.';
+    status.textContent = 'Saved.';
   });
 
   postBtn.addEventListener('click', async () => {
     const t = target(); if (busy || !t) return;
-    if (t === 'public' && !consent.checked){ status.textContent = 'Tick the box first to confirm everyone in the photo is happy for it to be shown.'; return; }
+    if (t === 'public' && !consent.checked){ status.textContent = 'Please tick the box first.'; return; }
     busy = true; postBtn.disabled = true; postBtn.textContent = 'Posting…'; status.textContent = '';
     try {
       const caption = cap.value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 100);
@@ -1695,7 +1701,7 @@ const PublicWall = (() => {
       posted(postedId);
     } catch (e) {
       status.textContent = e && e.code === 'limit' ? 'You have posted 12 selfies, the most each person can have on the wall. Remove one to add another.' : errText(e);
-      postBtn.disabled = false; postBtn.textContent = 'Post to the wall';
+      postBtn.disabled = false; postBtn.textContent = 'Post';
     } finally { busy = false; }
   });
 })();
@@ -1749,7 +1755,8 @@ const PublicWall = (() => {
 const SECTIONS = ['invitation', 'agenda', 'venue', 'pictures', 'selfies'];
 function boot(data){
   const h = (location.hash || '').slice(1);
-  if (!MODERN || store.get(ENTERED_KEY) === '1') Entrance.finish(SECTIONS.includes(h) && h !== 'invitation' ? h : null, false);
+  // The door greets every visit; links straight to a section (e.g. #selfies) skip it.
+  if (!MODERN) Entrance.finish(SECTIONS.includes(h) && h !== 'invitation' ? h : null, false);
   else if (data && data.entered) Entrance.finish(SECTIONS.includes(h) ? h : null, false);
   else if (SECTIONS.includes(h) && h !== 'invitation') Entrance.finish(h, false);
   else Entrance.show();
