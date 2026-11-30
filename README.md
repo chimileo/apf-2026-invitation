@@ -4,7 +4,7 @@ Invitation website for the Annual Planning Forum 2026 for Planning Officers,
 13–15 December 2026, Tashi Namgay Grand, Phuentsholing. Hosted by the Office of
 Cabinet Affairs and Strategic Coordination (OCASC).
 
-Live: https://invitation-to-annual-planning-forum.netlify.app/ (the old GitHub address forwards there)
+Live: https://invitation-to-annual-planning-forum.pages.dev/ (the old GitHub address forwards there)
 
 ## Making a change
 

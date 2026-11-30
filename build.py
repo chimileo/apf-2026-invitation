@@ -158,7 +158,7 @@ def main() -> None:
 def forward(target: str) -> None:
     """Replace _site/ with a page that sends visitors on to `target`.
 
-    The invitation now lives on Netlify; the old GitHub Pages address uses this so
+    The invitation now lives on Cloudflare Pages; the old GitHub Pages address uses this so
     links that were already shared keep working. Any #section in the link is kept.
     """
     if not re.fullmatch(r"https://[a-z0-9.-]+/", target):

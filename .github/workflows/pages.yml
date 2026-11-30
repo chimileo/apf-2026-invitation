@@ -18,10 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build site
         run: python3 build.py
-      # The invitation is hosted on Netlify now; the old GitHub Pages address forwards there.
+      # The invitation is hosted on Cloudflare Pages now; the old GitHub Pages address forwards there.
       - name: Turn the GitHub Pages copy into a forwarding page
         if: github.event_name != 'pull_request'
-        run: python3 build.py --forward-to https://invitation-to-annual-planning-forum.netlify.app/
+        run: python3 build.py --forward-to https://invitation-to-annual-planning-forum.pages.dev/
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - if: github.event_name != 'pull_request'
