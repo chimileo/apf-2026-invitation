@@ -114,7 +114,11 @@ width (375 px) before asking for review.
   The entrance: a white khadar (scarf of welcome) is draped across the doors; tapping lifts it
   away, the doors swing open, and the view moves through the doorway. All sound is synthesised
   in `Sound` (no audio files): silk swish, iron bolt, two-leaf wooden creak with air, a singing
-  bowl on D, then a short bamboo-flute tune (D major pentatonic) over a soft D/A drone.
+  bowl on D, then a short phrase on a modelled dong lingm (Bhutan's front-blown six-holed
+  bamboo flute: breathy, slides from half-covered holes, breath tremolo; pentatonic, ending on D)
+  over a soft D/A drone. No openly licensed lingm recording was found (Smithsonian Folkways 1978
+  and the CNRS/CREM archive hold real ones, not reusable); a recording the organisers have
+  permission to use can replace the model.
 - Postcards (`POSTCARDS`) are real photos from Wikimedia Commons in `public/postcards/`,
   cropped to 1200×900. Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped

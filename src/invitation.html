@@ -967,36 +967,60 @@ const Sound = (() => {
     const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 1.2); g.gain.setValueAtTime(0.05, t + dur - 1.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); g.connect(lp);
     for (const [f, det] of [[73.42, 0], [146.83, 0.3], [220, -0.4]]){ const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f + det; o.connect(g); o.start(t); o.stop(t + dur + 0.1); }
   }
-  // A short welcome on a bamboo flute: D major pentatonic, breathy, with gentle vibrato
-  // and a grace note before the last long D.
-  function flute(c, out, t){
-    const D5 = 587.33, hz = s => D5 * Math.pow(2, s / 12);
-    const tune = [[-5, 0.34], [0, 0.3], [2, 0.3], [4, 0.42], [9, 0.08], [7, 0.86], [4, 0.28], [2, 0.28], [4, 0.32], [2, 0.08], [0, 1.5]];
+  // A welcome on the lingm, Bhutan's six-holed bamboo flute, modelled on the front-blown
+  // dong lingm that cowherds play: low and hollow, very breathy, with a puff of air at
+  // each note, notes approached by sliding a half-covered hole open, and a breath
+  // tremolo on long notes. The phrase is pentatonic, slow and descending, in the manner
+  // of a folk melody, ending on the home note.
+  function lingm(c, out, t){
+    const D4 = 293.66, hz = s => D4 * Math.pow(2, s / 12);
+    // [semitones from D4, seconds, slide in from (semitones), optional]
+    const tune = [[7, 0.95, 6.4], [9, 0.07], [7, 0.4], [4, 0.45, 3.5], [2, 0.32], [4, 0.12], [2, 0.12], [0, 1.8, 0.6]];
     const end = t + tune.reduce((a, n) => a + n[1], 0);
     const voice = c.createGain(); voice.gain.setValueAtTime(0.0001, t);
-    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 3400; voice.connect(tone); tone.connect(out);
-    const parts = [['sine', 1, 1], ['sine', 2, 0.16], ['triangle', 3, 0.04]].map(([type, mul, amp]) => {
-      const o = c.createOscillator(); o.type = type; const g = c.createGain(); g.gain.value = amp; o.connect(g); g.connect(voice);
-      const vib = c.createGain(); vib.gain.value = 0; return { o, mul, vib };
+    const trem = c.createGain(); trem.gain.value = 1; voice.connect(trem);
+    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 2400; trem.connect(tone); tone.connect(out);
+    const lfo = c.createOscillator(); lfo.frequency.value = 4.6;
+    const lfoAmt = c.createGain(); lfoAmt.gain.value = 0; lfo.connect(lfoAmt); lfoAmt.connect(trem.gain);
+    // Hollow bamboo tone: strong fundamental, weak even and a little odd harmonic.
+    const harm = [[1, 1], [2, 0.05], [3, 0.1], [4, 0.02]].map(([mul, amp]) => {
+      const o = c.createOscillator(); o.type = 'sine'; const g = c.createGain(); g.gain.value = amp; o.connect(g); g.connect(voice); return { o, mul };
     });
-    const lfo = c.createOscillator(); lfo.frequency.value = 5.3;
-    parts.forEach(p => { lfo.connect(p.vib); p.vib.connect(p.o.frequency); });
+    // Breath shaped around the first two harmonics (the airy core of the sound), plus hiss.
+    const air = c.createBufferSource(); air.buffer = noise(c, end - t + 0.9, 23);
+    const bp1 = c.createBiquadFilter(); bp1.type = 'bandpass'; bp1.Q.value = 20;
+    const bp2 = c.createBiquadFilter(); bp2.type = 'bandpass'; bp2.Q.value = 16;
+    const hiss = c.createBiquadFilter(); hiss.type = 'highpass'; hiss.frequency.value = 2200;
+    [[bp1, 9], [bp2, 3.5], [hiss, 0.025]].forEach(([f, gv]) => { const g = c.createGain(); g.gain.value = gv; air.connect(f); f.connect(g); g.connect(voice); });
+    const pitch = (f, when, tc) => {
+      harm.forEach(h => h.o.frequency.setTargetAtTime(f * h.mul, when, tc));
+      bp1.frequency.setTargetAtTime(f, when, tc); bp2.frequency.setTargetAtTime(f * 2, when, tc);
+    };
+    const puff = when => {   // the little burst of air as a note is tongued
+      const n = c.createBufferSource(); n.buffer = noise(c, 0.06, 29 + Math.round(when * 10));
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3000; f.Q.value = 1.2;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.03, when + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+      n.connect(f); f.connect(g); g.connect(out); n.start(when);
+    };
     let at = t;
-    tune.forEach(([s, len], i) => {
+    tune.forEach(([s, len, from], i) => {
       const f = hz(s);
-      parts.forEach(p => { if (i === 0) p.o.frequency.setValueAtTime(f * p.mul, at); else p.o.frequency.setTargetAtTime(f * p.mul, at, 0.012); });
-      if (len >= 0.4) parts.forEach(p => { p.vib.gain.setValueAtTime(0, at); p.vib.gain.linearRampToValueAtTime(f * p.mul * 0.006, at + Math.min(0.5, len * 0.6)); });
-      else parts.forEach(p => p.vib.gain.setTargetAtTime(0, at, 0.02));
-      if (i === 0) voice.gain.exponentialRampToValueAtTime(0.15, at + 0.07);
-      else if (len > 0.1){ voice.gain.setTargetAtTime(0.1, at, 0.01); voice.gain.setTargetAtTime(0.15, at + 0.03, 0.03); }
+      if (i === 0){
+        const f0 = hz(from != null ? from : s);
+        harm.forEach(h => h.o.frequency.setValueAtTime(f0 * h.mul, at)); bp1.frequency.setValueAtTime(f0, at); bp2.frequency.setValueAtTime(f0 * 2, at);
+        pitch(f, at + 0.04, 0.07);
+      } else if (from != null){ pitch(hz(from), at, 0.006); pitch(f, at + 0.06, 0.06); }
+      else pitch(f, at, len < 0.1 ? 0.004 : 0.012);
+      if (len > 0.1) puff(at);
+      if (len >= 0.8){ lfoAmt.gain.setValueAtTime(0, at); lfoAmt.gain.linearRampToValueAtTime(0.16, at + 0.6); }
+      else lfoAmt.gain.setTargetAtTime(0, at, 0.03);
+      if (i === 0) voice.gain.exponentialRampToValueAtTime(0.14, at + 0.3);
+      else if (len > 0.1){ voice.gain.setTargetAtTime(0.1, at, 0.008); voice.gain.setTargetAtTime(0.14, at + 0.03, 0.05); }
       at += len;
     });
-    voice.gain.setTargetAtTime(0.0001, end - 0.25, 0.18);
-    const breath = c.createBufferSource(); breath.buffer = noise(c, end - t + 0.4, 21);
-    const bb = c.createBiquadFilter(); bb.type = 'bandpass'; bb.frequency.value = 1900; bb.Q.value = 0.9;
-    const bg = c.createGain(); bg.gain.setValueAtTime(0.0001, t); bg.gain.exponentialRampToValueAtTime(0.022, t + 0.08); bg.gain.setTargetAtTime(0.0001, end - 0.25, 0.18);
-    breath.connect(bb); bb.connect(bg); bg.connect(out); breath.start(t);
-    [...parts.map(p => p.o), lfo].forEach(o => { o.start(t); o.stop(end + 0.6); });
+    voice.gain.setTargetAtTime(0.0001, end - 0.45, 0.25);
+    [...harm.map(h => h.o), lfo].forEach(o => { o.start(t); o.stop(end + 0.9); });
+    air.start(t); air.stop(end + 0.9);
   }
   function play(){
     if (!on) return; const c = unlock(); if (!c) return;
@@ -1013,7 +1037,7 @@ const Sound = (() => {
       air(c, out, t + 0.7, 2.4);
       bowl(c, out, t + 1.05, 293.66, 0.28);     // singing bowl on D
       drone(c, out, t + 1.9, 5.6);
-      flute(c, out, t + 2.2);                   // welcome tune as you step inside
+      lingm(c, out, t + 2.2);                   // lingm welcome as you step inside
     } catch (e) {}
   }
   return { play };
