@@ -852,13 +852,29 @@ const Sound = (() => {
   let on = store.get('apf26-sound') !== 'off';
   const btn = $('#soundToggle');
   function paint(){ btn.setAttribute('aria-pressed', String(on)); btn.querySelector('use').setAttribute('href', on ? '#i-sound' : '#i-mute'); btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'; }
-  btn.addEventListener('click', () => { on = !on; store.set('apf26-sound', on ? 'on' : 'off'); paint(); if (on) ensure(); });
+  btn.addEventListener('click', () => { on = !on; store.set('apf26-sound', on ? 'on' : 'off'); paint(); if (on) unlock(); });
   paint();
   function ensure(){
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
     if (!ctx){ try { ctx = new AC(); } catch (e) { return null; } }
-    if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(() => {});
+    if (ctx.state !== 'running' && ctx.resume) ctx.resume().catch(() => {});
     return ctx;
+  }
+  // iPhones send web audio through the ringer, so the silent switch mutes it. Asking for
+  // the media ("playback") audio session, or on older iOS playing a silent <audio> clip
+  // alongside, makes the door sound play like a video does. Must run inside the tap.
+  const SILENT = 'data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+  let quiet = null;
+  function unlock(){
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    try {
+      if (!quiet){ quiet = new Audio(SILENT); quiet.loop = true; quiet.setAttribute('playsinline', ''); }
+      const p = quiet.play(); if (p && p.catch) p.catch(() => {});
+      setTimeout(() => { try { quiet.pause(); } catch (e) {} }, 9000);
+    } catch (e) {}
+    const c = ensure();
+    if (c){ try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch (e) {} }
+    return c;
   }
   function noise(c, secs, seed){ const r = rng(seed), len = Math.max(1, Math.floor(c.sampleRate * secs)), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; return b; }
   function impulse(c, secs, decay){ const len = Math.floor(c.sampleRate * secs), b = c.createBuffer(2, len, c.sampleRate); for (let ch = 0; ch < 2; ch++){ const r = rng(11 + ch), d = b.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / len, decay); } return b; }
@@ -983,9 +999,13 @@ const Sound = (() => {
     [...parts.map(p => p.o), lfo].forEach(o => { o.start(t); o.stop(end + 0.6); });
   }
   function play(){
-    if (!on) return; const c = ensure(); if (!c) return;
+    if (!on) return; const c = unlock(); if (!c) return;
+    // Schedule only once the audio engine is actually running (Safari can take a moment).
+    if (c.state === 'running') schedule(c); else c.resume().then(() => schedule(c), () => schedule(c));
+  }
+  function schedule(c){
     try {
-      const out = bus(c), t = c.currentTime + 0.04;
+      const out = bus(c), t = c.currentTime + 0.05;
       swish(c, out, t);                         // khadar lifts
       latch(c, out, t + 0.32);                  // bolt slides back
       creak(c, out, t + 0.6, 2.3, 31, -0.35);   // left leaf
