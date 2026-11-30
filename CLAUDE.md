@@ -15,6 +15,10 @@ Live site: https://chimileo.github.io/apf-2026-invitation/
 - Theme: “Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”.
 - Venue: Tashi Namgay Grand, Phuentsholing, Chhukha Dzongkhag.
 - Host: Office of Cabinet Affairs and Strategic Coordination (OCASC).
+- Dress: "National dress" only. The organisers asked not to mention kabney or rachu.
+- Writing style the organisers asked for (2026-11-30): officers don't want explanations.
+  Keep labels and messages short, no explanatory paragraphs or how-to boxes; add text only
+  when it is essential (dates, venue, agenda, consent, credits).
 - Dzongkha greeting: སྐུ་གཟུགས་བཟང་པོ་ལགས། (spelling given by OCASC). Farewell: བཀྲ་ཤིས་བདེ་ལེགས།
   Do not "correct" Dzongkha text; ask a Dzongkha speaker first.
 - The agenda in `AGENDA` comes from OCASC's draft agenda (a Google Doc kept by the organisers).
@@ -84,7 +88,9 @@ width (375 px) before asking for review.
 - The same `src/invitation.html` is also published to a private claude.ai artifact, so:
   - no `<!doctype>`, `<html>`, `<head>` or `<body>` tags in it (`build.py` enforces this);
   - no new external scripts, stylesheets, images or fetches to other sites. Only Google Fonts
-    is loaded from outside. Draw graphics inline (SVG/canvas) or put files in `public/`;
+    is loaded from outside. Draw graphics inline (SVG/canvas) or put files in `public/`
+    (files the page uses, like `public/postcards/`, must also be published alongside the
+    claude.ai artifact);
   - no `alert()`, `confirm()` or `prompt()`; build confirmations into the page.
 - The page runs in two modes. When `window.claude` exists (claude.ai), the selfie wall and
   Forum photos use claude.ai storage. On the public site it does not exist:
@@ -99,13 +105,20 @@ width (375 px) before asking for review.
     and Share is labelled "Save or share".
   - Every photo on the wall (and every Forum photo) opens in a viewer with Save / Share, so
     guests can keep anyone's photo, not just their own. Right after posting, the status line
-    offers "Remove it"; later, "Remove" sits under the guest's own photos (same browser only,
+    offers "Undo"; later, "Remove" sits under the guest's own photos (same browser only,
     because the removal token lives in that browser's storage).
   - A floating "Add a selfie" button opens the phone's camera/gallery picker from anywhere;
     it hides while the selfie section or footer is on screen.
-- The door scene greets a visitor once per device (`apf26-entered` in localStorage). After
-  that, and for links ending in `#agenda`, `#venue`, `#pictures` or `#selfies`, the invitation
-  opens directly. The footer button replays the door.
+- The door scene greets every visit (the organisers chose this on 2026-11-30). Links ending in
+  `#agenda`, `#venue`, `#pictures` or `#selfies` skip it, and the footer button replays it.
+  The entrance: a white khadar (scarf of welcome) is draped across the doors; tapping lifts it
+  away, the doors swing open, and the view moves through the doorway. All sound is synthesised
+  in `Sound` (no audio files): silk swish, iron bolt, two-leaf wooden creak with air, a singing
+  bowl on D, then a short bamboo-flute tune (D major pentatonic) over a soft D/A drone.
+- Postcards (`POSTCARDS`) are real photos from Wikimedia Commons in `public/postcards/`,
+  cropped to 1200×900. Their licences (CC BY-SA 4.0 / CC0) require the author and licence
+  under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
+  CC BY-SA photos stay under CC BY-SA.
   - Forum photos come from `photos.json`.
   Test that changes work in public mode and do not break the claude.ai code paths.
 - Older browsers (no container query units or `color-mix`, roughly pre-2022 phones) skip the
