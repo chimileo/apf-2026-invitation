@@ -155,5 +155,33 @@ def main() -> None:
           f"{', bundled fonts' if fonts else ''} and apf-2026.ics")
 
 
+def forward(target: str) -> None:
+    """Replace _site/ with a page that sends visitors on to `target`.
+
+    The invitation now lives on Cloudflare Pages; the old GitHub Pages address uses this so
+    links that were already shared keep working. Any #section in the link is kept.
+    """
+    if not re.fullmatch(r"https://[a-z0-9.-]+/", target):
+        fail(f"--forward-to must look like https://example.org/ (got {target!r})")
+    head = read(HEAD).replace("</head>",
+        f'<link rel="canonical" href="{target}">\n'
+        f'<meta http-equiv="refresh" content="0; url={target}">\n'
+        f"<script>location.replace({json.dumps(target)} + location.hash);</script>\n</head>", 1)
+    page = (head + f'<p style="font:16px/1.5 system-ui,sans-serif;margin:40px 20px">'
+            f'The invitation has moved to <a href="{target}">{target}</a></p>\n</body>\n</html>\n')
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    for name in ("index.html", "404.html"):
+        with open(OUT / name, "w", encoding="utf-8", newline="\n") as f:
+            f.write(page)
+    print(f"built _site/ as a forwarding page to {target}")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--forward-to":
+        forward(sys.argv[2])
+    elif len(sys.argv) == 1:
+        main()
+    else:
+        fail("usage: python build.py [--forward-to https://new.address/]")
