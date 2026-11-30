@@ -148,7 +148,7 @@ button{font:inherit}
 /* =================== SITE =================== */
 .wrap{max-width:1140px;margin-inline:auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
 .dentil{height:9px;background:repeating-linear-gradient(90deg,var(--d1) 0 16px,transparent 16px 20px,var(--d2) 20px 36px,transparent 36px 40px,var(--d3) 40px 56px,transparent 56px 60px,var(--d4) 60px 76px,transparent 76px 80px,var(--d5) 80px 96px,transparent 96px 100px)}
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--wall) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--wall);background:color-mix(in srgb,var(--wall) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:62px}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .mark-seal{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 11px/1 var(--f-display);letter-spacing:.06em;color:#5a1a10;
@@ -158,7 +158,7 @@ button{font:inherit}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .nav::-webkit-scrollbar{display:none}
 .nav a{font:600 13px/1 var(--f-ui);letter-spacing:.06em;text-decoration:none;padding:10px 12px;border-radius:2px;white-space:nowrap;color:var(--muted)}
-.nav a:hover,.nav a.is-here{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.nav a:hover,.nav a.is-here{color:var(--ink);background:var(--band);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 @media (max-width:760px){
   .head-in{flex-direction:column;align-items:stretch;gap:4px;padding-block:10px 6px}
   .nav{margin-inline:-8px}
@@ -179,7 +179,7 @@ section{scroll-margin-top:84px}
   background:var(--kemar-bg);color:#fff6ec;border-radius:2px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
-.btn.ghost:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);filter:none}
+.btn.ghost:hover{background:var(--band);background:color-mix(in srgb,var(--ink) 5%,transparent);filter:none}
 .btn.on-panel{background:transparent;color:var(--panel-ink);border-color:var(--panel-line)}
 .btn.on-panel:hover{background:rgba(255,255,255,.08);filter:none}
 .btn[disabled]{opacity:.5;cursor:default}
@@ -253,14 +253,14 @@ section{scroll-margin-top:84px}
 .s-lead span{font:700 10px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--kemar-text);margin-right:8px}
 .day-about{margin:0 0 18px;max-width:70ch;color:var(--muted);font:italic 400 17px/1.5 var(--f-prose)}
 .theme-line{font:italic 400 clamp(17px,1.8vw,19px)/1.45 var(--f-prose);margin-top:14px!important;padding-left:14px;border-left:2px solid var(--gold);max-width:46ch}
-.chip{--chip:var(--muted);font:700 10.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:999px;color:var(--chip);background:color-mix(in srgb,var(--chip) 13%,transparent);white-space:nowrap;justify-self:end}
+.chip{--chip:var(--muted);font:700 10.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:999px;color:var(--chip);background:var(--band);background:color-mix(in srgb,var(--chip) 13%,transparent);white-space:nowrap;justify-self:end}
 .chip[data-t="Ceremony"]{--chip:var(--kemar-text)}
 .chip[data-t="Plenary"]{--chip:var(--lapis)}
 .chip[data-t="Working session"]{--chip:var(--malachite)}
 .chip[data-t="Field visit"]{--chip:var(--saffron)}
 .chip[data-t="Social"]{--chip:var(--gold)}
 .sched li.is-break .s-title{font-weight:500;color:var(--muted)}
-.sched li.is-now{background:color-mix(in srgb,var(--saffron) 10%,transparent)}
+.sched li.is-now{background:var(--band);background:color-mix(in srgb,var(--saffron) 10%,transparent)}
 .now-tag{font:700 10px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-left:8px}
 @media (max-width:560px){.sched li{grid-template-columns:60px minmax(0,1fr)}.sched .chip{grid-column:2;justify-self:start;margin-top:6px}.s-time{font-size:18px}}
 
@@ -340,6 +340,7 @@ section{scroll-margin-top:84px}
 /* dialogs */
 dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 dialog::backdrop{background:rgba(10,12,24,.7)}
+dialog{overflow:auto;overscroll-behavior:contain}
 .dlg-in{display:grid;gap:14px;padding:20px}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .dlg-head h3{font-family:var(--f-display);font-size:1.5rem;margin:0}
@@ -352,12 +353,33 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
 .comp-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .comp-status{margin:0;font-size:14px;color:var(--muted)}
 .comp-status:empty{display:none}
+.comp-preview{position:relative}
+.comp-preview canvas{cursor:grab;touch-action:none}
+.comp-preview canvas:active{cursor:grabbing}
+.comp-preview img{display:block;max-width:100%;max-height:min(52vh,520px);width:auto;height:auto;aspect-ratio:4/5;-webkit-touch-callout:default}
+.comp-adjust{display:flex;align-items:center;gap:12px}
+.comp-adjust label{font:600 12px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.comp-adjust input{flex:1;min-width:0;accent-color:var(--kemar-bg)}
+.link-btn{border:0;background:none;padding:6px 2px;font:600 13px/1 var(--f-ui);color:var(--kemar-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.comp-hint{margin:-6px 0 0;font-size:13.5px;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer}
+.check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--kemar-bg)}
+.note-inline{margin:14px 0 0;max-width:62ch;font-size:14.5px;color:var(--muted);padding:12px 14px;border:1px dashed var(--line-strong)}
 #lightbox{width:min(1000px,calc(100vw - 32px));background:#0e0f16;color:#eee}
 #lightbox .dlg-in{padding:14px}
 #lightbox img{display:block;max-width:100%;max-height:calc(100vh - 170px);margin:0 auto;object-fit:contain}
 #lightbox svg{display:block;width:100%;height:auto;max-height:calc(100vh - 170px)}
 #lightbox .x{color:#bbb}
 .lb-cap{margin:0;font:italic 400 16px/1.45 var(--f-prose);color:#d9d6cc}
+#lightbox img{-webkit-touch-callout:default}
+.lb-actions{display:flex;flex-wrap:wrap;gap:8px}
+.lb-actions .lb-ghost{background:transparent;color:#f1efe8;border-color:rgba(255,255,255,.35)}
+.lb-note{margin:0;font-size:14px;color:#c9c6bd}
+.lb-note:empty{display:none}
+.fab{position:fixed;z-index:8;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;background:var(--kemar-bg);color:#fff6ec;font:600 14px/1 var(--f-ui);letter-spacing:.03em;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s ease,transform .25s ease}
+.fab svg{width:18px;height:18px}
+.fab.is-away{opacity:0;transform:translateY(12px);pointer-events:none}
+.shot-mine{color:var(--kemar-text)}
 .lb-cap b{font:400 18px/1.3 var(--f-display);font-style:normal;display:block;color:#fff}
 
 @media (prefers-reduced-motion: reduce){
@@ -528,7 +550,8 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
           </div>
           <div class="cal">
             <a class="btn on-panel" id="calGoogle" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Add to Google Calendar</a>
-            <a class="btn on-panel" id="calOutlook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Add to Outlook</a>
+            <a class="btn on-panel" id="calIcs" href="apf-2026.ics" hidden><svg aria-hidden="true"><use href="#i-cal"/></svg>Apple or Outlook calendar</a>
+            <a class="btn on-panel" id="calOutlook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Outlook on the web</a>
           </div>
         </aside>
       </div>
@@ -626,6 +649,7 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
           </div>
         </header>
         <p class="selfie-how" id="selfieHow" hidden>Your photo stays on your phone. The page adds the Forum frame, then you can save it or share it straight to your group chat.</p>
+        <p class="note-inline" id="inAppHint" hidden>If saving or sharing a photo doesn't work inside this app, open the invitation in Chrome or Safari: tap the ⋯ menu, then Open in browser.</p>
         <p class="status" id="wallState" role="status"></p>
         <div class="wall" id="wall"></div>
         <div class="empty" id="wallEmpty">
@@ -647,16 +671,28 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
       <button type="button" class="btn on-panel" id="replay">Close the door and enter again</button>
     </div>
   </footer>
+  <button type="button" class="fab" id="fabSelfie"><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Add a selfie</span></button>
 </div>
 
 <dialog id="composer" aria-labelledby="compTitle">
   <div class="dlg-in">
     <div class="dlg-head"><h3 id="compTitle">Your Forum selfie</h3><button type="button" class="x" id="compClose" aria-label="Close">×</button></div>
-    <div class="comp-preview"><canvas id="compCanvas" width="1080" height="1350"></canvas></div>
+    <div class="comp-preview">
+      <canvas id="compCanvas" width="1080" height="1350" tabindex="0" aria-label="Framed photo preview. Drag, or use the arrow keys, to move the photo."></canvas>
+      <img id="compImg" alt="Your framed Forum selfie" hidden>
+    </div>
+    <div class="comp-adjust">
+      <label for="compZoom">Zoom</label>
+      <input type="range" id="compZoom" min="1" max="3" step="0.01" value="1">
+      <button type="button" class="link-btn" id="compReset">Reset</button>
+    </div>
+    <p class="comp-hint" id="compHint">Drag the photo to move it inside the frame.</p>
     <div class="field" id="compCaptionField">
       <label for="compCaption">Caption (optional)</label>
       <input id="compCaption" maxlength="100" autocomplete="off" placeholder="Group 3 after the field visit">
     </div>
+    <label class="check" id="compConsentField" hidden><input type="checkbox" id="compConsent"><span>Everyone in this photo is happy for it to appear on the Forum page, which anyone with the invitation link can see.</span></label>
+    <p class="comp-hint" id="compRemoveNote" hidden>Posted by mistake? Tap Remove under your photo on the wall, from this same phone or computer.</p>
     <p class="comp-status" id="compStatus" role="status"></p>
     <div class="comp-actions">
       <button type="button" class="btn ghost" id="compSave" hidden>Save framed photo</button>
@@ -671,6 +707,11 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
     <div class="dlg-head"><span></span><button type="button" class="x" id="lbClose" aria-label="Close">×</button></div>
     <div id="lbBody"></div>
     <p class="lb-cap" id="lbCap"></p>
+    <div class="lb-actions" id="lbActions" hidden>
+      <button type="button" class="btn" id="lbShare" hidden>Share</button>
+      <button type="button" class="btn lb-ghost" id="lbSave">Save to phone</button>
+    </div>
+    <p class="lb-note" id="lbNote" role="status"></p>
   </div>
 </dialog>
 
@@ -689,6 +730,11 @@ const EVENT = {
   albumUrl: '',                       // optional: a shared photo album link for selfies
   startUtc: '20261213T030000Z',       // 09:00 Bhutan time, Sun 13 Dec
   endUtc:   '20261215T110000Z',       // 17:00 Bhutan time, Tue 15 Dec
+  dayEndUtc: '20261213T110000Z',      // 17:00 Bhutan time on the first day (calendar entries repeat daily)
+  days: 3,
+  // Public selfie wall (Supabase). Both values are public by design; see supabase/README.md.
+  supabaseUrl: '',
+  supabaseKey: '',
   start: Date.parse('2026-12-13T09:00:00+06:00'),
   end:   Date.parse('2026-12-15T17:00:00+06:00'),
 };
@@ -771,9 +817,26 @@ $('#mapLink').href = EVENT.mapUrl;
 const calTitle = 'Annual Planning Forum 2026';
 const calDetails = 'Annual Planning Forum for Planning Officers, 13–15 December 2026, Phuentsholing.';
 const calLoc = EVENT.venueName && !/announced/i.test(EVENT.venueName) ? EVENT.venueName + ', Phuentsholing, Bhutan' : 'Phuentsholing, Bhutan';
-$('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(calTitle) + '&dates=' + EVENT.startUtc + '/' + EVENT.endUtc + '&details=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
+$('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(calTitle) + '&dates=' + EVENT.startUtc + '/' + EVENT.dayEndUtc + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=' + EVENT.days) + '&details=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
 $('#calOutlook').href = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + encodeURIComponent(calTitle) + '&startdt=2026-12-13T03%3A00%3A00Z&enddt=2026-12-15T11%3A00%3A00Z&body=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
 if (EVENT.albumUrl){ const a = $('#albumLink'); a.href = EVENT.albumUrl; a.hidden = false; }
+// The .ics file only exists on the public website (build.py writes it), not on claude.ai.
+if (!(window.claude && typeof window.claude.use === 'function')) $('#calIcs').hidden = false;
+
+// Phones and browsers from before late 2022 lack features the door scene is built on
+// (container query units, color-mix). They skip the door and open the invitation directly.
+const MODERN = !!(window.CSS && CSS.supports && CSS.supports('width', '1cqw') && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)'));
+if (!MODERN) document.documentElement.classList.add('legacy');
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Snapchat|MicroMessenger|; wv\)/.test(navigator.userAgent);
+const IN_VIEWER = !!(window.claude && typeof window.claude.use === 'function');
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Web Share with files: the phone's share sheet (WhatsApp, Save Image, …). Not inside claude.ai.
+const CAN_SHARE_FILES = (() => {
+  if (IN_VIEWER || !navigator.canShare) return false;
+  try { return navigator.canShare({ files: [new File([new Blob(['x'], { type:'image/jpeg' })], 'x.jpg', { type:'image/jpeg' })] }); } catch (e) { return false; }
+})();
+// Remembered per device, so the door only greets a visitor the first time.
+const ENTERED_KEY = 'apf26-entered';
 
 /* ---------------- sound (synthesised, no files) ---------------- */
 const Sound = (() => {
@@ -957,7 +1020,7 @@ const Entrance = (() => {
     requestAnimationFrame(() => { try { door.focus({ preventScroll: true }); } catch (e) {} });
   }
   function finish(target, animate){
-    clear(); state = 'open'; entered = true;
+    clear(); state = 'open'; entered = true; store.set(ENTERED_KEY, '1');
     ent.hidden = true; lock(false); site.removeAttribute('inert'); Sky.stop();
     const sec = target && document.getElementById(target);
     if (sec) sec.scrollIntoView(); else window.scrollTo(0, 0);
@@ -1163,14 +1226,61 @@ const POSTCARDS = [
 /* ---------------- lightbox ---------------- */
 const Lightbox = (() => {
   const dlg = $('#lightbox'), body = $('#lbBody'), cap = $('#lbCap');
+  const actions = $('#lbActions'), saveBtn = $('#lbSave'), shareBtn = $('#lbShare'), note = $('#lbNote');
   const openDlg = () => { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); };
   const close = () => { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); };
   $('#lbClose').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   function setCap(title, text){ cap.replaceChildren(); if (title) cap.append(el('b', { text:title })); if (text) cap.append(text); }
+  // The photo being shown, fetched in advance so Share can open straight from the tap.
+  let current = null;
+  async function prepare(src, name){
+    const mine = current = { src, name, blob: null, file: null };
+    try {
+      const r = await fetch(src, { cache: 'force-cache' }); if (!r.ok) throw new Error(String(r.status));
+      const blob = await r.blob(); if (mine !== current) return;
+      mine.blob = blob; mine.file = new File([blob], name, { type: blob.type || 'image/jpeg' });
+      if (CAN_SHARE_FILES){ try { shareBtn.hidden = !navigator.canShare({ files: [mine.file] }); } catch (e) {} }
+    } catch (e) { /* Save falls back to opening the photo on its own */ }
+  }
+  shareBtn.addEventListener('click', async () => {
+    if (!current || !current.file) return;
+    try { await navigator.share({ files: [current.file], title: 'Annual Planning Forum 2026' }); note.textContent = ''; }
+    catch (e) { if (!e || e.name !== 'AbortError') note.textContent = IS_IOS ? 'Sharing did not work here. Press and hold the photo, then tap Save to Photos.' : 'Sharing did not work here. Tap Save to phone instead.'; }
+  });
+  saveBtn.addEventListener('click', async () => {
+    if (!current) return;
+    if (IN_VIEWER){
+      if (Caps.downloads && current.blob){
+        try { await Caps.downloads.save({ filename: current.name, data: current.blob }); note.textContent = 'Saved.'; }
+        catch (e) { note.textContent = e && e.code === 'declined' ? '' : 'Saving is not available here.'; }
+      } else note.textContent = 'Saving is not available here.';
+      return;
+    }
+    if (IS_IOS){ note.textContent = 'Press and hold the photo, then tap Save to Photos.'; return; }
+    if (current.blob){
+      const href = URL.createObjectURL(current.blob), a = el('a', { href, download: current.name });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(href), 60000);
+      note.textContent = 'Saved to your downloads.';
+    } else {
+      const a = el('a', { href: current.src, target: '_blank', rel: 'noopener' }); document.body.append(a); a.click(); a.remove();
+      note.textContent = 'The photo opened in a new tab. Save it from there.';
+    }
+  });
   return {
-    openSvg(svg, title, text){ body.innerHTML = svg; setCap(title, text); openDlg(); },
-    openImg(src, alt, title, text){ const im = el('img', { src, alt: alt || '' }); body.replaceChildren(im); setCap(title, text); openDlg(); },
+    openSvg(svg, title, text){ current = null; actions.hidden = true; note.textContent = ''; body.innerHTML = svg; setCap(title, text); openDlg(); },
+    // saveName: offer Save/Share for this photo (selfies and Forum photos).
+    openImg(src, alt, title, text, saveName){
+      const im = el('img', { src, alt: alt || '' }); body.replaceChildren(im); setCap(title, text); note.textContent = '';
+      const iosWeb = IS_IOS && !IN_VIEWER;
+      actions.hidden = !saveName; shareBtn.hidden = true;
+      shareBtn.textContent = iosWeb ? 'Save or share' : 'Share';
+      saveBtn.hidden = iosWeb && CAN_SHARE_FILES;
+      saveBtn.textContent = iosWeb ? 'Save to Photos' : 'Save to phone';
+      if (saveName) prepare(src, saveName); else current = null;
+      if (saveName && iosWeb) note.textContent = 'To keep it, press and hold the photo, then tap Save to Photos' + (CAN_SHARE_FILES ? ', or tap Save or share.' : '.');
+      openDlg();
+    },
   };
 })();
 
@@ -1195,7 +1305,13 @@ async function retryOnce(fn){ try { return await fn(); } catch (e) { if (e && (e
 function updateWallState(){
   const s = $('#wallState');
   if (!Caps.ready){ s.textContent = 'Loading the selfie wall…'; return; }
-  if (!Caps.inViewer){ s.textContent = ''; $('#wall').hidden = true; $('#wallEmpty').hidden = true; $('#selfieHow').hidden = false; }
+  if (!Caps.inViewer){
+    $('#selfieHow').hidden = false; $('#inAppHint').hidden = !IN_APP;
+    if (PublicWall.on){
+      s.textContent = PublicWall.note();
+      $('#selfieHow').textContent = 'Every photo gets the Forum frame. Post it to the wall for everyone to see, or just save it or share it from your phone. Nothing is posted unless you tap Post to the wall.';
+    } else { s.textContent = ''; $('#wall').hidden = true; $('#wallEmpty').hidden = true; }
+  }
   else if (!Caps.db) s.textContent = 'Sign in to claude.ai to see the shared wall. You can still frame a selfie here.';
   else if (!canPost()) s.textContent = 'You can browse the wall. Posting is open to colleagues who have contributor access to this invitation.';
   else s.textContent = '';
@@ -1203,7 +1319,7 @@ function updateWallState(){
 function updateGalleryState(){ $('#galleryAdd').hidden = !(Caps.assets && Caps.db && Caps.canEdit); }
 
 async function initCaps(){
-  if (!Caps.inViewer){ Caps.ready = true; updateWallState(); updateGalleryState(); loadStaticPhotos(); return; }
+  if (!Caps.inViewer){ Caps.ready = true; updateWallState(); updateGalleryState(); loadStaticPhotos(); if (PublicWall.on) PublicWall.start(); return; }
   const get = n => Promise.resolve().then(() => window.claude.use(n)).catch(() => null);
   const [db, assets, user, downloads] = await Promise.all([get('db'), get('assets'), get('user'), get('downloads')]);
   Caps.db = db; Caps.assets = assets; Caps.user = user; Caps.downloads = downloads;
@@ -1235,9 +1351,9 @@ function subscribeGallery(){
   }, $('#galleryStatus'), 'photo gallery');
 }
 
-function imgOrPlaceholder(src, alt){
+function imgOrPlaceholder(src, alt, missing = 'This photo is visible to signed-in members of the organisation.'){
   const im = el('img', { src, alt, loading:'lazy', decoding:'async' });
-  im.addEventListener('error', () => im.replaceWith(el('div', { class:'img-missing', text:'This photo is visible to signed-in members of the organisation.' })), { once:true });
+  im.addEventListener('error', () => im.replaceWith(el('div', { class:'img-missing', text: missing })), { once:true });
   return im;
 }
 function confirmRemove(container, onYes){
@@ -1264,7 +1380,7 @@ async function renderWall(){
   grid.replaceChildren(...list.map(item => {
     const name = (names[item.uid] && names[item.uid].name) || (item.uid === Caps.uid ? 'You' : 'A participant');
     const view = el('button', { type:'button', class:'view', 'aria-label':'View larger' }, imgOrPlaceholder(blobUrl(item.a), 'Selfie posted by ' + name));
-    view.addEventListener('click', () => Lightbox.openImg(blobUrl(item.a), 'Selfie posted by ' + name, item.c || 'Forum selfie', name + ' · ' + fmtDay(item.t)));
+    view.addEventListener('click', () => Lightbox.openImg(blobUrl(item.a), 'Selfie posted by ' + name, item.c || 'Forum selfie', name + ' · ' + fmtDay(item.t), 'APF-2026-selfie.jpg'));
     const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ item.c ? el('span', { class:'shot-cap', text:item.c }) : null, el('span', { class:'shot-by', text: name + ' · ' + fmtDay(item.t) }) ]) ]);
     if (Caps.db && (item.uid === Caps.uid || Caps.canEdit)) confirmRemove(fig, () => removeShot(item));
     return fig;
@@ -1284,7 +1400,7 @@ function renderGallery(){
   grid.replaceChildren(...galleryDocs.map(p => {
     const src = p.src || blobUrl(p.a);
     const view = el('button', { type:'button', class:'view', 'aria-label':'View larger' }, imgOrPlaceholder(src, p.c || 'Forum photo'));
-    view.addEventListener('click', () => Lightbox.openImg(src, p.c || 'Forum photo', p.c || 'Forum photo', p.t ? fmtDay(p.t) : ''));
+    view.addEventListener('click', () => Lightbox.openImg(src, p.c || 'Forum photo', p.c || 'Forum photo', p.t ? fmtDay(p.t) : '', 'APF-2026-photo.jpg'));
     const fig = el('figure', { class:'photo' }, view);
     if (p.id && Caps.canEdit && Caps.db) confirmRemove(fig, async () => { await retryOnce(() => Caps.db.doc('gallery/' + p.id).delete()); if (Caps.assets) Caps.assets.delete(p.a).catch(() => {}); });
     return fig;
@@ -1325,16 +1441,27 @@ function loadFonts(){
   }
   return fontsReady;
 }
-async function drawFrame(canvas, img){
+/* Photo window inside the 1080×1350 frame. view = { zoom ≥ 1, cx, cy } with the crop
+   centre as a fraction of the photo's width and height. */
+const FRAME = { px: 60, py: 64, pw: 960, ph: 1000 };
+function cropScale(img, zoom){ const [iw, ih] = dims(img); return Math.max(FRAME.pw / iw, FRAME.ph / ih) * (zoom || 1); }
+function clampView(img, view){
+  const [iw, ih] = dims(img), sc = cropScale(img, view.zoom);
+  const hw = FRAME.pw / sc / 2 / iw, hh = FRAME.ph / sc / 2 / ih;
+  view.cx = Math.min(Math.max(view.cx, hw), 1 - hw); view.cy = Math.min(Math.max(view.cy, hh), 1 - hh);
+  return view;
+}
+async function drawFrame(canvas, img, view){
   await loadFonts();
   const W = 1080, H = 1350, g = canvas.getContext('2d');
   g.fillStyle = '#f7f6f2'; g.fillRect(0, 0, W, H);
   const cols = ['#1e3a78', '#2c6a4e', '#8e2b1f', '#d99a1e', '#e6e1d3'];
   for (let x = 0, i = 0; x < W; x += 40, i++){ g.fillStyle = cols[i % 5]; g.fillRect(x, 0, 34, 22); }
-  const px = 60, py = 64, pw = 960, ph = 1000;
-  const [iw, ih] = dims(img), sc = Math.max(pw / iw, ph / ih), sw = pw / sc, sh = ph / sc;
+  const { px, py, pw, ph } = FRAME;
+  const v = clampView(img, Object.assign({ zoom: 1, cx: 0.5, cy: 0.45 }, view || {}));
+  const [iw, ih] = dims(img), sc = cropScale(img, v.zoom), sw = pw / sc, sh = ph / sc;
   g.save(); g.beginPath(); g.rect(px, py, pw, ph); g.clip();
-  g.drawImage(img, (iw - sw) / 2, Math.max(0, (ih - sh) * 0.4), sw, sh, px, py, pw, ph); g.restore();
+  g.drawImage(img, v.cx * iw - sw / 2, v.cy * ih - sh / 2, sw, sh, px, py, pw, ph); g.restore();
   g.strokeStyle = '#c8932a'; g.lineWidth = 5; g.strokeRect(px - 10, py - 10, pw + 20, ph + 20);
   g.strokeStyle = 'rgba(200,147,42,.5)'; g.lineWidth = 1.5; g.strokeRect(px - 18, py - 18, pw + 36, ph + 36);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
@@ -1346,64 +1473,226 @@ async function drawFrame(canvas, img){
   g.fillStyle = '#f2cf6d'; g.font = '34px "Jomolhari", "Noto Serif Tibetan", serif'; g.fillText('བཀྲ་ཤིས་བདེ་ལེགས།', W / 2, 1328);
 }
 
+/* ---------------- public selfie wall (Supabase, public website only) ----------------
+   Talks to Supabase's REST and Storage APIs with the public key; the database's
+   row-level security (supabase/setup.sql) decides what the key may do. */
+const PublicWall = (() => {
+  const url = String(EVENT.supabaseUrl || '').replace(/\/+$/, ''), key = String(EVENT.supabaseKey || '');
+  const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url);
+  const on = !Caps.inViewer && key.length > 20 && (/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) || local);
+  const PATH = /^\d{4}-\d{2}-\d{2}\/[0-9a-f-]{36}(_t)?\.jpg$/;
+  const TOKENS = 'apf26-selfie-tokens';
+  const headers = extra => Object.assign({ apikey: key }, /^eyJ/.test(key) ? { Authorization: 'Bearer ' + key } : {}, extra || {});
+  const imgUrl = p => url + '/storage/v1/object/public/selfies/' + p;
+  const tokens = () => { try { const m = JSON.parse(store.get(TOKENS) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } };
+  const setTokens = m => store.set(TOKENS, JSON.stringify(m));
+  const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  const uuid = () => {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    const h = hex(b); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  };
+  let items = [], loaded = false, note = '', started = false;
+  const setNote = t => { note = t; if (Caps.ready) $('#wallState').textContent = t; };
+
+  async function refresh(){
+    try {
+      const r = await fetch(url + '/rest/v1/selfies?select=id,path,thumb_path,caption,created_at&order=created_at.desc&limit=300', { headers: headers(), cache: 'no-store' });
+      if (!r.ok) throw new Error('list ' + r.status);
+      const rows = await r.json();
+      items = Array.isArray(rows) ? rows.filter(x => x && typeof x.id === 'string' && PATH.test(x.path) && PATH.test(x.thumb_path)) : [];
+      loaded = true; setNote(''); render();
+    } catch (e) {
+      if (!loaded) setNote('The selfie wall could not be loaded right now. It will try again in a minute.');
+    }
+  }
+  function render(){
+    const mine = tokens();
+    $('#wall').hidden = false;
+    $('#wall').replaceChildren(...items.map(it => {
+      const caption = typeof it.caption === 'string' ? it.caption.slice(0, 100) : '';
+      const own = !!mine[it.id], when = (own ? 'Your photo · ' : '') + 'Posted ' + fmtDay(Date.parse(it.created_at));
+      const view = el('button', { type:'button', class:'view', 'aria-label':'View larger, save or share' },
+        imgOrPlaceholder(imgUrl(it.thumb_path), caption ? 'Forum selfie: ' + caption : 'Forum selfie', 'This photo could not be loaded.'));
+      view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when, 'APF-2026-selfie.jpg'));
+      const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ caption ? el('span', { class:'shot-cap', text: caption }) : null, el('span', { class:'shot-by' + (own ? ' shot-mine' : ''), text: when }) ]) ]);
+      if (mine[it.id]) confirmRemove(fig, () => remove(it.id));
+      return fig;
+    }));
+    $('#wallEmpty').hidden = items.length > 0;
+  }
+  async function upload(path, blob){
+    const r = await fetch(url + '/storage/v1/object/selfies/' + path, {
+      method: 'POST', body: blob,
+      headers: headers({ 'Content-Type': 'image/jpeg', 'x-upsert': 'false', 'cache-control': 'max-age=31536000' }),
+    });
+    if (!r.ok) throw { code: r.status === 413 ? 'too_large' : r.status === 429 ? 'rate_limited' : 'upload', status: r.status };
+  }
+  async function post(full, thumb, caption){
+    const id = uuid(), day = new Date().toISOString().slice(0, 10);
+    const path = day + '/' + id + '.jpg', thumbPath = day + '/' + id + '_t.jpg';
+    const token = hex(crypto.getRandomValues(new Uint8Array(24)));
+    const hash = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)));
+    await upload(path, full);
+    await upload(thumbPath, thumb);
+    const r = await fetch(url + '/rest/v1/selfies', {
+      method: 'POST', body: JSON.stringify({ id, path, thumb_path: thumbPath, caption, owner_hash: hash }),
+      headers: headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+    });
+    if (!r.ok){ let msg = ''; try { msg = (await r.json()).message || ''; } catch (e) {} throw { code: /too many/i.test(msg) ? 'rate_limited' : 'insert', status: r.status }; }
+    const m = tokens(); m[id] = token; setTokens(m);
+    await refresh();
+    return id;
+  }
+  async function remove(id){
+    const token = tokens()[id]; if (!token) return;
+    const r = await fetch(url + '/rest/v1/rpc/remove_selfie', { method: 'POST', body: JSON.stringify({ p_id: id, p_token: token }), headers: headers({ 'Content-Type': 'application/json' }) });
+    if (!r.ok) throw new Error('remove ' + r.status);
+    const m = tokens(); delete m[id]; setTokens(m);
+    items = items.filter(x => x.id !== id); render();
+  }
+  function start(){
+    if (!on || started) return; started = true;
+    setNote('Loading the selfie wall…'); refresh();
+    setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 45000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && loaded) refresh(); });
+  }
+  return { on, start, post, remove, note: () => note };
+})();
+
 /* ---------------- selfie composer ---------------- */
 (function composer(){
-  const dlg = $('#composer'), canvas = $('#compCanvas'), status = $('#compStatus'), postBtn = $('#compPost'), saveBtn = $('#compSave'), shareBtn = $('#compShare'), cap = $('#compCaption');
-  let framedFile = null;
-  shareBtn.addEventListener('click', async () => {
-    if (!framedFile) return;
-    try { await navigator.share({ files: [framedFile], title: 'Annual Planning Forum 2026', text: 'At the Annual Planning Forum 2026, Phuentsholing' }); }
-    catch (e) { if (!e || e.name !== 'AbortError') status.textContent = 'Sharing did not work on this device. Save the photo instead.'; }
-  });
+  const dlg = $('#composer'), canvas = $('#compCanvas'), still = $('#compImg'), status = $('#compStatus'), hint = $('#compHint');
+  const postBtn = $('#compPost'), saveBtn = $('#compSave'), shareBtn = $('#compShare'), cap = $('#compCaption'), zoom = $('#compZoom'), consent = $('#compConsent');
+  const isIOS = IS_IOS, canShareFiles = CAN_SHARE_FILES;
+  // After posting: confirm, and offer an immediate undo in case it was a mistake.
+  function posted(id){
+    const s = $('#wallState');
+    s.replaceChildren('Your selfie is on the wall. ');
+    if (id){
+      const undo = el('button', { type:'button', class:'link-btn', text:'Remove it' });
+      undo.addEventListener('click', async () => {
+        undo.disabled = true;
+        try { await PublicWall.remove(id); s.textContent = 'Your selfie was removed from the wall.'; }
+        catch (e) { s.textContent = 'It could not be removed just now. Tap Remove under your photo to try again.'; }
+      });
+      s.append(undo);
+    }
+    $('#selfies').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    const shown = s.textContent;
+    setTimeout(() => { if (s.textContent === shown) updateWallState(); }, 20000);
+  }
+  const target = () => Caps.inViewer ? (canPost() ? 'claude' : null) : (PublicWall.on ? 'public' : null);
+  let photo = null, view = null, busy = false, raf = 0, drag = null;
+
   const openDlg = () => { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); };
   const close = () => { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); };
   $('#compClose').addEventListener('click', close);
-  let busy = false;
+  const showCanvas = () => { still.hidden = true; canvas.hidden = false; };
+  const paint = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (photo) drawFrame(canvas, photo, view); }); };
+  const reset = () => { view = clampView(photo, { zoom: 1, cx: 0.5, cy: 0.45 }); zoom.value = '1'; };
+  // Built synchronously so the share sheet still counts as part of the tap.
+  function fileFromCanvas(){
+    const data = canvas.toDataURL('image/jpeg', 0.92), bin = atob(data.slice(data.indexOf(',') + 1)), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new File([u8], 'APF-2026-selfie.jpg', { type:'image/jpeg' });
+  }
+
+  // Move and zoom the photo inside the frame.
+  canvas.addEventListener('pointerdown', e => { if (!photo) return; drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const r = canvas.getBoundingClientRect(), k = 1080 / r.width, [iw, ih] = dims(photo), sc = cropScale(photo, view.zoom);
+    view.cx = drag.cx - (e.clientX - drag.x) * k / sc / iw;
+    view.cy = drag.cy - (e.clientY - drag.y) * k / sc / ih;
+    clampView(photo, view); paint();
+  });
+  const endDrag = () => { drag = null; };
+  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('keydown', e => {
+    const step = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] }[e.key];
+    if (!step || !photo) return; e.preventDefault();
+    view.cx += step[0] * 0.02; view.cy += step[1] * 0.02; clampView(photo, view); paint();
+  });
+  zoom.addEventListener('input', () => { if (!photo) return; showCanvas(); view.zoom = +zoom.value; clampView(photo, view); paint(); });
+  $('#compReset').addEventListener('click', () => { if (!photo) return; showCanvas(); reset(); paint(); });
+  consent.addEventListener('change', () => { if (target() === 'public') postBtn.disabled = !consent.checked || busy; });
+
   async function choose(input){
     const f = input.files && input.files[0]; input.value = '';
     if (!f) return;
-    if (!/^image\//.test(f.type || 'image/')){ $('#wallState').textContent = 'Choose a photo file (JPG or PNG).'; return; }
+    if (f.type && !/^image\//.test(f.type)){ $('#wallState').textContent = 'Choose a photo file (JPG or PNG).'; return; }
     let img;
     try { img = await loadImage(f); } catch (e) { $('#wallState').textContent = 'That photo could not be opened. Try a JPG or PNG.'; return; }
-    await drawFrame(canvas, img);
-    cap.value = ''; status.textContent = '';
-    postBtn.hidden = !canPost(); postBtn.disabled = false; postBtn.textContent = 'Post to the wall';
-    $('#compCaptionField').hidden = !canPost();
-    saveBtn.hidden = !(Caps.downloads || !Caps.inViewer);
-    framedFile = null; shareBtn.hidden = true;
-    if (!canPost()) status.textContent = Caps.inViewer ? 'Posting is not available with your current access. You can save the framed photo instead.' : '';
+    photo = img; reset(); showCanvas();
+    await drawFrame(canvas, photo, view);
+    const t = target();
+    cap.value = ''; consent.checked = false; status.textContent = '';
+    $('#compCaptionField').hidden = !t;
+    $('#compConsentField').hidden = t !== 'public';
+    $('#compRemoveNote').hidden = !t;
+    postBtn.hidden = !t; postBtn.disabled = t === 'public'; postBtn.textContent = 'Post to the wall';
+    shareBtn.hidden = !canShareFiles; shareBtn.textContent = isIOS ? 'Save or share' : 'Share photo';
+    saveBtn.hidden = Caps.inViewer ? !Caps.downloads : (isIOS && canShareFiles);
+    saveBtn.textContent = isIOS && !Caps.inViewer ? 'Save to Photos' : 'Save framed photo';
+    hint.textContent = 'Drag the photo to move it inside the frame, and use Zoom to get closer.' + (isIOS && canShareFiles ? ' To keep it, tap Save or share, then Save Image.' : '');
+    if (Caps.inViewer && !t) status.textContent = 'Posting is not available with your current access. You can save the framed photo instead.';
     openDlg();
-    if (!Caps.inViewer && navigator.canShare){
-      const b = await toBlob(canvas, 0.92);
-      if (b){ try { const f = new File([b], 'APF-2026-selfie.jpg', { type:'image/jpeg' }); if (navigator.canShare({ files: [f] })){ framedFile = f; shareBtn.hidden = false; } } catch (e) {} }
-    }
   }
   $('#selfieCamBtn').addEventListener('click', () => $('#selfieCam').click());
   $('#selfieFileBtn').addEventListener('click', () => $('#selfieFile').click());
   $('#selfieCam').addEventListener('change', e => choose(e.target));
   $('#selfieFile').addEventListener('change', e => choose(e.target));
-  saveBtn.addEventListener('click', async () => {
-    const blob = await toBlob(canvas, 0.92); if (!blob){ status.textContent = 'The photo could not be prepared.'; return; }
-    if (Caps.downloads){
-      try { await Caps.downloads.save({ filename:'APF-2026-selfie.jpg', data: blob }); status.textContent = 'Saved.'; }
-      catch (e) { status.textContent = e && e.code === 'declined' ? '' : 'Saving is not available here.'; }
-    } else {
-      const a = el('a', { href: URL.createObjectURL(blob), download:'APF-2026-selfie.jpg' }); document.body.append(a); a.click(); a.remove();
+
+  shareBtn.addEventListener('click', async () => {
+    let file; try { file = fileFromCanvas(); } catch (e) { status.textContent = 'The photo could not be prepared.'; return; }
+    try { await navigator.share({ files: [file], title: 'Annual Planning Forum 2026' }); status.textContent = ''; }
+    catch (e) {
+      if (e && e.name === 'AbortError') return;
+      status.textContent = isIOS ? 'Sharing did not work here. Tap Save to Photos instead.' : 'Sharing did not work here. Use Save framed photo instead.';
+      saveBtn.hidden = false;
     }
   });
+  saveBtn.addEventListener('click', async () => {
+    if (Caps.inViewer){
+      const blob = await toBlob(canvas, 0.92); if (!blob){ status.textContent = 'The photo could not be prepared.'; return; }
+      try { await Caps.downloads.save({ filename:'APF-2026-selfie.jpg', data: blob }); status.textContent = 'Saved.'; }
+      catch (e) { status.textContent = e && e.code === 'declined' ? '' : 'Saving is not available here.'; }
+      return;
+    }
+    if (isIOS){
+      // Safari sends downloads to the Files app, so show the picture to press and hold instead.
+      still.src = canvas.toDataURL('image/jpeg', 0.92); still.hidden = false; canvas.hidden = true;
+      status.textContent = 'Press and hold the photo, then tap Save to Photos.';
+      return;
+    }
+    const blob = await toBlob(canvas, 0.92); if (!blob){ status.textContent = 'The photo could not be prepared.'; return; }
+    const href = URL.createObjectURL(blob), a = el('a', { href, download:'APF-2026-selfie.jpg' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(href), 60000);
+    status.textContent = 'Saved to your downloads.';
+  });
+
   postBtn.addEventListener('click', async () => {
-    if (busy || !canPost()) return; busy = true; postBtn.disabled = true; postBtn.textContent = 'Posting…'; status.textContent = '';
+    const t = target(); if (busy || !t) return;
+    if (t === 'public' && !consent.checked){ status.textContent = 'Tick the box first to confirm everyone in the photo is happy for it to be shown.'; return; }
+    busy = true; postBtn.disabled = true; postBtn.textContent = 'Posting…'; status.textContent = '';
     try {
-      const mine = selfieDocs.find(d => d.uid === Caps.uid), shots = mine ? mine.shots.filter(s => s && okId(s.a)) : [];
-      if (shots.length >= 12) throw { code:'limit' };
-      const up = document.createElement('canvas'); up.width = 864; up.height = 1080; up.getContext('2d').drawImage(canvas, 0, 0, 864, 1080);
-      const blob = await toBlob(up, 0.86); if (!blob) throw { code:'prep' };
-      const res = await retryOnce(() => Caps.assets.upload(blob, { type:'image/jpeg' }));
-      const next = shots.concat([{ a: res.id, c: cap.value.trim().slice(0, 100), t: Date.now() }]);
-      await retryOnce(() => Caps.db.doc('selfies/' + Caps.uid).set({ shots: next, t: Date.now() }));
+      const caption = cap.value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 100);
+      const sized = (w, h, q) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0, w, h); return toBlob(c, q); };
+      const full = await sized(864, 1080, 0.86); if (!full) throw { code:'prep' };
+      let postedId = null;
+      if (t === 'public'){
+        const thumb = await sized(432, 540, 0.8); if (!thumb) throw { code:'prep' };
+        postedId = await PublicWall.post(full, thumb, caption);
+      } else {
+        const mine = selfieDocs.find(d => d.uid === Caps.uid), shots = mine ? mine.shots.filter(s => s && okId(s.a)) : [];
+        if (shots.length >= 12) throw { code:'limit' };
+        const res = await retryOnce(() => Caps.assets.upload(full, { type:'image/jpeg' }));
+        const next = shots.concat([{ a: res.id, c: caption, t: Date.now() }]);
+        await retryOnce(() => Caps.db.doc('selfies/' + Caps.uid).set({ shots: next, t: Date.now() }));
+      }
       close();
-      $('#wallState').textContent = 'Your selfie is on the wall.';
-      setTimeout(() => { if ($('#wallState').textContent === 'Your selfie is on the wall.') updateWallState(); }, 5000);
+      posted(postedId);
     } catch (e) {
       status.textContent = e && e.code === 'limit' ? 'You have posted 12 selfies, the most each person can have on the wall. Remove one to add another.' : errText(e);
       postBtn.disabled = false; postBtn.textContent = 'Post to the wall';
@@ -1433,6 +1722,21 @@ async function drawFrame(canvas, img){
   });
 })();
 
+/* ---------------- quick "Add a selfie" button ----------------
+   Opens the phone's picker (camera or gallery) from anywhere on the page; steps aside
+   while the selfie section or the footer is on screen. */
+(function fab(){
+  const btn = $('#fabSelfie');
+  btn.addEventListener('click', () => $('#selfieFile').click());
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  const io = new IntersectionObserver(ents => {
+    ents.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    btn.classList.toggle('is-away', seen.size > 0);
+  }, { threshold: 0.15 });
+  io.observe($('#selfies')); io.observe($('.foot'));
+})();
+
 /* ---------------- nav highlight ---------------- */
 (function nav(){
   const links = $$('.nav a'), ids = links.map(a => a.getAttribute('href').slice(1));
@@ -1445,7 +1749,8 @@ async function drawFrame(canvas, img){
 const SECTIONS = ['invitation', 'agenda', 'venue', 'pictures', 'selfies'];
 function boot(data){
   const h = (location.hash || '').slice(1);
-  if (data && data.entered) Entrance.finish(SECTIONS.includes(h) ? h : null, false);
+  if (!MODERN || store.get(ENTERED_KEY) === '1') Entrance.finish(SECTIONS.includes(h) && h !== 'invitation' ? h : null, false);
+  else if (data && data.entered) Entrance.finish(SECTIONS.includes(h) ? h : null, false);
   else if (SECTIONS.includes(h) && h !== 'invitation') Entrance.finish(h, false);
   else Entrance.show();
 }
