@@ -112,13 +112,12 @@ width (375 px) before asking for review.
 - The door scene greets every visit (the organisers chose this on 2026-11-30). Links ending in
   `#agenda`, `#venue`, `#pictures` or `#selfies` skip it, and the footer button replays it.
   The entrance: a white khadar (scarf of welcome) is draped across the doors; tapping lifts it
-  away, the doors swing open, and the view moves through the doorway. All sound is synthesised
-  in `Sound` (no audio files): silk swish, iron bolt, two-leaf wooden creak with air, a singing
-  bowl on D, then a short phrase on a modelled dong lingm (Bhutan's front-blown six-holed
-  bamboo flute: breathy, slides from half-covered holes, breath tremolo; pentatonic, ending on D)
-  over a soft D/A drone. No openly licensed lingm recording was found (Smithsonian Folkways 1978
-  and the CNRS/CREM archive hold real ones, not reusable); a recording the organisers have
-  permission to use can replace the model.
+  away, the doors swing open, and the view moves through the doorway. The sound is one file,
+  `public/sound/welcome.mp3`, played by an `<audio>` element (plays at media volume and with an
+  iPhone's silent switch on; generated web audio was too quiet and too low-pitched for phone
+  speakers). It holds synthesised door sounds kept above ~400 Hz, then a real lingm phrase from
+  RTB45's Thimphu market recording on Freesound (CC BY 4.0, credited in the footer and
+  `public/sound/CREDITS.json`). Rebuild it with `tools/entrance-sound.html` + `tools/wav_to_mp3.py`.
 - Postcards (`POSTCARDS`) are real photos from Wikimedia Commons in `public/postcards/`,
   cropped to 1200×900. Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
