@@ -10,21 +10,29 @@ Live site: https://chimileo.github.io/apf-2026-invitation/
 ## Confirmed facts (do not change without the organisers)
 
 - Event: Annual Planning Forum 2026, for Planning Officers.
-- Dates: Monday 7 to Friday 11 December 2026. Registration from 08:30 on the 7th (Bhutan time, UTC+6).
+- Dates: Sunday 13 to Tuesday 15 December 2026 (three days). Registration from 09:00 on the 13th,
+  close at 17:00 on the 15th (Bhutan time, UTC+6). Changed from 7–11 December on 2026-11-30.
+- Theme: “Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”.
 - Venue: Tashi Namgay Grand, Phuentsholing, Chhukha Dzongkhag.
 - Host: Office of Cabinet Affairs and Strategic Coordination (OCASC).
 - Dzongkha greeting: སྐུ་གཟུགས་བཟང་པོ་ལགས། (spelling given by OCASC). Farewell: བཀྲ་ཤིས་བདེ་ལེགས།
   Do not "correct" Dzongkha text; ask a Dzongkha speaker first.
-- The agenda in `AGENDA` is a made-up placeholder, shown on purpose until the official
-  programme arrives. Keep the "draft programme" wording until it is replaced.
+- The agenda in `AGENDA` comes from OCASC's draft agenda (a Google Doc kept by the organisers).
+  It is still a draft, so keep the "draft programme" wording until OCASC confirms it.
+- Leads are shown as offices or roles only (OCASC, DG OCASC, RCSC, DMDF MoF and so on).
+  The organisers decided: no individual names, and nothing marked TBC or left blank in the
+  draft, until speakers are confirmed. Leave the lead empty rather than guess.
 
 ## Layout
 
 - `src/invitation.html` is the master page: all HTML, CSS and JavaScript in one file.
   Edit this, never `_site/`.
   - Event details live in the `EVENT` object near the top of the `<script>`.
-  - The programme is the `AGENDA` array right after it: `[time, title, detail, type]`,
-    where type is one of Arrival, Ceremony, Plenary, Working session, Field visit, Break, Social.
+  - The programme is the `AGENDA` array right after it. Each day has `date`, `dow`, `num`,
+    `theme` (short, for the tab), `title`, `about` and `items`; each item is
+    `[start, end, title, detail, type, lead]`, where type is one of Arrival, Ceremony, Plenary,
+    Working session, Field visit, Break, Social. The day tabs and weekday chips are sized for
+    three days (`repeat(3, …)` in `.days` and `.weekdays`); change both if the day count changes.
 - `src/head.html` is the public `<head>`: page title, link-preview (Open Graph) tags and
   the robots `noindex` tag. If the site moves to a new address, update `og:url` and `og:image` here.
 - `public/` is copied to the site as is: `og.jpg` (link-preview picture), `photos.json` and `photos/`.

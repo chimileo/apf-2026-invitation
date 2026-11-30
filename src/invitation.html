@@ -1,6 +1,6 @@
 <title>Annual Planning Forum 2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Invitation to the Annual Planning Forum 2026 for Planning Officers, Phuentsholing, 7–11 December 2026.">
+<meta name="description" content="Invitation to the Annual Planning Forum 2026 for Planning Officers, Phuentsholing, 13–15 December 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jomolhari&family=Marcellus&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap">
@@ -214,7 +214,7 @@ section{scroll-margin-top:84px}
 .d-label{font:600 11px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--panel-muted)}
 .d-num{font:400 clamp(3.6rem,8vw,5.4rem)/.95 var(--f-display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .d-month{font:400 22px/1.2 var(--f-display)}
-.weekdays{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.weekdays{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .weekdays li{border:1px solid var(--panel-line);padding:8px 4px;text-align:center;font:600 11px/1.2 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--panel-muted)}
 .weekdays li b{display:block;font:400 20px/1.1 var(--f-display);letter-spacing:0;color:var(--panel-ink);margin-top:3px;font-variant-numeric:tabular-nums}
 .weekdays li.is-today{background:#e0b04a;border-color:#e0b04a;color:#3a2307}
@@ -231,7 +231,7 @@ section{scroll-margin-top:84px}
 .cal{display:flex;flex-wrap:wrap;gap:8px}
 
 /* agenda */
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:32px 0 22px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:32px 0 22px}
 @media (max-width:760px){.days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.day-tab{flex:0 0 138px;scroll-snap-align:start}}
 .day-tab{text-align:left;padding:14px 16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:2px;cursor:pointer;display:grid;gap:4px;align-content:start;position:relative}
 .dt-dow{font:700 11px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -248,6 +248,11 @@ section{scroll-margin-top:84px}
 .s-time{font:400 20px/1.2 var(--f-display);font-variant-numeric:tabular-nums;color:var(--kemar-text)}
 .s-title{font-weight:600;font-size:17px;line-height:1.35}
 .s-detail{color:var(--muted);font-size:15px;margin-top:3px}
+.s-time small{display:block;font:500 12px/1.4 var(--f-ui);color:var(--muted);letter-spacing:.02em;margin-top:2px}
+.s-lead{margin-top:6px;font-size:14px;color:var(--ink)}
+.s-lead span{font:700 10px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--kemar-text);margin-right:8px}
+.day-about{margin:0 0 18px;max-width:70ch;color:var(--muted);font:italic 400 17px/1.5 var(--f-prose)}
+.theme-line{font:italic 400 clamp(17px,1.8vw,19px)/1.45 var(--f-prose);margin-top:14px!important;padding-left:14px;border-left:2px solid var(--gold);max-width:46ch}
 .chip{--chip:var(--muted);font:700 10.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:999px;color:var(--chip);background:color-mix(in srgb,var(--chip) 13%,transparent);white-space:nowrap;justify-self:end}
 .chip[data-t="Ceremony"]{--chip:var(--kemar-text)}
 .chip[data-t="Plenary"]{--chip:var(--lapis)}
@@ -422,7 +427,7 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
         <p class="fp-lead">You are cordially invited to the</p>
         <p class="fp-title">Annual Planning Forum</p>
         <p class="fp-sub">2026 · for Planning Officers</p>
-        <p class="fp-when">7–11 December 2026 · Tashi Namgay Grand, Phuentsholing</p>
+        <p class="fp-when">13–15 December 2026 · Tashi Namgay Grand, Phuentsholing</p>
       </div>
       <span class="f-win l" aria-hidden="true"></span>
       <span class="f-win r" aria-hidden="true"></span>
@@ -465,7 +470,7 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
     <div class="wrap head-in">
       <a class="mark" href="#invitation">
         <span class="mark-seal" aria-hidden="true">APF</span>
-        <span class="mark-name">Annual Planning Forum 2026<small>Phuentsholing · 7–11 Dec</small></span>
+        <span class="mark-name">Annual Planning Forum 2026<small>Phuentsholing · 13–15 Dec</small></span>
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#invitation">Invitation</a>
@@ -488,29 +493,28 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
           <p class="lead"><span data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</span> requests the pleasure of your presence at the</p>
           <h1 id="heroTitle" tabindex="-1">Annual Planning Forum <span>2026</span></h1>
           <p class="for">for Planning Officers</p>
-          <p class="when">from Monday, 7 December to Friday, 11 December 2026<br>in Phuentsholing, Chhukha Dzongkhag</p>
-          <p class="purpose">The Forum brings together Planning Officers from ministries, agencies, Dzongkhags and Thromdes to take stock of progress under the 13th Five Year Plan, prepare the annual plans for the coming fiscal year, and share what is working across the planning community.</p>
+          <p class="theme-line">“Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”</p>
+          <p class="when">from Sunday, 13 December to Tuesday, 15 December 2026<br>in Phuentsholing, Chhukha Dzongkhag</p>
+          <p class="purpose">Over three days, Planning Officers from across government will take stock of where we stand at the mid-point of the 13th Five Year Plan, look at the tools we need to deliver it, and name the bottlenecks to clear in its second half.</p>
           <p class="sign">With warm regards,<span data-bind="host">Office of Cabinet Affairs and Strategic Coordination</span></p>
         </article>
 
         <aside class="details" aria-label="Event details">
           <div class="datebox">
             <span class="d-label">Save the dates</span>
-            <span class="d-num">7–11</span>
+            <span class="d-num">13–15</span>
             <span class="d-month">December 2026</span>
             <ol class="weekdays" id="weekdays">
-              <li data-date="2026-12-07">Mon<b>7</b></li>
-              <li data-date="2026-12-08">Tue<b>8</b></li>
-              <li data-date="2026-12-09">Wed<b>9</b></li>
-              <li data-date="2026-12-10">Thu<b>10</b></li>
-              <li data-date="2026-12-11">Fri<b>11</b></li>
+              <li data-date="2026-12-13">Sun<b>13</b></li>
+              <li data-date="2026-12-14">Mon<b>14</b></li>
+              <li data-date="2026-12-15">Tue<b>15</b></li>
             </ol>
           </div>
           <dl class="facts">
             <div><dt>Place</dt><dd>Phuentsholing, Chhukha Dzongkhag</dd></div>
             <div><dt>Venue</dt><dd data-bind="venueName">Tashi Namgay Grand</dd></div>
             <div><dt>Host</dt><dd data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</dd></div>
-            <div><dt>Registration</dt><dd>Monday 7 December, from 08:30</dd></div>
+            <div><dt>Registration</dt><dd>Sunday 13 December, from 09:00</dd></div>
             <div><dt>Dress</dt><dd>National dress, with kabney or rachu for the opening and closing ceremonies</dd></div>
             <div><dt>R.S.V.P.</dt><dd>Kindly confirm your participation with <span data-bind="hostShort">OCASC</span>.</dd></div>
           </dl>
@@ -536,7 +540,7 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
         <header class="sec-head">
           <p class="eyebrow">Programme</p>
           <h2>Agenda</h2>
-          <p class="sec-lede">Five days, from the opening Marchang to the adoption of the Forum's recommendations. This is a draft programme and timings may change.</p>
+          <p class="sec-lede">Three days around one question: how planners carry the 13th Five Year Plan through its second half. This is a draft programme and timings may change.</p>
         </header>
         <div class="days" id="dayTabs" role="tablist" aria-label="Forum days"></div>
         <div id="dayPanel" role="tabpanel"></div>
@@ -565,7 +569,7 @@ dialog::backdrop{background:rgba(10,12,24,.7)}
             </div>
             <dl class="info">
               <div><dt>December weather</dt><dd>Mild and mostly dry. Expect warm afternoons around 22 °C and cool evenings around 12 °C.</dd></div>
-              <div><dt>By road</dt><dd>From Thimphu, the highway runs through Chuzom, Chhukha and Gedu. Plan to arrive on Sunday 6 December.</dd></div>
+              <div><dt>By road</dt><dd>From Thimphu, the highway runs through Chuzom, Chhukha and Gedu. Plan to arrive on Saturday 12 December.</dd></div>
               <div><dt>Accommodation</dt><dd>Details will be shared with confirmed participants.</dd></div>
               <div><dt>Dress</dt><dd>National dress throughout, with kabney or rachu for the opening and closing ceremonies.</dd></div>
               <div><dt>Bring</dt><dd>A laptop, your agency's latest plan progress figures, and a light jacket for the evenings.</dd></div>
@@ -683,59 +687,57 @@ const EVENT = {
   venueAddress: 'Phuentsholing, Chhukha Dzongkhag',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tashi%20Namgay%20Grand%2C%20Phuentsholing%2C%20Bhutan',
   albumUrl: '',                       // optional: a shared photo album link for selfies
-  startUtc: '20261207T023000Z',       // 08:30 Bhutan time, Mon 7 Dec
-  endUtc:   '20261211T070000Z',       // 13:00 Bhutan time, Fri 11 Dec
-  start: Date.parse('2026-12-07T08:30:00+06:00'),
-  end:   Date.parse('2026-12-11T13:00:00+06:00'),
+  startUtc: '20261213T030000Z',       // 09:00 Bhutan time, Sun 13 Dec
+  endUtc:   '20261215T110000Z',       // 17:00 Bhutan time, Tue 15 Dec
+  start: Date.parse('2026-12-13T09:00:00+06:00'),
+  end:   Date.parse('2026-12-15T17:00:00+06:00'),
 };
 
+/* From OCASC's draft agenda. Leads are offices only: no personal names, nothing TBC.
+   Item: [start, end, title, detail, type, lead] */
 const AGENDA = [
-  { date:'2026-12-07', dow:'Mon', num:'7', theme:'Arrival and opening', items:[
-    ['08:30','Registration and welcome tea','Collect your Forum kit at the registration desk.','Arrival'],
-    ['09:30','Marchang and opening ceremony','A traditional offering to mark an auspicious beginning.','Ceremony'],
-    ['10:15','Opening address','Chief Guest, to be confirmed.','Ceremony'],
-    ['11:00','Keynote: the 13th Five Year Plan at mid-point','Where we stand on plan outcomes, and what the remaining years ask of planners.','Plenary'],
-    ['12:30','Lunch','','Break'],
-    ['14:00','State of plan implementation','Progress on outcomes and key performance indicators across sectors.','Plenary'],
-    ['15:30','Tea','','Break'],
-    ['16:00','Orientation and working groups','Introductions, ways of working and group allocation.','Working session'],
-    ['19:00','Welcome dinner','','Social'],
+  { date:'2026-12-13', dow:'Sun', num:'13', theme:'Taking stock', title:'Where are we right now?',
+    about:'Taking stock at the 13th FYP mid-point: the global context, where Bhutan stands, and whether we are on track.', items:[
+    ['09:00','09:30','Registration','','Arrival','OCASC / AFD'],
+    ['09:30','09:45','Opening and keynote address','','Ceremony',"Hon'ble Cabinet Secretary"],
+    ['09:45','10:15','Overview and strategic direction','A recap of the 2025 Forum and what it achieved; expectations for this Forum and a mid-course reflection on the 13th FYP.','Plenary','DG, OCASC'],
+    ['10:15','10:45','Tea break and group photo','','Break',''],
+    ['10:45','11:45','Where the world is headed: opportunities and challenges','Where does Bhutan stand, and are we gearing up to take advantage? Includes a session on Gross National Happiness.','Plenary',''],
+    ['11:45','12:30','Where are we right now?','The current macroeconomic and social status of the nation.','Plenary','SPD, OCASC'],
+    ['12:30','13:30','Lunch','','Break',''],
+    ['13:30','14:00','Are we on track? National level','Against the 13th FYP outcome indicators (2029), the 2034 strategic framework and 10x (2050).','Plenary','DG, OCASC'],
+    ['14:00','15:00','Are we on track? Economic Cluster','Joint agency presentations on results and delivery: funding, capacity, and policy and tool gaps.','Plenary','Economic Cluster agencies'],
+    ['15:00','15:45','Are we on track? Social Cluster','Joint agency presentations on results and delivery: funding, capacity, and policy and tool gaps.','Plenary','Social Cluster agencies'],
+    ['15:45','16:00','Tea break','','Break',''],
+    ['16:00','17:00','Are we on track? Governance and Security Clusters','Joint agency presentations, followed by a plenary on gaps common to all clusters.','Plenary','Governance and Security Cluster agencies'],
+    ['17:00','17:15','Day 1 wrap-up: key takeaways','','Plenary','OCASC'],
   ]},
-  { date:'2026-12-08', dow:'Tue', num:'8', theme:'Taking stock', items:[
-    ['09:00','Recap and overview of the day','','Plenary'],
-    ['09:15','Panel: lessons from sector implementation','Ministries and agencies on what has moved and what has stalled.','Plenary'],
-    ['11:00','Tea','','Break'],
-    ['11:30','Panel: Local Government plans','Dzongkhags, Gewogs and Thromdes on delivering at the local level.','Plenary'],
-    ['13:00','Lunch','','Break'],
-    ['14:00','Working groups: bottlenecks and fixes','Cluster groups work through implementation issues.','Working session'],
-    ['15:30','Tea','','Break'],
-    ['16:00','Group report-back','','Plenary'],
-    ['17:00','Close of day','','Break'],
+  { date:'2026-12-14', dow:'Mon', num:'14', theme:'The toolkit', title:'How do we get there?',
+    about:'Equipping ourselves to deliver: plans and policies, finance and people, discipline of implementation, and the role of PPDs.', items:[
+    ['09:00','09:15','Recap of Day 1','','Plenary','OCASC'],
+    ['09:15','10:00','Building blocks: the PPD skillset we need','The roles and competencies PPDs need to deliver: good plans and policies, financial and human resource mobilisation, and discipline of action.','Plenary','DG, OCASC'],
+    ['10:00','11:00','Good plans and policies','Relevant and coherent plans, and policy harmonisation that is timely, coherent and conducive.','Plenary','NPCD, OCASC'],
+    ['11:00','11:15','Tea break','','Break',''],
+    ['11:15','12:30','Timely and adequate financial resources','Resource mobilisation for an LDC-graduated country: the changing global landscape of development finance, and financing the plan at home. Followed by questions and answers.','Plenary','DMDF, MoF, with a guest speaker'],
+    ['12:30','13:30','Lunch','','Break',''],
+    ['13:30','14:15','Timely and adequate human resources','Workforce planning and the capacity to deliver the plan.','Plenary','RCSC'],
+    ['14:15','15:30','Discipline of action to implement','Delivering and monitoring policies and plans, with a discussion of the APA guidelines.','Plenary','SED, OCASC'],
+    ['15:30','15:45','Tea break','','Break',''],
+    ['15:45','16:45','The role of PPDs in all of the above','Aligning to plans, leading resource mobilisation and leading the APA. Open discussion.','Working session','OCASC and all PPDs'],
+    ['16:45','17:00','Day 2 wrap-up: key takeaways','','Plenary','OCASC'],
   ]},
-  { date:'2026-12-09', dow:'Wed', num:'9', theme:'Planning the year ahead', items:[
-    ['09:00','The annual planning and budgeting calendar','Key dates and requirements for the coming fiscal year.','Plenary'],
-    ['10:30','Tea','','Break'],
-    ['11:00','Clinic: results-based annual plans','Writing indicators, baselines and targets that hold up to review.','Working session'],
-    ['13:00','Lunch','','Break'],
-    ['14:00','Field visit','Phuentsholing Thromde development sites, to be confirmed.','Field visit'],
-    ['18:00','Return to the venue','','Break'],
-  ]},
-  { date:'2026-12-10', dow:'Thu', num:'10', theme:'Evidence and tools', items:[
-    ['09:00','Data and statistics for planning','Using administrative and survey data to set and track targets.','Plenary'],
-    ['10:30','Tea','','Break'],
-    ['11:00','Demonstration: planning and monitoring systems','A walk-through of the digital tools used for plan reporting.','Working session'],
-    ['13:00','Lunch','','Break'],
-    ['14:00','Peer exchange: practice that works','Short presentations from Planning Officers across agencies.','Plenary'],
-    ['15:30','Tea','','Break'],
-    ['16:00','Working groups: draft recommendations','','Working session'],
-    ['19:00','Cultural evening','','Social'],
-  ]},
-  { date:'2026-12-11', dow:'Fri', num:'11', theme:'Way forward', items:[
-    ['09:00','Presentation of group recommendations','','Plenary'],
-    ['10:30','Tea','','Break'],
-    ['11:00','Adoption of the Forum recommendations','','Plenary'],
-    ['12:00','Closing ceremony and vote of thanks','','Ceremony'],
-    ['13:00','Lunch and departure','','Break'],
+  { date:'2026-12-15', dow:'Tue', num:'15', theme:'Clearing the bottlenecks', title:'What are the challenges?',
+    about:"Ensuring we get there: new capabilities such as AI, and planning officers' voices on the future of planning.", items:[
+    ['09:00','09:15','Recap of Day 2','','Plenary','OCASC'],
+    ['09:15','10:30','AI capability building, part I','AI for planning and policy work: concepts and use cases.','Working session','Guest facilitator, Pelsung'],
+    ['10:30','10:45','Tea break','','Break',''],
+    ['10:45','13:00','AI capability building, part II','Hands-on application to PPD tasks.','Working session','Guest facilitator, Pelsung'],
+    ['13:00','14:00','Lunch','','Break',''],
+    ['14:00','15:00','Sensitisation on the NHCDP and other updates','','Plenary','BIL'],
+    ['15:00','15:15','Tea break','','Break',''],
+    ['15:15','16:00','Voices of Planning Officers and the future of planning','The bottlenecks to clear to make sure we get there: an open floor for planning officers.','Working session','OCASC'],
+    ['16:00','16:30','Way forward','Consolidated takeaways and commitments from the three days.','Plenary','OCASC'],
+    ['16:30','17:00','Closing remarks','','Ceremony','OCASC'],
   ]},
 ];
 
@@ -767,10 +769,10 @@ const fmtDay = t => { try { return new Date(t).toLocaleDateString('en-GB', { day
 $$('[data-bind]').forEach(n => { const k = n.getAttribute('data-bind'); if (EVENT[k]) n.textContent = EVENT[k]; });
 $('#mapLink').href = EVENT.mapUrl;
 const calTitle = 'Annual Planning Forum 2026';
-const calDetails = 'Annual Planning Forum for Planning Officers, 7–11 December 2026, Phuentsholing.';
+const calDetails = 'Annual Planning Forum for Planning Officers, 13–15 December 2026, Phuentsholing.';
 const calLoc = EVENT.venueName && !/announced/i.test(EVENT.venueName) ? EVENT.venueName + ', Phuentsholing, Bhutan' : 'Phuentsholing, Bhutan';
 $('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(calTitle) + '&dates=' + EVENT.startUtc + '/' + EVENT.endUtc + '&details=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
-$('#calOutlook').href = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + encodeURIComponent(calTitle) + '&startdt=2026-12-07T02%3A30%3A00Z&enddt=2026-12-11T07%3A00%3A00Z&body=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
+$('#calOutlook').href = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + encodeURIComponent(calTitle) + '&startdt=2026-12-13T03%3A00%3A00Z&enddt=2026-12-15T11%3A00%3A00Z&body=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
 if (EVENT.albumUrl){ const a = $('#albumLink'); a.href = EVENT.albumUrl; a.hidden = false; }
 
 /* ---------------- sound (synthesised, no files) ---------------- */
@@ -988,7 +990,7 @@ function tick(){
     msg.textContent = 'until registration opens in Phuentsholing';
   } else {
     $('#countdown').hidden = true;
-    if (now <= EVENT.end){ const i = AGENDA.findIndex(d => d.date === bttDate()); msg.textContent = i >= 0 ? 'The Forum is under way: Day ' + (i + 1) + ' of 5.' : 'The Forum is under way.'; }
+    if (now <= EVENT.end){ const i = AGENDA.findIndex(d => d.date === bttDate()); msg.textContent = i >= 0 ? 'The Forum is under way: Day ' + (i + 1) + ' of ' + AGENDA.length + '.' : 'The Forum is under way.'; }
     else msg.textContent = 'Thank you for joining the Forum in Phuentsholing.';
   }
   const today = bttDate();
@@ -1019,14 +1021,20 @@ tick(); setInterval(tick, 30000);
     const d = AGENDA[i];
     panel.setAttribute('aria-labelledby', 'tab-' + d.date);
     let nowIdx = -1;
-    if (d.date === today){ const n = bttNow(), cur = n.getUTCHours() * 60 + n.getUTCMinutes(); d.items.forEach((it, k) => { if (minutes(it[0]) <= cur) nowIdx = k; }); }
+    if (d.date === today){ const n = bttNow(), cur = n.getUTCHours() * 60 + n.getUTCMinutes(); d.items.forEach((it, k) => { if (minutes(it[0]) <= cur && cur < minutes(it[1])) nowIdx = k; }); }
     const dateLabel = new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', timeZone:'UTC' });
+    const quiet = t => t === 'Break' || t === 'Arrival';
     panel.replaceChildren(
-      el('div', { class:'day-head' }, [ el('h3', { text: 'Day ' + (i + 1) + ': ' + d.theme }), el('p', { text: dateLabel }) ]),
-      el('ol', { class:'sched' }, d.items.map((it, k) => el('li', { class: (it[3] === 'Break' || it[3] === 'Arrival' ? 'is-break' : '') + (k === nowIdx ? ' is-now' : '') }, [
-        el('span', { class:'s-time', text: it[0] }),
-        el('div', {}, [ el('div', { class:'s-title' }, [ it[1], k === nowIdx ? el('span', { class:'now-tag', text:'Now' }) : null ]), it[2] ? el('div', { class:'s-detail', text: it[2] }) : null ]),
-        (it[3] === 'Break' || it[3] === 'Arrival') ? el('span') : el('span', { class:'chip', 'data-t': it[3], text: it[3] }),
+      el('div', { class:'day-head' }, [ el('h3', { text: 'Day ' + (i + 1) + ': ' + d.title }), el('p', { text: dateLabel }) ]),
+      d.about ? el('p', { class:'day-about', text: d.about }) : null,
+      el('ol', { class:'sched' }, d.items.map(([start, end, title, detail, type, lead], k) => el('li', { class: (quiet(type) ? 'is-break' : '') + (k === nowIdx ? ' is-now' : '') }, [
+        el('span', { class:'s-time' }, [ start, end ? el('small', { text: 'to ' + end }) : null ]),
+        el('div', {}, [
+          el('div', { class:'s-title' }, [ title, k === nowIdx ? el('span', { class:'now-tag', text:'Now' }) : null ]),
+          detail ? el('div', { class:'s-detail', text: detail }) : null,
+          lead ? el('div', { class:'s-lead' }, [ el('span', { text:'Lead' }), lead ]) : null,
+        ]),
+        quiet(type) ? el('span') : el('span', { class:'chip', 'data-t': type, text: type }),
       ])))
     );
   }
@@ -1331,7 +1339,7 @@ async function drawFrame(canvas, img){
   g.strokeStyle = 'rgba(200,147,42,.5)'; g.lineWidth = 1.5; g.strokeRect(px - 18, py - 18, pw + 36, ph + 36);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   g.fillStyle = '#8e2b1f'; g.font = '52px "Marcellus", Georgia, serif'; g.fillText('ANNUAL PLANNING FORUM 2026', W / 2, 1150);
-  g.fillStyle = '#1c1e2a'; g.font = 'italic 36px "Spectral", Georgia, serif'; g.fillText('Phuentsholing · 7–11 December 2026', W / 2, 1204);
+  g.fillStyle = '#1c1e2a'; g.font = 'italic 36px "Spectral", Georgia, serif'; g.fillText('Phuentsholing · 13–15 December 2026', W / 2, 1204);
   g.fillStyle = '#5a5c68'; g.font = '600 22px "Hanken Grotesk", Arial, sans-serif'; g.fillText('F O R   P L A N N I N G   O F F I C E R S', W / 2, 1248);
   g.fillStyle = '#8e2b1f'; g.fillRect(0, 1280, W, 70);
   for (const x of [120, 200, 880, 960]){ g.beginPath(); g.arc(x, 1315, 17, 0, 6.283); g.fillStyle = '#e2b23f'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#5e1a11'; g.stroke(); }
