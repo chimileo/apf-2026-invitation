@@ -1,0 +1,139 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Build the entrance sound</title>
+<!--
+  Builds public/sound/welcome.mp3: the door opening, then (when LINGM is set) a real lingm phrase.
+
+  1. If there is a lingm recording the organisers may use, put it next to this file as
+     lingm-source.mp3 (any format the browser decodes: mp3, m4a, ogg, wav) and set LINGM below
+     to the seconds to use. Not RTB45's "Thimphu Musical Instrument Market" on Freesound: it is
+     tagged lingm but the instrument is a jaling.
+  2. Serve this folder with a server that accepts POST /save?name=… and open this page; or
+     open it any way you like and use the "Download WAV" link it shows.
+  3. Convert the WAV to MP3 (python tools/wav_to_mp3.py entrance.wav public/sound/welcome.mp3).
+
+  The door sounds are synthesised here. Sounds are kept in the range phone
+  speakers can play (roughly above 400 Hz) and the mix is levelled loud, because a phone
+  speaker barely reproduces low thuds or low notes.
+-->
+<body style="font:14px system-ui;margin:24px">
+<p id="status">Rendering…</p>
+<script>
+// The lingm phrase: e.g. { file: 'lingm-source.mp3', from: 12.0, to: 19.0, at: 1.85 } plays
+// seconds 12-19 of the recording, starting 1.85 s into the entrance. null = door sounds only.
+const LINGM = null;
+const SR = 44100, LENGTH = LINGM ? LINGM.at + (LINGM.to - LINGM.from) + 0.5 : 4.6;
+
+function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function noise(c, secs, seed){ const r = rng(seed), len = Math.max(1, Math.floor(c.sampleRate * secs)), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; return b; }
+function env(g, t, peak, attack, release){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + attack + release); }
+function filt(c, type, f, q){ const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; if (q) x.Q.value = q; return x; }
+
+// The silk khadar lifting away.
+function swish(c, out, t){
+  const n = c.createBufferSource(); n.buffer = noise(c, 0.7, 5);
+  const bp = filt(c, 'bandpass', 1200, 0.8); bp.frequency.exponentialRampToValueAtTime(5200, t + 0.6);
+  const g = c.createGain(); env(g, t, 0.22, 0.2, 0.45);
+  n.connect(bp); bp.connect(g); g.connect(out); n.start(t);
+}
+// An iron bolt sliding back, then its clack and ring.
+function bolt(c, out, t){
+  const n = c.createBufferSource(); n.buffer = noise(c, 0.24, 3);
+  const bp = filt(c, 'bandpass', 2400, 5); bp.frequency.linearRampToValueAtTime(1500, t + 0.2);
+  const ng = c.createGain(); env(ng, t, 0.3, 0.04, 0.18); n.connect(bp); bp.connect(ng); ng.connect(out); n.start(t);
+  const k = t + 0.21;
+  const click = c.createBufferSource(); click.buffer = noise(c, 0.06, 9);
+  const cb = filt(c, 'bandpass', 3000, 2); const cg = c.createGain(); env(cg, k, 0.9, 0.002, 0.06);
+  click.connect(cb); cb.connect(cg); cg.connect(out); click.start(k);
+  for (const [f, a, d] of [[1480, 0.28, 0.4], [2290, 0.16, 0.28], [3410, 0.08, 0.18]]){
+    const m = c.createOscillator(); m.frequency.value = f; const mg = c.createGain(); env(mg, k, a, 0.003, d);
+    m.connect(mg); mg.connect(out); m.start(k); m.stop(k + d + 0.05);
+  }
+  const o = c.createOscillator(); o.frequency.setValueAtTime(140, k); o.frequency.exponentialRampToValueAtTime(70, k + 0.2);
+  const og = c.createGain(); env(og, k, 0.25, 0.005, 0.25); o.connect(og); og.connect(out); o.start(k); o.stop(k + 0.35);
+}
+// A heavy wooden leaf turning on its hinge: stick-slip friction through timber resonances.
+function creak(c, out, t, dur, seed){
+  const len = Math.floor(SR * dur), b = c.createBuffer(1, len, SR), d = b.getChannelData(0), r = rng(seed);
+  let pos = 0;
+  while (pos < dur){
+    const x = pos / dur;
+    const rate = 10 + 48 * Math.pow(Math.sin(Math.PI * Math.min(1, x * 1.05)), 0.8) + 8 * Math.sin(x * 17 + seed) + 5 * Math.sin(x * 41);
+    const e = Math.min(1, x * 7) * Math.min(1, (1 - x) * 3), amp = e * (0.6 + 0.4 * r());
+    const i0 = Math.floor(pos * SR), L = Math.floor(SR * 0.005);
+    for (let k = 0; k < L && i0 + k < len; k++) d[i0 + k] += amp * (r() * 2 - 1) * Math.exp(-k / (SR * 0.0012));
+    pos += (1 / Math.max(6, rate)) * (0.8 + 0.4 * r());
+  }
+  const src = c.createBufferSource(); src.buffer = b;
+  const mix = c.createGain(); mix.gain.value = 2.8;
+  for (const [a, m, z, q, gv] of [[500, 720, 560, 5, 2.2], [1000, 1350, 1080, 8, 1.8], [1900, 2500, 2050, 14, 1.0]]){
+    const f = filt(c, 'bandpass', a, q); f.frequency.linearRampToValueAtTime(m, t + dur * 0.55); f.frequency.linearRampToValueAtTime(z, t + dur);
+    f.frequency.setValueAtTime(a, t);
+    const g = c.createGain(); g.gain.value = gv; src.connect(f); f.connect(g); g.connect(mix);
+  }
+  const lp = filt(c, 'lowpass', 5000); mix.connect(lp); lp.connect(out); src.start(t);
+}
+// Air moving as the doors swing wide.
+function air(c, out, t, dur){
+  const n = c.createBufferSource(); n.buffer = noise(c, dur, 13);
+  const bp = filt(c, 'bandpass', 600, 0.7); bp.frequency.setValueAtTime(600, t); bp.frequency.linearRampToValueAtTime(1400, t + dur * 0.6);
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14, t + dur * 0.55); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(bp); bp.connect(g); g.connect(out); n.start(t);
+}
+// A bright ritual bell (dril bu), struck once, in the range a phone plays well.
+function bell(c, out, t){
+  const g = c.createGain(); g.gain.value = 0.42; g.connect(out);
+  for (const [ratio, amp, dec] of [[1, 1, 3.2], [2.76, 0.45, 1.8], [5.4, 0.2, 0.9], [8.9, 0.08, 0.5]]){
+    for (const det of [-0.9, 1.1]){
+      const o = c.createOscillator(); o.frequency.value = 880 * ratio + det * ratio;
+      const og = c.createGain(); env(og, t, amp * 0.5, 0.004, dec); o.connect(og); og.connect(g); o.start(t); o.stop(t + dec + 0.1);
+    }
+  }
+}
+// The real lingm phrase, cleaned of rumble and hiss, faded in and out.
+async function lingm(c, out){
+  const data = await (await fetch(LINGM.file)).arrayBuffer();
+  const audio = await c.decodeAudioData(data);
+  const s = c.createBufferSource(); s.buffer = audio;
+  const hp = filt(c, 'highpass', 240, 0.7), lp = filt(c, 'lowpass', 6500, 0.7);
+  const g = c.createGain(), dur = LINGM.to - LINGM.from, t = LINGM.at;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(2.2, t + 0.12);
+  g.gain.setValueAtTime(2.2, t + dur - 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(out);
+  s.start(t, LINGM.from, dur);
+}
+
+function wav(buffer){
+  const x = buffer.getChannelData(0), n = x.length, b = new DataView(new ArrayBuffer(44 + n * 2));
+  const w = (o, s) => [...s].forEach((ch, i) => b.setUint8(o + i, ch.charCodeAt(0)));
+  w(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, SR, true); b.setUint32(28, SR * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+  return new Blob([b], { type: 'audio/wav' });
+}
+
+(async () => {
+  const c = new OfflineAudioContext(1, Math.floor(SR * LENGTH), SR);
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 6; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.25;
+  const bus = c.createGain(); bus.gain.value = 1; bus.connect(comp); comp.connect(c.destination);
+  swish(c, bus, 0.0);
+  bolt(c, bus, 0.3);
+  creak(c, bus, 0.6, 2.3, 31);
+  creak(c, bus, 0.72, 2.2, 57);
+  air(c, bus, 0.7, 2.4);
+  bell(c, bus, 1.05);
+  if (LINGM) await lingm(c, bus);
+  const out = await c.startRendering(), x = out.getChannelData(0);
+  let peak = 0, sum = 0; for (const v of x){ peak = Math.max(peak, Math.abs(v)); sum += v * v; }
+  const k = 0.89 / peak; for (let i = 0; i < x.length; i++) x[i] *= k;     // peak at -1 dBFS
+  const rmsDb = 20 * Math.log10(Math.sqrt(sum / x.length) * k);
+  const blob = wav(out);
+  window.result = { seconds: LENGTH, peak: 0.89, rmsDb: +rmsDb.toFixed(1), bytes: blob.size };
+  let saved = '';
+  try { saved = await (await fetch('/save?name=entrance.wav', { method: 'POST', body: blob })).text(); } catch (e) { saved = 'not saved: ' + e; }
+  window.result.saved = saved;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'entrance.wav'; a.textContent = 'Download WAV';
+  document.getElementById('status').textContent = JSON.stringify(window.result) + ' ';
+  document.getElementById('status').append(a);
+})();
+</script>

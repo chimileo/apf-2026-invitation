@@ -112,9 +112,15 @@ width (375 px) before asking for review.
 - The door scene greets every visit (the organisers chose this on 2026-11-30). Links ending in
   `#agenda`, `#venue`, `#pictures` or `#selfies` skip it, and the footer button replays it.
   The entrance: a white khadar (scarf of welcome) is draped across the doors; tapping lifts it
-  away, the doors swing open, and the view moves through the doorway. All sound is synthesised
-  in `Sound` (no audio files): silk swish, iron bolt, two-leaf wooden creak with air, a singing
-  bowl on D, then a short bamboo-flute tune (D major pentatonic) over a soft D/A drone.
+  away, the doors swing open, and the view moves through the doorway. The sound is one file,
+  `public/sound/welcome.mp3`, played by an `<audio>` element (plays at media volume and with an
+  iPhone's silent switch on; generated web audio was too quiet and too low-pitched for phone
+  speakers). For now it holds only synthesised door sounds, kept above ~400 Hz. The organisers
+  want a real lingm (Bhutanese bamboo flute) after the doors, not a synthesised flute and not a
+  jaling. No openly licensed lingm recording was found (2026-12-01): RTB45's "Thimphu Musical
+  Instrument Market" on Freesound is tagged lingm but is a jaling, and Shejun Agency's lingm
+  recordings need their permission. When OCASC supplies a recording it may use, set `LINGM` in
+  `tools/entrance-sound.html`, rebuild with it + `tools/wav_to_mp3.py`, and credit the player.
 - Postcards (`POSTCARDS`) are real photos from Wikimedia Commons in `public/postcards/`,
   cropped to 1200×900. Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
