@@ -5,7 +5,9 @@ Two people work on this repository, each with their own Claude. Neither Claude c
 see the other's conversations, so anything the next person needs to know goes in
 this file or in the pull request description.
 
-Live site: https://chimileo.github.io/apf-2026-invitation/
+Live site: https://invitation-to-annual-planning-forum.netlify.app/ (Netlify builds `main` with
+`netlify.toml`). The old address https://chimileo.github.io/apf-2026-invitation/ is a GitHub Pages
+forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) so shared links keep working.
 
 ## Confirmed facts (do not change without the organisers)
 

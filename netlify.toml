@@ -1,0 +1,22 @@
+# Netlify builds and hosts the invitation at
+# https://invitation-to-annual-planning-forum.netlify.app/
+# Every change merged into main is built with build.py and published from _site/.
+
+[build]
+  command = "python3 build.py"
+  publish = "_site"
+
+# Security headers GitHub Pages could not send.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=()"
+
+# Fonts and postcard photos never change in place, so phones can keep them.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
