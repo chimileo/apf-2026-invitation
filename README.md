@@ -21,4 +21,10 @@ Put the JPG in `public/photos/`, add it to `public/photos.json`, for example
 `[{"src": "photos/day1-opening.jpg", "caption": "Opening ceremony"}]`, and open a pull request.
 Only post photos OCASC has approved: everything in this repository is public.
 
+## Shared selfie wall
+
+Guests can post framed selfies for everyone to see once the Supabase project is set up:
+see [supabase/README.md](supabase/README.md). Organisers hide unwanted posts from the
+Supabase dashboard.
+
 Working with Claude? It reads `CLAUDE.md` for the full project notes.

@@ -1,0 +1,27 @@
+name: Keep the selfie wall awake
+
+# Supabase pauses free projects after a week without activity.
+# One small read a day keeps the selfie wall available.
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Visit the selfie wall
+        run: |
+          URL=$(grep -oP "supabaseUrl:\s*'\K[^']*" src/invitation.html || true)
+          KEY=$(grep -oP "supabaseKey:\s*'\K[^']*" src/invitation.html || true)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "The selfie wall is not set up yet; nothing to do."
+            exit 0
+          fi
+          curl -fsS -o /dev/null -H "apikey: $KEY" "$URL/rest/v1/selfies?select=id&limit=1"
+          echo "Selfie wall is awake."

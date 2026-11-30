@@ -33,11 +33,21 @@ Live site: https://chimileo.github.io/apf-2026-invitation/
     `[start, end, title, detail, type, lead]`, where type is one of Arrival, Ceremony, Plenary,
     Working session, Field visit, Break, Social. The day tabs and weekday chips are sized for
     three days (`repeat(3, …)` in `.days` and `.weekdays`); change both if the day count changes.
-- `src/head.html` is the public `<head>`: page title, link-preview (Open Graph) tags and
-  the robots `noindex` tag. If the site moves to a new address, update `og:url` and `og:image` here.
+- `src/head.html` is the public `<head>`: page title, favicon, link-preview (Open Graph) tags
+  and the robots `noindex` tag. If the site moves to a new address, update `og:url` and
+  `og:image` here (the calendar file takes its link from `og:url`).
+- `public/fonts/` holds self-hosted copies of the four Google Fonts (OFL licences included).
+  `build.py` swaps the page's Google Fonts links for `fonts/fonts.css` on the public site;
+  claude.ai keeps loading them from Google. Re-run `python tools/fetch_fonts.py` only if the
+  font families change.
+- `supabase/` has the database setup for the public selfie wall and how to run it.
+- `public/og.jpg` is the link-preview picture: a 1200×630 screenshot of the door scene. Retake it
+  when the text on the building changes (dates, venue).
 - `public/` is copied to the site as is: `og.jpg` (link-preview picture), `photos.json` and `photos/`.
-- `build.py` joins head + page into `_site/index.html` and checks `photos.json`. It fails
-  the build on mistakes, so run it before opening a pull request.
+- `build.py` joins head + page into `_site/index.html`, checks `photos.json`, uses the bundled
+  fonts, and writes `_site/apf-2026.ics` (one calendar entry per Forum day) from `EVENT`
+  (`startUtc`, `dayEndUtc`, `days`, venue, host). It fails the build on mistakes, so run it
+  before opening a pull request.
 - `.github/workflows/pages.yml` runs the build on every pull request and deploys `main`
   to GitHub Pages about a minute after a merge.
 
@@ -74,9 +84,21 @@ width (375 px) before asking for review.
     is loaded from outside. Draw graphics inline (SVG/canvas) or put files in `public/`;
   - no `alert()`, `confirm()` or `prompt()`; build confirmations into the page.
 - The page runs in two modes. When `window.claude` exists (claude.ai), the selfie wall and
-  Forum photos use claude.ai storage. On the public site it does not exist: selfies are
-  framed and saved or shared on the guest's own device, and Forum photos come from
-  `photos.json`. Test that changes work in public mode and do not break the claude.ai code paths.
+  Forum photos use claude.ai storage. On the public site it does not exist:
+  - Selfies: guests frame a photo (drag to move, Zoom slider), then share it, save it, or post
+    it. Posting goes to the Supabase project in `EVENT.supabaseUrl` / `EVENT.supabaseKey`
+    (`PublicWall` in the script); with those empty, posting is hidden and nothing is stored.
+    The organisers chose: posts appear immediately, caption only (no names), with a consent
+    tick box. Organisers hide posts in the Supabase dashboard; a guest can remove their own
+    post from the browser they posted from. Only the publishable/anon key may go in the page,
+    never a service_role or secret key.
+  - On iPhones, Save shows the picture to press and hold (downloads would land in Files),
+    and Share is labelled "Save or share".
+  - Forum photos come from `photos.json`.
+  Test that changes work in public mode and do not break the claude.ai code paths.
+- Older browsers (no container query units or `color-mix`, roughly pre-2022 phones) skip the
+  door scene and open the invitation directly (`MODERN` in the script). Keep plain fallback
+  colours before any `color-mix()`.
 - Keep it working at 375 px wide with no sideways scrolling, in light and dark themes, and
   with `prefers-reduced-motion`.
 - Colours are CSS tokens on `:root` with dark-mode overrides; use the tokens, not literal colours,
@@ -92,7 +114,5 @@ to that URL after a change is merged. A collaborator does not need to do anythin
 
 - Move to an official address (a cabinet.gov.bt subdomain via CNAME, or the government web
   server). Then update `og:url` / `og:image` in `src/head.html`.
-- Load the fonts from `public/fonts/` instead of Google Fonts.
-- Add fallback font sizes for browsers without container query units (`cqw`, pre-2022 phones).
 - GitHub Pages cannot send security headers; a government server should add CSP,
   `frame-ancestors 'none'`, `Referrer-Policy`, `X-Content-Type-Options` and HSTS.

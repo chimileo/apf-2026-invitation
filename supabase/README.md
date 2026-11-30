@@ -1,0 +1,31 @@
+# Shared selfie wall (Supabase)
+
+The public website stores selfies in a small Supabase project, separate from any other app.
+Until `supabaseUrl` and `supabaseKey` are filled in, the site still works: guests frame a
+selfie and save or share it from their phone, but nothing is posted.
+
+## Set it up (about 10 minutes, free plan, no card)
+
+1. Sign in at https://supabase.com and create a **new project**, for example `apf-2026-selfies`.
+   Choose the Singapore region (closest to Bhutan). Keep the database password somewhere safe;
+   the site never needs it.
+2. Open **SQL Editor → New query**, paste all of [`setup.sql`](setup.sql), and click **Run**.
+   It should finish with "Success. No rows returned".
+3. Open **Project Settings → API** (or **API Keys**) and copy:
+   - the **Project URL**, like `https://abcdefghijklmnop.supabase.co`
+   - the **publishable** key (`sb_publishable_…`), or on older projects the **anon public** key.
+   Never use the `service_role` or secret key: it would give anyone full control.
+4. Put both values in `EVENT.supabaseUrl` and `EVENT.supabaseKey` in `src/invitation.html` and
+   open a pull request. Both are public by design: the page needs them, and the rules in
+   `setup.sql` limit what they can do.
+
+## Looking after the wall
+
+- **Hide a post:** Table Editor → `selfies` → tick `hidden` on that row. It disappears from the
+  wall within a minute. To delete the photo file as well, find its `path` under Storage → `selfies`.
+- **People can remove their own post** from the same phone or computer they posted from.
+- **Limits:** 30 posts a minute, 3000 in total, JPEG only, 2 MB per file. Each post is about
+  200 KB (a photo plus a small preview), well inside the free plan's 1 GB of storage.
+- **Keeping it awake:** free projects pause after a week with no visits. The
+  `Keep the selfie wall awake` workflow in `.github/workflows/keepalive.yml` visits it once a day.
+- **After the Forum:** download what you want to keep, then pause or delete the project.
