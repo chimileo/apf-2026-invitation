@@ -130,6 +130,13 @@ width (375 px) before asking for review.
   for no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
+- Feedback (added 2026-12-01 at the organisers' request): a short anonymous form in `#feedback`
+  (overall rating, a rating per day, most useful session from `AGENDA`, two optional comments).
+  It shows from `EVENT.feedbackFrom` (Tue 15 Dec) until `EVENT.feedbackUntil` (end of December),
+  with a "Feedback" nav link and a "Give feedback" button in the details panel; `?feedback` in the
+  link shows it earlier. Replies go to the Supabase table from `supabase/feedback.sql`, which the
+  public key can add to but never read; organisers export them from the dashboard. One reply per
+  browser (`apf26-feedback-sent` in localStorage). It is hidden in the claude.ai copy.
 - Postcards (`POSTCARDS`) are real photos from Wikimedia Commons in `public/postcards/`,
   cropped to 1200×900. Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
