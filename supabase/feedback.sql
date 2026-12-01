@@ -1,15 +1,17 @@
--- Feedback form for the Annual Planning Forum 2026 invitation.
--- Run once in the selfie wall's project (apf-2026-selfies): Dashboard > SQL Editor > New query >
--- paste > Run. Safe to run again.
+-- Feedback for the Annual Planning Forum 2026 invitation, shown to everyone on the site.
+-- Run in the selfie wall's project (apf-2026-selfies): Dashboard > SQL Editor > New query >
+-- paste > Run. Safe to run again; it updates what is already there.
 --
 -- What the public (publishable) key that ships in the page can do:
 --   * send a reply: an overall rating, optional ratings for each day, the most useful session
 --     and two short comments
---   * nothing else: replies cannot be read, changed or deleted through the API. Organisers read
---     them in Table Editor > feedback (Export to CSV).
+--   * read every reply that organisers have not hidden (but never the "device" column)
+--   * nothing else: replies cannot be changed or deleted through the API
 --   * replies close at the end of 31 December 2026 (Bhutan time); at most 60 a minute and 2000
 --     in total, so the table can't be flooded
--- "device" is a random id the browser keeps, only to spot the same phone sending twice.
+-- Organisers take a reply off the site in Table Editor > feedback > tick "hidden", and export
+-- everything with Export > CSV. "device" is a random id the browser keeps, only to spot the same
+-- phone sending twice.
 
 create table if not exists public.feedback (
   id           uuid primary key default gen_random_uuid(),
@@ -21,9 +23,12 @@ create table if not exists public.feedback (
   best_session text not null default '' check (char_length(best_session) <= 200),
   improve      text not null default '' check (char_length(improve) <= 1000),
   next_topics  text not null default '' check (char_length(next_topics) <= 1000),
+  hidden       boolean not null default false,
   created_at   timestamptz not null default now()
 );
-comment on table public.feedback is 'Anonymous Forum feedback from the invitation site. Not readable by the public key.';
+-- Added on 2026-12-02, when the organisers made feedback visible to everyone.
+alter table public.feedback add column if not exists hidden boolean not null default false;
+comment on table public.feedback is 'Forum feedback from the invitation site, shown to everyone. Tick "hidden" to take a reply off the site.';
 
 alter table public.feedback enable row level security;
 
@@ -31,8 +36,14 @@ drop policy if exists "Anyone can send feedback until it closes" on public.feedb
 create policy "Anyone can send feedback until it closes" on public.feedback
   for insert to anon, authenticated with check (now() < '2027-01-01T00:00:00+06:00');
 
+drop policy if exists "Anyone can read feedback that is not hidden" on public.feedback;
+create policy "Anyone can read feedback that is not hidden" on public.feedback
+  for select to anon, authenticated using (hidden = false);
+
+-- Column rights: the public key never reads "device" or sets "hidden"/"created_at".
 revoke all on public.feedback from anon, authenticated;
 grant insert (device, overall, day1, day2, day3, best_session, improve, next_topics) on public.feedback to anon, authenticated;
+grant select (id, overall, day1, day2, day3, best_session, improve, next_topics, created_at) on public.feedback to anon, authenticated;
 
 create or replace function public.feedback_limit() returns trigger
 language plpgsql security definer set search_path = public as $$

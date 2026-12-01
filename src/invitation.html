@@ -341,6 +341,19 @@ section{scroll-margin-top:84px}
 .fb-done span{color:var(--muted)}
 .fb-note{margin-top:32px;max-width:660px;padding:24px 22px;border:1px dashed var(--line-strong);background:var(--paper);color:var(--muted);text-align:center;font-weight:600}
 .btn.gold{background:#d9a62b;border-color:#d9a62b;color:#14264a}
+.fb-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:40px 0 0;font:600 15px/1.3 var(--f-ui);color:var(--muted)}
+.fb-summary b{font:700 28px/1 var(--f-display);color:var(--ink)}
+.fb-summary .st{color:var(--gold);font-size:22px;line-height:1}
+.fb-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.fb-card{background:var(--paper);border:1px solid var(--line);padding:16px 18px;display:grid;gap:9px;align-content:start;min-width:0}
+.fb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fb-stars{font-size:19px;letter-spacing:1px;line-height:1;white-space:nowrap}
+.fb-stars .on{color:var(--gold)}
+.fb-stars .off{color:#c5cad8;color:var(--star-off)}
+.fb-date{font:600 11px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fb-dayline{margin:0;font-size:13.5px;color:var(--muted)}
+.fb-line{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+.fb-line span{display:block;font:700 10.5px/1.7 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--kemar-text);white-space:normal}
 
 /* dialogs */
 dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -497,8 +510,8 @@ dialog{overflow:auto;overscroll-behavior:contain}
         <a href="#invitation">Invitation</a>
         <a href="#agenda">Agenda</a>
         <a href="#venue">Venue</a>
-        <a href="#feedback">Feedback</a>
         <a href="#selfies">Selfie wall</a>
+        <a href="#feedback">Feedback</a>
       </nav>
     </div>
     <div class="dentil" aria-hidden="true"></div>
@@ -597,28 +610,8 @@ dialog{overflow:auto;overscroll-behavior:contain}
       </div>
     </section>
 
-    <!-- Feedback: the form opens on the closing day (EVENT.feedbackFrom) until EVENT.feedbackUntil -->
-    <section id="feedback" class="band band-alt">
-      <div class="wrap">
-        <header class="sec-head">
-          <h2>Feedback</h2>
-          <p class="sec-lede">Anonymous · about a minute</p>
-        </header>
-        <p class="fb-note" id="fbNote" hidden></p>
-        <form class="fb" id="fbForm" novalidate hidden>
-          <fieldset class="stars" id="fbOverall" data-v=""><legend>Overall, how useful was the Forum?</legend></fieldset>
-          <div class="fb-days" id="fbDays"></div>
-          <div><label class="fb-l" for="fbBest">Most useful session</label><select id="fbBest"><option value="">Choose a session</option></select></div>
-          <div><label class="fb-l" for="fbImprove">One thing to improve</label><textarea id="fbImprove" maxlength="600" rows="3"></textarea></div>
-          <div><label class="fb-l" for="fbNext">Topics for next year's Forum</label><textarea id="fbNext" maxlength="600" rows="3"></textarea></div>
-          <div class="fb-actions"><button type="submit" class="btn" id="fbSend">Send feedback</button><p class="status" id="fbStatus" role="status"></p></div>
-        </form>
-        <div class="fb-done" id="fbDone" hidden tabindex="-1"><strong>Thank you</strong><span>Your feedback has been sent.</span></div>
-      </div>
-    </section>
-
     <!-- Selfie wall -->
-    <section id="selfies" class="band">
+    <section id="selfies" class="band band-alt">
       <div class="wrap">
         <header class="sec-head split">
           <div>
@@ -641,6 +634,30 @@ dialog{overflow:auto;overscroll-behavior:contain}
       </div>
     </section>
 
+
+    <!-- Feedback: open until EVENT.feedbackUntil; replies are shown to everyone below the form -->
+    <section id="feedback" class="band">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>Feedback</h2>
+          <p class="sec-lede">Anonymous · shown to everyone</p>
+        </header>
+        <p class="fb-note" id="fbNote" hidden></p>
+        <form class="fb" id="fbForm" novalidate hidden>
+          <fieldset class="stars" id="fbOverall" data-v=""><legend>Overall, how useful was the Forum?</legend></fieldset>
+          <div class="fb-days" id="fbDays"></div>
+          <div><label class="fb-l" for="fbBest">Most useful session</label><select id="fbBest"><option value="">Choose a session</option></select></div>
+          <div><label class="fb-l" for="fbImprove">One thing to improve</label><textarea id="fbImprove" maxlength="600" rows="3"></textarea></div>
+          <div><label class="fb-l" for="fbNext">Topics for next year's Forum</label><textarea id="fbNext" maxlength="600" rows="3"></textarea></div>
+          <div class="fb-actions"><button type="submit" class="btn" id="fbSend">Send feedback</button><p class="status" id="fbStatus" role="status"></p></div>
+        </form>
+        <div class="fb-done" id="fbDone" hidden tabindex="-1"><strong>Thank you</strong><span>Your feedback has been sent.</span></div>
+        <p class="fb-summary" id="fbSummary" hidden></p>
+        <p class="status" id="fbWallState" role="status"></p>
+        <div class="fb-wall" id="fbWall"></div>
+        <div class="empty" id="fbEmpty" hidden><strong>No feedback yet</strong></div>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -722,9 +739,8 @@ const EVENT = {
   supabaseKey: 'sb_publishable_joSBZx2-2z8nnzUr3e7ghw_peyhPubV',
   start: Date.parse('2026-12-13T09:00:00+06:00'),
   end:   Date.parse('2026-12-15T17:00:00+06:00'),
-  // Feedback form: open from the closing day to the end of December, Bhutan time
+  // Feedback is open now and closes at the end of December, Bhutan time
   // (supabase/feedback.sql stops accepting replies at the same moment).
-  feedbackFrom:  Date.parse('2026-12-15T00:00:00+06:00'),
   feedbackUntil: Date.parse('2027-01-01T00:00:00+06:00'),
 };
 
@@ -1544,20 +1560,60 @@ const PublicWall = (() => {
 })();
 
 /* ---------------- feedback (public website only) ----------------
-   The section is always in the page (it took the place of Pictures). The form opens from the
-   closing day (EVENT.feedbackFrom) until EVENT.feedbackUntil; ?feedback in the link opens it
-   earlier. Replies go to the Supabase table "feedback" (supabase/feedback.sql): the public key can
-   add a reply but never read one; organisers read them in the dashboard. One reply per browser.
-   The claude.ai copy shows a note instead of the form. */
+   The last section of the page, open now until EVENT.feedbackUntil (end of December). Replies go
+   to the Supabase table "feedback" (supabase/feedback.sql) and are shown to everyone below the
+   form; organisers take one off the site by ticking "hidden" in the dashboard. One reply per
+   browser. The claude.ai copy shows a note instead (it cannot reach Supabase). */
 (function feedback(){
   const url = String(EVENT.supabaseUrl || '').replace(/\/+$/, ''), key = String(EVENT.supabaseKey || '');
-  const now = Date.now(), preview = /[?&]feedback(=|&|$)/.test(location.search);
   const ready = !IN_VIEWER && key.length > 20 && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url);
   const form = $('#fbForm'), done = $('#fbDone'), note = $('#fbNote'), status = $('#fbStatus'), send = $('#fbSend');
+  const wall = $('#fbWall'), empty = $('#fbEmpty'), summary = $('#fbSummary'), wallState = $('#fbWallState');
   const showNote = text => { note.textContent = text; note.hidden = false; };
-  if (!ready){ showNote(IN_VIEWER ? 'Feedback is collected on the public website.' : 'Opens on Tuesday 15 December.'); return; }
-  if (!preview && now >= EVENT.feedbackUntil){ showNote('Feedback has closed. Thank you.'); return; }
-  if (!preview && now < EVENT.feedbackFrom){ showNote('Opens on Tuesday 15 December.'); return; }
+  if (!ready){ showNote(IN_VIEWER ? 'Feedback is collected on the public website.' : 'Feedback is not available right now.'); return; }
+  const auth = /^eyJ/.test(key) ? { Authorization: 'Bearer ' + key } : {};
+
+  // Everyone's replies, newest first.
+  const stars = n => el('span', { class: 'fb-stars', role: 'img', 'aria-label': n + ' of 5 stars' },
+    [el('span', { class: 'on', text: '★'.repeat(n) }), el('span', { class: 'off', text: '★'.repeat(5 - n) })]);
+  const okRating = v => Number.isInteger(v) && v >= 1 && v <= 5;
+  function card(r){
+    const days = [1, 2, 3].filter(d => okRating(r['day' + d])).map(d => 'Day ' + d + ': ' + r['day' + d] + '★');
+    const line = (label, text) => text ? el('p', { class: 'fb-line' }, [el('span', { text: label }), String(text)]) : null;
+    return el('article', { class: 'fb-card' }, [
+      el('div', { class: 'fb-top' }, [stars(r.overall), el('span', { class: 'fb-date', text: fmtDay(r.created_at) })]),
+      days.length ? el('p', { class: 'fb-dayline', text: days.join(' · ') }) : null,
+      line('Most useful', r.best_session), line('To improve', r.improve), line('Next year', r.next_topics),
+    ]);
+  }
+  function render(rows){
+    wall.replaceChildren(...rows.map(card));
+    empty.hidden = rows.length > 0;
+    summary.hidden = !rows.length;
+    if (rows.length){
+      const avg = rows.reduce((a, r) => a + r.overall, 0) / rows.length;
+      summary.replaceChildren(el('b', { text: avg.toFixed(1) }), el('span', { class: 'st', 'aria-hidden': 'true', text: '★' }),
+        ' average from ' + rows.length + (rows.length === 1 ? ' reply' : ' replies'));
+    }
+  }
+  let loaded = false;
+  async function load(){
+    try {
+      const r = await fetch(url + '/rest/v1/feedback?select=id,overall,day1,day2,day3,best_session,improve,next_topics,created_at&order=created_at.desc&limit=300',
+        { headers: Object.assign({ apikey: key }, auth), cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = await r.json();
+      render(Array.isArray(rows) ? rows.filter(x => x && okRating(x.overall)) : []);
+      loaded = true; wallState.textContent = '';
+    } catch (e) {
+      if (!loaded) wallState.textContent = 'Replies could not be loaded. Check your connection and reload.';
+    }
+  }
+  load();
+  setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+
+  if (Date.now() >= EVENT.feedbackUntil){ showNote('Feedback has closed. Thank you.'); return; }
   $('#fbCta').hidden = false;
   const SENT = 'apf26-feedback-sent', DEVICE = 'apf26-device';
   const showDone = focus => { form.hidden = true; done.hidden = false; if (focus){ try { done.focus({ preventScroll: true }); } catch (e) {} } };
@@ -1607,6 +1663,7 @@ const PublicWall = (() => {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       store.set(SENT, String(Date.now()));
       showDone(true);
+      load();
     } catch (err) {
       status.textContent = 'Not sent. Please check your connection and try again.';
       send.disabled = false;
@@ -1623,7 +1680,7 @@ const PublicWall = (() => {
 })();
 
 /* ---------------- boot ---------------- */
-const SECTIONS = ['invitation', 'agenda', 'venue', 'feedback', 'selfies'];
+const SECTIONS = ['invitation', 'agenda', 'venue', 'selfies', 'feedback'];
 function boot(data){
   const h = (location.hash || '').slice(1);
   // The book greets every visit; links straight to a section (e.g. #selfies) skip it.

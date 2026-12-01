@@ -129,14 +129,15 @@ width (375 px) before asking for review.
   for no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
-- Feedback (added 2026-12-01 at the organisers' request): a short anonymous form in `#feedback`
-  (overall rating, a rating per day, most useful session from `AGENDA`, two optional comments).
-  The section took the place of Pictures (2026-12-02) and is always in the page and the menu; the
-  form opens from `EVENT.feedbackFrom` (Tue 15 Dec) until `EVENT.feedbackUntil` (end of December),
-  with "Opens on Tuesday 15 December" before that and a "Give feedback" button in the details panel
-  while open; `?feedback` in the link opens it earlier. Replies go to the Supabase table from `supabase/feedback.sql`, which the
-  public key can add to but never read; organisers export them from the dashboard. One reply per
-  browser (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
+- Feedback (added 2026-12-01; made public on 2026-12-02 at the organisers' request): the last
+  section of the page and the last menu item. A short anonymous form (overall rating, a rating per
+  day, most useful session from `AGENDA`, two optional comments), open now until
+  `EVENT.feedbackUntil` (end of December). Replies go to the Supabase table from
+  `supabase/feedback.sql` and are shown to everyone below the form, newest first, with the average
+  rating; they refresh every minute. Organisers take a reply off the site in Supabase → Table
+  Editor → feedback → tick "hidden", and export all replies as CSV. The public key can read replies
+  (never the `device` column) and add them, but not change or delete them. One reply per browser
+  (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
 - Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
   `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
   Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Their licences (CC BY-SA 4.0 / CC0) require the author and licence
