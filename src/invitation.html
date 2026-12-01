@@ -1371,11 +1371,12 @@ async function drawFrame(canvas, img, view){
   g.strokeStyle = '#d9a62b'; g.lineWidth = 5; g.strokeRect(px - 10, py - 10, pw + 20, ph + 20);
   g.strokeStyle = 'rgba(217,166,43,.5)'; g.lineWidth = 1.5; g.strokeRect(px - 18, py - 18, pw + 36, ph + 36);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#14264a'; g.font = font(700, 48); spacedText(g, 'ANNUAL PLANNING FORUM', W / 2, 1152, 5);
+  g.fillStyle = '#14264a'; g.font = font(700, 44); spacedText(g, 'ANNUAL PLANNING FORUM', W / 2, 1136, 5);
   // 2026 in gold between two rules, as in the logo.
-  g.fillStyle = '#b8861c'; g.font = font(600, 40); const yw = spacedText(g, '2026', W / 2, 1212, 8);
-  g.fillStyle = '#d9a62b'; g.fillRect(W / 2 - yw / 2 - 150, 1196, 120, 3); g.fillRect(W / 2 + yw / 2 + 30, 1196, 120, 3);
-  g.fillStyle = '#14264a'; g.font = font(500, 30); g.fillText('Tashi Namgay Grand, Phuentsholing', W / 2, 1264);
+  g.fillStyle = '#b8861c'; g.font = font(600, 36); const yw = spacedText(g, '2026', W / 2, 1186, 8);
+  g.fillStyle = '#d9a62b'; g.fillRect(W / 2 - yw / 2 - 150, 1172, 120, 3); g.fillRect(W / 2 + yw / 2 + 30, 1172, 120, 3);
+  g.fillStyle = '#14264a'; g.font = font(600, 30); g.fillText('13–15 December 2026', W / 2, 1234);
+  g.fillStyle = '#45517a'; g.font = font(500, 26); g.fillText('Tashi Namgay Grand, Phuentsholing', W / 2, 1272);
   g.fillStyle = '#14264a'; g.fillRect(0, 1298, W, 52); g.fillStyle = '#d9a62b'; g.fillRect(0, 1298, W, 4);
   g.save(); g.translate(W / 2, 1326); g.rotate(Math.PI / 4); g.fillRect(-8, -8, 16, 16); g.restore();
 }
