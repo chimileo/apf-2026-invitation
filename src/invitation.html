@@ -12,6 +12,7 @@
   --wall:#f8f1e3; --paper:#fffcf5; --band:#f1e7d2; --ink:#14264a; --muted:#5d6783; --line:#e3d4b2; --line-strong:#c9b68b;
   --kemar-bg:#14264a; --on-kemar:#f8f1e3; --kemar-text:#80600f; --saffron:#86630f; --gold:#d9a62b; --maroon:#8e2b1f;
   --lapis:#14264a; --malachite:#2c6a4e; --star-off:#c5cad8;
+  --board:#14264a; --edge-a:#e9dfc7; --edge-b:#cdbd98; --fold-a:#d6c8a6; --fold-b:#fbf6ea;
   --panel:#14264a; --panel-ink:#f8f1e3; --panel-muted:#b9c0d4; --panel-line:rgba(248,241,227,.18);
   --d1:#14264a; --d2:#d9a62b; --d3:#8e2b1f; --d4:#d9a62b; --d5:#e3d4b2;
   --shadow:0 1px 2px rgba(20,38,74,.06), 0 10px 30px rgba(20,38,74,.09);
@@ -25,6 +26,7 @@
     --wall:#0f1626; --paper:#16203a; --band:#121b31; --ink:#f3ead7; --muted:#a9b2c8; --line:#2a3550; --line-strong:#43507a;
     --kemar-bg:#d9a62b; --on-kemar:#14264a; --kemar-text:#e0b54a; --saffron:#e6bd5a; --gold:#d9a62b; --maroon:#e5876f;
     --lapis:#9db2ec; --malachite:#79c4a0; --star-off:#3d4870;
+    --board:#0b1328; --edge-a:#2a3550; --edge-b:#1b2645; --fold-a:#2a3550; --fold-b:#3d4b74;
     --panel:#1a2a52; --panel-ink:#f3ead7; --panel-muted:#a9b2c8; --panel-line:rgba(243,234,215,.14);
     --d1:#3a5596; --d2:#d9a62b; --d3:#b23c2a; --d4:#d9a62b; --d5:#43507a;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
@@ -35,6 +37,7 @@
   --wall:#0f1626; --paper:#16203a; --band:#121b31; --ink:#f3ead7; --muted:#a9b2c8; --line:#2a3550; --line-strong:#43507a;
   --kemar-bg:#d9a62b; --on-kemar:#14264a; --kemar-text:#e0b54a; --saffron:#e6bd5a; --gold:#d9a62b; --maroon:#e5876f;
   --lapis:#9db2ec; --malachite:#79c4a0; --star-off:#3d4870;
+    --board:#0b1328; --edge-a:#2a3550; --edge-b:#1b2645; --fold-a:#2a3550; --fold-b:#3d4b74;
   --panel:#1a2a52; --panel-ink:#f3ead7; --panel-muted:#a9b2c8; --panel-line:rgba(243,234,215,.14);
   --d1:#3a5596; --d2:#d9a62b; --d3:#b23c2a; --d4:#d9a62b; --d5:#43507a;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
@@ -89,7 +92,10 @@ button{font:inherit}
 .b-page,.b-leaf{position:absolute;inset:0}
 .b-page{z-index:1;border-radius:0 1.4cqw 1.4cqw 0;overflow:hidden;background:linear-gradient(90deg,#d9ccab 0,#efe6d1 4%,#fbf6ea 14%,#f8f1e3 70%,#f1e6cf 100%)}
 .b-leaf{transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.3,1)}
-.b-cover{z-index:3}
+.b-wleaf{z-index:2}
+.b-ribbon{z-index:3}
+.b-cover{z-index:4}
+.is-turning .b-wleaf{z-index:5;transform:rotateY(-180deg);transition-duration:.9s}
 .entrance:not(.is-opening) .b-cover{animation:peek 4.4s ease-in-out 1.4s infinite}
 @keyframes peek{0%,74%,100%{transform:rotateY(0deg)}82%{transform:rotateY(-16deg)}90%{transform:rotateY(-5deg)}}
 .is-opening .b-cover{transform:rotateY(-180deg)}
@@ -109,6 +115,33 @@ button{font:inherit}
 .b-lockup{display:block;width:64cqw;max-width:100%;height:auto}
 .b-when{font:600 4.4cqw/1.2 var(--f-ui);letter-spacing:.05em}
 .b-where{font:500 3.9cqw/1.35 var(--f-ui);color:#45517a;text-wrap:balance}
+/* Depth while turning: the board's edge, light moving across each leaf, the shadow it leaves. */
+.b-edge{position:absolute;top:.3cqw;bottom:.3cqw;left:100%;width:1.6cqw;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#0b1730,#22396d 60%,#0b1730)}
+.b-shade{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(0,0,0,.4))}
+.b-back .b-shade{background:linear-gradient(270deg,rgba(255,255,255,.04),rgba(0,0,0,.42))}
+.is-opening .b-cover .b-front .b-shade{animation:shadeIn 1s cubic-bezier(.45,.05,.3,1)}
+.is-opening .b-cover .b-back .b-shade{animation:shadeOut 1s cubic-bezier(.45,.05,.3,1)}
+.is-turning .b-wleaf .b-front .b-shade{animation:shadeIn .9s cubic-bezier(.45,.05,.3,1)}
+.is-turning .b-wleaf .b-back .b-shade{animation:shadeOut .9s cubic-bezier(.45,.05,.3,1)}
+@keyframes shadeIn{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes shadeOut{0%,50%{opacity:1}100%{opacity:0}}
+.b-page::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,0) 65%)}
+.is-opening .b-wleaf .b-page::after{animation:castOff 1.1s ease-out}
+.is-turning .b-base::after{animation:castOff 1s ease-out}
+@keyframes castOff{0%{opacity:1}100%{opacity:0}}
+.b-paperback{background:linear-gradient(270deg,#d9ccab 0,#efe6d1 4%,#fbf6ea 14%,#f8f1e3 70%,#f1e6cf 100%)}
+/* A silk ribbon marker, maroon edged in gold, hanging below the book. */
+.b-ribbon{position:absolute;top:-1.2cqw;right:8.5cqw;width:3.6cqw;height:calc(100% + 14cqw);pointer-events:none;
+  background:linear-gradient(90deg,#6e1f15,#a53526 45%,#7a2317);box-shadow:inset .45cqw 0 0 rgba(217,166,43,.8),inset -.45cqw 0 0 rgba(217,166,43,.8),.5cqw .8cqw 1.2cqw rgba(0,0,0,.28);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 2.8cqw),0 100%)}
+.b-glow{position:absolute;inset:-22% -40%;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,214,130,.4),rgba(255,214,130,0));transition:opacity 1.4s ease .3s}
+.is-opening .b-glow{opacity:1}
+/* The first page of the invitation, under the welcome page. */
+.b-base{display:grid;place-items:center}
+.b-title{position:relative;z-index:2;display:grid;justify-items:center;gap:3.2cqw;text-align:center;color:#14264a}
+.b-title img{display:block;width:36cqw;height:auto}
+.bt-label{margin:0;font:700 7.4cqw/1 var(--f-ui);letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase}
+.b-orn{display:block;width:32cqw;height:2.8cqw}
 .b-cover .b-back{background:radial-gradient(circle,rgba(217,166,43,.3) 0 .5cqw,transparent .6cqw) 0 0/7cqw 7cqw,linear-gradient(270deg,#0a152c 0,#14264a 9%,#172b55 100%);
   box-shadow:inset 0 0 0 2cqw #14264a,inset 0 0 0 2.35cqw #d9a62b}
 .b-knot{position:absolute;left:50%;top:50%;width:38cqw;height:38cqw;transform:translate(-50%,-50%);color:#d9a62b}
@@ -341,19 +374,115 @@ section{scroll-margin-top:84px}
 .fb-done span{color:var(--muted)}
 .fb-note{margin-top:32px;max-width:660px;padding:24px 22px;border:1px dashed var(--line-strong);background:var(--paper);color:var(--muted);text-align:center;font-weight:600}
 .btn.gold{background:#d9a62b;border-color:#d9a62b;color:#14264a}
-.fb-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:40px 0 0;font:600 15px/1.3 var(--f-ui);color:var(--muted)}
-.fb-summary b{font:700 28px/1 var(--f-display);color:var(--ink)}
-.fb-summary .st{color:var(--gold);font-size:22px;line-height:1}
-.fb-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
-.fb-card{background:var(--paper);border:1px solid var(--line);padding:16px 18px;display:grid;gap:9px;align-content:start;min-width:0}
-.fb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fb textarea#fbComment{min-height:110px}
+.fb-more{border-top:1px solid var(--line);padding-top:14px}
+.fb-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font:600 14px/1.3 var(--f-ui);color:var(--kemar-text)}
+.fb-more summary::-webkit-details-marker{display:none}
+.fb-more summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;font:700 15px/1 var(--f-ui)}
+.fb-more[open] summary::before{content:"−"}
+.fb-more summary:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+.fb-more-in{display:grid;gap:22px;margin-top:18px}
+.fb-replies{margin-top:44px;display:grid;gap:10px;min-width:0}
+.fb-replies-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.fb-replies-head h3{font-family:var(--f-display);font-weight:700;font-size:1.3rem;margin:0}
+.fb-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:6px 0 0;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
+.fb-summary b{font:700 24px/1 var(--f-display);color:var(--ink)}
+.fb-summary .st{color:var(--gold);font-size:20px;line-height:1}
+.fb-arrows{display:flex;gap:6px}
+.fb-arrow{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;background:var(--paper);color:var(--ink);font:600 20px/1 var(--f-ui);cursor:pointer}
+.fb-arrow:hover{border-color:var(--gold)}
+.fb-arrow:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.fb-wall{display:grid;grid-auto-flow:column;grid-auto-columns:min(84%,300px);align-items:start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;touch-action:pan-x pan-y;padding:10px 6px 18px;scrollbar-width:thin}
+.fb-card{--flag:#3d63b8;--tilt:-.4deg;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-top:7px solid var(--flag);
+  padding:16px 18px 18px;display:grid;gap:10px;align-content:start;min-width:0;box-shadow:var(--shadow);transform:rotate(var(--tilt))}
+.fb-card:nth-child(5n+2){--flag:#d9d3c2;--tilt:.5deg}
+.fb-card:nth-child(5n+3){--flag:#c0412f;--tilt:-.3deg}
+.fb-card:nth-child(5n+4){--flag:#3c8a5a;--tilt:.4deg}
+.fb-card:nth-child(5n){--flag:#e2b23a;--tilt:-.5deg}
+.fb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:20px}
 .fb-stars{font-size:19px;letter-spacing:1px;line-height:1;white-space:nowrap}
 .fb-stars .on{color:var(--gold)}
 .fb-stars .off{color:#c5cad8;color:var(--star-off)}
 .fb-date{font:600 11px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fb-quote{margin:0;font:italic 400 17px/1.5 var(--f-prose);white-space:pre-line;overflow-wrap:anywhere}
 .fb-dayline{margin:0;font-size:13.5px;color:var(--muted)}
 .fb-line{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
 .fb-line span{display:block;font:700 10.5px/1.7 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--kemar-text);white-space:normal}
+
+/* =================== READING BOOK (modern browsers) ===================
+   After the entrance the site is a book: one page at a time inside a navy cover board, turned with a
+   page flip from the tabs, the pager, the folded corner, a sideways swipe or the arrow keys. Long
+   pages scroll inside. Browsers without MODERN keep the plain scrolling page, where none of this applies. */
+.rb-pager,.rb-corner,.head-tools{display:none}
+.head-top{display:contents}
+html.book-mode,html.book-mode body{height:100%;overflow:hidden}
+.book-mode #site{height:100%;display:flex;flex-direction:column}
+.book-mode .site-head{position:relative;top:auto;flex:none}
+.book-mode .head-tools{display:flex;gap:6px;align-items:center;order:3;flex:none}
+.tool{width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.tool svg{width:18px;height:18px}
+.tool:hover{border-color:var(--gold)}
+.book-mode .nav a.is-here{background:var(--board);color:#f8f1e3;box-shadow:inset 0 -3px 0 #d9a62b}
+@media (min-width:761px){.book-mode .nav{margin-left:auto}}
+@media (max-width:760px){
+  .head-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .head-top .mark{flex:1 1 auto;min-width:0}
+  .head-top .mark{gap:8px}
+  .head-top .mark-emblem{width:34px;height:32px}
+  .head-top .mark-name{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tool{width:34px;height:34px}
+}
+.book-mode .fab{display:none}
+.book-mode main{flex:1;min-height:0;display:flex;padding-top:14px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
+  padding-left:max(10px, env(safe-area-inset-left,0px));padding-right:max(10px, env(safe-area-inset-right,0px))}
+.book-mode .rb-frame{position:relative;flex:1;min-height:0;width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;
+  background:linear-gradient(90deg,#0b1730 0,#1d3567 9px,#14264a 20px);border-radius:5px 12px 12px 5px;padding:9px 17px 0 10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 26px 50px -22px rgba(20,38,74,.6),0 4px 12px rgba(20,38,74,.22)}
+.site-in .rb-frame{animation:bookIn .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bookIn{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+.book-mode .rb-pages{position:relative;flex:1;min-height:0;perspective:2400px;border-radius:2px 6px 6px 2px;
+  box-shadow:2px 0 0 var(--edge-a),4px 0 0 var(--edge-b),6px 0 0 var(--edge-a),8px 0 0 var(--edge-b)}
+.book-mode .rb-pages::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,0) 70%)}
+.book-mode .rb-pages.flip-fwd::after{animation:shadeAway .75s ease-out forwards}
+.book-mode .rb-pages.flip-back::after{animation:shadeLand .75s ease-in forwards}
+@keyframes shadeAway{0%{opacity:1}100%{opacity:0}}
+@keyframes shadeLand{0%{opacity:0}75%{opacity:1}100%{opacity:0}}
+.book-mode .rb-pages > .page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;padding-block:0;
+  visibility:hidden;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px;scrollbar-width:thin;
+  background:linear-gradient(90deg,rgba(20,38,74,.13),rgba(20,38,74,0) 26px),var(--paper)}
+.book-mode .page:focus{outline:none}
+.book-mode .page.is-current,.book-mode .page.is-under{visibility:visible;z-index:1}
+.book-mode .page.turn-out,.book-mode .page.turn-in{visibility:visible;z-index:3;will-change:transform}
+.book-mode .page.turn-out{animation:pageOut .75s cubic-bezier(.45,.05,.3,1) forwards}
+.book-mode .page.turn-in{animation:pageIn .75s cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes pageOut{0%{transform:rotateY(0);filter:brightness(1)}100%{transform:rotateY(-105deg);filter:brightness(.7)}}
+@keyframes pageIn{0%{transform:rotateY(-105deg);filter:brightness(.7)}100%{transform:rotateY(0);filter:brightness(1)}}
+.book-mode .rb-pages > .page::before{content:"Annual Planning Forum 2026 · " attr(data-name);display:block;padding:16px 20px 0;text-align:center;
+  font:600 10.5px/1.4 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.book-mode .rb-pages > .page::after{content:attr(data-folio);display:block;width:max-content;margin:4px auto 0;padding:10px 0 40px;
+  font:600 12px/1 var(--f-ui);letter-spacing:.2em;color:var(--kemar-text);font-variant-numeric:tabular-nums}
+.book-mode .page > .wrap{padding-top:18px}
+.book-mode .rb-pages > .page.page-back{background:var(--panel);display:flex;flex-direction:column}
+.book-mode .rb-pages > .page.page-back::before,.book-mode .rb-pages > .page.page-back::after{content:none}
+.book-mode .page-back .foot-in{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:48px}
+.book-mode .rb-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:4px 0 5px}
+.rb-btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;max-width:44%;padding:6px 8px;border:0;border-radius:4px;background:transparent;
+  color:#f3e2b8;font:600 12px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.rb-btn span{font-size:22px;line-height:1;color:#d9a62b}
+.rb-btn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-btn:hover{background:rgba(255,255,255,.07)}
+.rb-btn:focus-visible{outline:2px solid #d9a62b;outline-offset:2px}
+.rb-btn.is-off{visibility:hidden}
+.rb-folio{font:600 11px/1 var(--f-ui);letter-spacing:.2em;color:#a9b2c8;font-variant-numeric:tabular-nums}
+.book-mode .rb-corner{display:block;position:absolute;right:0;bottom:0;z-index:4;width:44px;height:44px;padding:0;border:0;cursor:pointer;border-bottom-right-radius:6px;
+  background:linear-gradient(135deg,transparent 0 50%,var(--fold-a) 50%,var(--fold-b) 100%);filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.22));transition:width .2s ease,height .2s ease}
+.book-mode .rb-corner:hover,.book-mode .rb-corner:focus-visible{width:58px;height:58px;outline:none}
+.book-mode .rb-corner.is-off{display:none}
+.book-mode .rb-corner.hint{animation:cornerHint 1.1s ease-in-out 2}
+@keyframes cornerHint{0%,100%{width:44px;height:44px}50%{width:62px;height:62px}}
+@media (max-width:760px){.book-mode main{padding-top:10px}.book-mode .rb-frame{padding:7px 13px 0 8px}.book-mode .page > .wrap{padding-top:12px}}
+@media (prefers-reduced-motion: reduce){.book-mode .rb-corner.hint{animation:none}.site-in .rb-frame{animation:none}}
 
 /* dialogs */
 dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);border-radius:3px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -404,7 +533,8 @@ dialog{overflow:auto;overscroll-behavior:contain}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
   .b-cover{animation:none!important}
   .b-leaf{transition:opacity .45s ease}
-  .is-opening .b-cover{transform:none;opacity:0}
+  .is-opening .b-cover,.is-turning .b-wleaf{transform:none;opacity:0}
+  .b-shade,.b-page::after{animation:none!important}
   .book-stage{transition:none}
   .is-opening .book-stage,.is-zooming .book-stage{transform:none}
   .b-welcome{transition:opacity .45s ease;transform:none}
@@ -452,18 +582,32 @@ dialog{overflow:auto;overscroll-behavior:contain}
   </div>
   <div class="ent-stage">
     <div class="book-stage">
+      <span class="b-glow" aria-hidden="true"></span>
       <div class="book" aria-hidden="true">
         <div class="b-block"></div>
-        <div class="b-page">
+        <div class="b-page b-base">
           <span class="b-frame"></span>
-          <svg class="b-cloud bl"><use href="#i-cloud"/></svg>
-          <svg class="b-cloud tr"><use href="#i-cloud"/></svg>
-          <div class="b-welcome">
-            <p class="bw-pre">Welcome to the</p>
-            <p class="bw-title"><small>Annual</small>Planning<span>Forum</span></p>
-            <p class="bw-year">2026</p>
+          <div class="b-title">
+            <img src="brand/emblem.png" alt="" width="440" height="415">
+            <p class="bt-label">Invitation</p>
+            <svg class="b-orn"><use href="#i-rule"/></svg>
           </div>
         </div>
+        <div class="b-leaf b-wleaf">
+          <div class="b-face b-front b-page">
+            <span class="b-frame"></span>
+            <svg class="b-cloud bl"><use href="#i-cloud"/></svg>
+            <svg class="b-cloud tr"><use href="#i-cloud"/></svg>
+            <div class="b-welcome">
+              <p class="bw-pre">Welcome to the</p>
+              <p class="bw-title"><small>Annual</small>Planning<span>Forum</span></p>
+              <p class="bw-year">2026</p>
+            </div>
+            <span class="b-shade"></span>
+          </div>
+          <div class="b-face b-back b-paperback"><span class="b-shade"></span></div>
+        </div>
+        <span class="b-ribbon"></span>
         <div class="b-leaf b-cover">
           <div class="b-face b-front">
             <span class="b-frame"></span>
@@ -486,8 +630,10 @@ dialog{overflow:auto;overscroll-behavior:contain}
               <p class="b-when">13–15 December 2026</p>
               <p class="b-where">Tashi Namgay Grand, Phuentsholing</p>
             </div>
+            <span class="b-shade"></span>
           </div>
-          <div class="b-face b-back"><svg class="b-knot"><use href="#i-knot"/></svg></div>
+          <div class="b-face b-back"><svg class="b-knot"><use href="#i-knot"/></svg><span class="b-shade"></span></div>
+          <span class="b-edge"></span>
         </div>
       </div>
       <button type="button" class="book-open" id="openBook" aria-label="Open the invitation: Annual Planning Forum 2026, 13–15 December 2026, Tashi Namgay Grand, Phuentsholing"></button>
@@ -502,10 +648,16 @@ dialog{overflow:auto;overscroll-behavior:contain}
 <div id="site">
   <header class="site-head">
     <div class="wrap head-in">
-      <a class="mark" href="#invitation">
-        <img class="mark-emblem" src="brand/emblem.png" alt="" width="40" height="38">
-        <span class="mark-name">Annual Planning Forum 2026<small>Phuentsholing · 13–15 Dec</small></span>
-      </a>
+      <div class="head-top">
+        <a class="mark" href="#invitation">
+          <img class="mark-emblem" src="brand/emblem.png" alt="" width="40" height="38">
+          <span class="mark-name">Annual Planning Forum 2026<small>Phuentsholing · 13–15 Dec</small></span>
+        </a>
+        <div class="head-tools">
+          <button type="button" class="tool" id="headSelfie" aria-label="Add a selfie" title="Add a selfie"><svg aria-hidden="true"><use href="#i-cam"/></svg></button>
+          <button type="button" class="tool" id="headSound" aria-pressed="true" aria-label="Page sounds" title="Sound on"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+        </div>
+      </div>
       <nav class="nav" aria-label="Sections">
         <a href="#invitation">Invitation</a>
         <a href="#agenda">Agenda</a>
@@ -517,9 +669,11 @@ dialog{overflow:auto;overscroll-behavior:contain}
     <div class="dentil" aria-hidden="true"></div>
   </header>
 
-  <main>
+  <main id="book">
+   <div class="rb-frame">
+    <div class="rb-pages" id="rbPages">
     <!-- Invitation -->
-    <section id="invitation" class="hero">
+    <section id="invitation" class="hero page" data-name="Invitation" data-folio="1">
       <div class="wrap hero-grid">
         <article class="letter">
           <svg class="letter-cloud" aria-hidden="true"><use href="#i-cloud"/></svg>
@@ -569,7 +723,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
     </section>
 
     <!-- Agenda -->
-    <section id="agenda" class="band band-alt">
+    <section id="agenda" class="band band-alt page" data-name="Agenda" data-folio="2">
       <div class="wrap">
         <header class="sec-head">
           <h2>Agenda</h2>
@@ -581,7 +735,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
     </section>
 
     <!-- Venue -->
-    <section id="venue" class="band">
+    <section id="venue" class="band page" data-name="Venue" data-folio="3">
       <div class="wrap">
         <header class="sec-head">
           <h2>Venue</h2>
@@ -611,7 +765,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
     </section>
 
     <!-- Selfie wall -->
-    <section id="selfies" class="band band-alt">
+    <section id="selfies" class="band band-alt page" data-name="Selfie wall" data-folio="4">
       <div class="wrap">
         <header class="sec-head split">
           <div>
@@ -636,7 +790,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
 
 
     <!-- Feedback: open until EVENT.feedbackUntil; replies are shown to everyone below the form -->
-    <section id="feedback" class="band">
+    <section id="feedback" class="band page" data-name="Feedback" data-folio="5">
       <div class="wrap">
         <header class="sec-head">
           <h2>Feedback</h2>
@@ -645,22 +799,31 @@ dialog{overflow:auto;overscroll-behavior:contain}
         <p class="fb-note" id="fbNote" hidden></p>
         <form class="fb" id="fbForm" novalidate hidden>
           <fieldset class="stars" id="fbOverall" data-v=""><legend>Overall, how useful was the Forum?</legend></fieldset>
-          <div class="fb-days" id="fbDays"></div>
-          <div><label class="fb-l" for="fbBest">Most useful session</label><select id="fbBest"><option value="">Choose a session</option></select></div>
-          <div><label class="fb-l" for="fbImprove">One thing to improve</label><textarea id="fbImprove" maxlength="600" rows="3"></textarea></div>
-          <div><label class="fb-l" for="fbNext">Topics for next year's Forum</label><textarea id="fbNext" maxlength="600" rows="3"></textarea></div>
+          <div><label class="fb-l" for="fbComment">Your comments</label><textarea id="fbComment" maxlength="1000" rows="4"></textarea></div>
+          <details class="fb-more" id="fbMore">
+            <summary>More questions</summary>
+            <div class="fb-more-in">
+              <div class="fb-days" id="fbDays"></div>
+              <div><label class="fb-l" for="fbBest">Most useful session</label><select id="fbBest"><option value="">Choose a session</option></select></div>
+              <div><label class="fb-l" for="fbImprove">One thing to improve</label><textarea id="fbImprove" maxlength="600" rows="3"></textarea></div>
+              <div><label class="fb-l" for="fbNext">Topics for next year's Forum</label><textarea id="fbNext" maxlength="600" rows="3"></textarea></div>
+            </div>
+          </details>
           <div class="fb-actions"><button type="submit" class="btn" id="fbSend">Send feedback</button><p class="status" id="fbStatus" role="status"></p></div>
         </form>
         <div class="fb-done" id="fbDone" hidden tabindex="-1"><strong>Thank you</strong><span>Your feedback has been sent.</span></div>
-        <p class="fb-summary" id="fbSummary" hidden></p>
+        <div class="fb-replies" id="fbReplies" hidden>
+          <div class="fb-replies-head">
+            <div><h3>What participants said</h3><p class="fb-summary" id="fbSummary"></p></div>
+            <div class="fb-arrows"><button type="button" class="fb-arrow" id="fbPrevR" aria-label="Previous replies">‹</button><button type="button" class="fb-arrow" id="fbNextR" aria-label="Next replies">›</button></div>
+          </div>
+          <div class="fb-wall" id="fbWall"></div>
+        </div>
         <p class="status" id="fbWallState" role="status"></p>
-        <div class="fb-wall" id="fbWall"></div>
         <div class="empty" id="fbEmpty" hidden><strong>No feedback yet</strong></div>
       </div>
     </section>
-  </main>
-
-  <footer class="foot">
+  <footer class="foot page page-back" id="farewell" data-name="Farewell" data-folio="6">
     <div class="dentil" aria-hidden="true"></div>
     <svg class="foot-cloud" aria-hidden="true"><use href="#i-cloud"/></svg>
     <div class="wrap foot-in">
@@ -672,10 +835,20 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <button type="button" class="btn on-panel" id="replay">See the entrance again</button>
     </div>
   </footer>
+    <button type="button" class="rb-corner" id="rbCorner" aria-label="Turn to the next page"></button>
+    </div>
+    <nav class="rb-pager" aria-label="Pages">
+      <button type="button" class="rb-btn" id="rbPrev"><span aria-hidden="true">‹</span><b id="rbPrevName"></b></button>
+      <span class="rb-folio" id="rbFolio"></span>
+      <button type="button" class="rb-btn" id="rbNext"><b id="rbNextName"></b><span aria-hidden="true">›</span></button>
+    </nav>
+   </div>
+  </main>
   <button type="button" class="fab" id="fabSelfie"><svg aria-hidden="true"><use href="#i-cam"/></svg><span>Add a selfie</span></button>
 </div>
 
 <audio id="pageSound" src="sound/page-turn.mp3" preload="auto" playsinline></audio>
+<audio id="flipSound" src="sound/page-flip.mp3" preload="auto" playsinline></audio>
 
 <dialog id="composer" aria-labelledby="compTitle">
   <div class="dlg-in">
@@ -841,22 +1014,29 @@ const CAN_SHARE_FILES = (() => {
   try { return navigator.canShare({ files: [new File([new Blob(['x'], { type:'image/jpeg' })], 'x.jpg', { type:'image/jpeg' })] }); } catch (e) { return false; }
 })();
 
-/* ---------------- sound: the pages turning, one file played by the media player ----------------
-   sound/page-turn.mp3 (built with tools/page-turn-sound.html) is the cover turning, then a page.
-   An <audio> element plays at media volume and even with an iPhone's silent switch on, which
-   generated web audio did not reliably do. */
+/* ---------------- sound: page turns, short files played by the media player ----------------
+   sound/page-turn.mp3 is the entrance (the cover, then the welcome page); sound/page-flip.mp3 is one
+   page of the reading book. Both are built with tools/page-turn-sound.html. <audio> elements play at
+   media volume and even with an iPhone's silent switch on, which generated web audio did not
+   reliably do. The entrance button and the header button share one on/off setting. */
 const Sound = (() => {
-  const audio = $('#pageSound');
+  const entrance = $('#pageSound'), flip = $('#flipSound');
   let on = store.get('apf26-sound') !== 'off';
-  const btn = $('#soundToggle');
-  function paint(){ btn.setAttribute('aria-pressed', String(on)); btn.querySelector('use').setAttribute('href', on ? '#i-sound' : '#i-mute'); btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'; }
-  btn.addEventListener('click', () => { on = !on; store.set('apf26-sound', on ? 'on' : 'off'); paint(); if (!on){ try { audio.pause(); } catch (e) {} } });
-  paint();
-  function play(){
-    if (!on || !audio) return;
-    try { audio.currentTime = 0; const p = audio.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  const btns = [$('#soundToggle'), $('#headSound')].filter(Boolean);
+  function paint(){
+    btns.forEach(b => {
+      b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Sound on' : 'Sound off';
+      const u = b.querySelector('use'); if (u) u.setAttribute('href', on ? '#i-sound' : '#i-mute');
+      const s = b.querySelector('span'); if (s) s.textContent = on ? 'Sound on' : 'Sound off';
+    });
   }
-  return { play };
+  btns.forEach(b => b.addEventListener('click', () => {
+    on = !on; store.set('apf26-sound', on ? 'on' : 'off'); paint();
+    if (!on){ [entrance, flip].forEach(a => { try { a.pause(); } catch (e) {} }); }
+  }));
+  paint();
+  const fire = a => { if (!on || !a) return; try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  return { play: () => fire(entrance), flip: () => fire(flip) };
 })();
 
 /* ---------------- night sky over the hills, behind the book ---------------- */
@@ -936,7 +1116,7 @@ const Sky = (() => {
 let entered = false;
 const Entrance = (() => {
   const ent = $('#entrance'), site = $('#site'), opener = $('#openBook'), live = $('#welcomeLive');
-  const STEPS = ['is-opening', 'is-zooming', 'is-gone'];
+  const STEPS = ['is-opening', 'is-turning', 'is-zooming', 'is-gone'];
   let timers = [], state = 'closed';
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const lock = v => document.documentElement.classList.toggle('locked', v);
@@ -950,6 +1130,12 @@ const Entrance = (() => {
   function finish(target, animate){
     clear(); state = 'open'; entered = true;
     ent.hidden = true; lock(false); site.removeAttribute('inert'); Sky.stop();
+    if (BookNav.on){
+      BookNav.go(target || 'invitation', false); window.scrollTo(0, 0);
+      if (animate){ site.classList.remove('site-in'); void site.offsetWidth; site.classList.add('site-in'); BookNav.hint(); }
+      if (!target){ try { $('#heroTitle').focus({ preventScroll: true }); } catch (e) {} }
+      return;
+    }
     const sec = target && document.getElementById(target);
     if (sec) sec.scrollIntoView(); else window.scrollTo(0, 0);
     if (animate){ site.classList.remove('site-in'); void site.offsetWidth; site.classList.add('site-in'); }
@@ -959,17 +1145,110 @@ const Entrance = (() => {
     if (state !== 'closed') return; state = 'opening';
     Sound.play();
     ent.classList.add('is-opening'); live.textContent = 'Welcome to the Annual Planning Forum 2026';
-    // The cover turns (0–1 s) onto the welcome page, which rests until 3.6 s before the view moves
-    // into it. The sound file (tools/page-turn-sound.html) is the cover turning.
-    const at = reduceMotion ? [3000, 3500, 4100] : [3600, 4300, 4900];
-    timers.push(setTimeout(() => ent.classList.add('is-zooming'), at[0]));
-    timers.push(setTimeout(() => ent.classList.add('is-gone'), at[1]));
-    timers.push(setTimeout(() => finish(null, true), at[2]));
+    // The cover turns (0–1 s) onto the welcome page, which rests until 3.4 s; then that page turns
+    // onto the first page of the invitation and the view moves into the book. sound/page-turn.mp3 has
+    // the cover at 0 s and the page at 3.4 s (tools/page-turn-sound.html); change both together.
+    const at = reduceMotion ? [2400, 3400, 3900, 4500] : [3400, 4400, 5100, 5700];
+    timers.push(setTimeout(() => ent.classList.add('is-turning'), at[0]));
+    timers.push(setTimeout(() => ent.classList.add('is-zooming'), at[1]));
+    timers.push(setTimeout(() => ent.classList.add('is-gone'), at[2]));
+    timers.push(setTimeout(() => finish(null, true), at[3]));
   }
   opener.addEventListener('click', open);
   $('#skipEntrance').addEventListener('click', e => { e.preventDefault(); finish(null, false); });
   $('#replay').addEventListener('click', () => { window.scrollTo(0, 0); show(); });
   return { show, finish, isOpen: () => entered };
+})();
+
+/* ---------------- the reading book: one page at a time, turned like a book ----------------
+   Modern browsers only (MODERN); older ones keep the plain scrolling page. The pages are the
+   children of #rbPages with class "page". Links to #agenda and the like, the tabs, the pager, the
+   folded corner, a sideways swipe and the arrow keys all turn to a page. */
+const BookNav = (() => {
+  const on = MODERN;
+  if (!on) return { on, go(){}, hint(){} };
+  document.documentElement.classList.add('book-mode');
+  const box = $('#rbPages'), pages = $$('#rbPages > .page'), ids = pages.map(p => p.id);
+  const names = pages.map(p => p.getAttribute('data-name') || ''), tabs = $$('.nav a');
+  const prev = $('#rbPrev'), next = $('#rbNext'), corner = $('#rbCorner');
+  let cur = 0, pending = null, timer = 0;
+  pages.forEach((p, i) => { p.setAttribute('tabindex', '-1'); p.classList.toggle('is-current', i === 0); });
+  function paint(writeHash = true){
+    const id = ids[cur], last = pages.length - 1;
+    tabs.forEach(a => { const here = a.getAttribute('href') === '#' + id; a.classList.toggle('is-here', here); if (here) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    prev.classList.toggle('is-off', cur === 0); next.classList.toggle('is-off', cur === last); corner.classList.toggle('is-off', cur === last);
+    $('#rbPrevName').textContent = cur > 0 ? names[cur - 1] : '';
+    $('#rbNextName').textContent = cur < last ? names[cur + 1] : '';
+    prev.setAttribute('aria-label', cur > 0 ? 'Previous page: ' + names[cur - 1] : 'Previous page');
+    next.setAttribute('aria-label', cur < last ? 'Next page: ' + names[cur + 1] : 'Next page');
+    $('#rbFolio').textContent = (cur + 1) + ' / ' + pages.length;
+    // The first page keeps the plain address, so a reload still opens with the book entrance.
+    if (writeHash){ try { history.replaceState(null, '', cur === 0 ? location.pathname + location.search : '#' + id); } catch (e) {} }
+    const tab = tabs.find(a => a.classList.contains('is-here'));
+    if (tab){ try { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+  }
+  function settle(){
+    clearTimeout(timer); if (!pending) return;
+    const { from, to } = pending; pending = null;
+    box.classList.remove('flip-fwd', 'flip-back');
+    from.classList.remove('turn-out', 'turn-in', 'is-under', 'is-current');
+    to.classList.remove('turn-out', 'turn-in', 'is-under'); to.classList.add('is-current');
+    try { to.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function go(target, animate = true){
+    settle();
+    const i = typeof target === 'number' ? target : ids.indexOf(target);
+    if (i < 0 || i >= pages.length) return;
+    if (i === cur){ paint(); return; }
+    const from = pages[cur], to = pages[i], fwd = i > cur;
+    to.scrollTop = 0; cur = i; paint();
+    if (!animate || reduceMotion){
+      from.classList.remove('is-current'); to.classList.add('is-current');
+      if (animate) Sound.flip();
+      try { to.focus({ preventScroll: true }); } catch (e) {}
+      return;
+    }
+    Sound.flip();
+    pending = { from, to };
+    box.classList.add(fwd ? 'flip-fwd' : 'flip-back');
+    from.classList.remove('is-current');
+    if (fwd){ to.classList.add('is-under'); from.classList.add('turn-out'); }   // the page turns away to the left
+    else { from.classList.add('is-under'); to.classList.add('turn-in'); }      // the earlier page swings back over it
+    timer = setTimeout(settle, 780);
+  }
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  corner.addEventListener('click', () => go(cur + 1));
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !entered) return;
+    const id = a.getAttribute('href').slice(1);
+    if (ids.includes(id)){ e.preventDefault(); go(id); }
+  });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (entered && ids.includes(id)) go(id); });
+  document.addEventListener('keydown', e => {
+    if (!entered || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (document.querySelector('dialog[open]')) return;
+    const el = e.target;
+    if (el.closest && el.closest('input, textarea, select, [contenteditable], [role="tablist"], .fb-wall')) return;
+    e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  // A sideways swipe on a touch screen turns the page; vertical moves scroll it as usual.
+  let sx = 0, sy = 0, st = 0, tracking = false;
+  box.addEventListener('pointerdown', e => {
+    tracking = e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('input, textarea, select, .days, .fb-wall, .rb-corner'));
+    sx = e.clientX; sy = e.clientY; st = Date.now();
+  }, { passive: true });
+  box.addEventListener('pointerup', e => {
+    if (!tracking) return; tracking = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Date.now() - st < 700 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) go(cur + (dx < 0 ? 1 : -1));
+  });
+  box.addEventListener('pointercancel', () => { tracking = false; });
+  function hint(){ if (reduceMotion) return; corner.classList.remove('hint'); void corner.offsetWidth; corner.classList.add('hint'); setTimeout(() => corner.classList.remove('hint'), 2400); }
+  paint(false);   // leave the address alone until boot() has read any #section in it
+  return { on, go, hint, current: () => ids[cur] };
 })();
 
 /* ---------------- countdown + today ---------------- */
@@ -1550,7 +1829,8 @@ const PublicWall = (() => {
 (function fab(){
   const btn = $('#fabSelfie');
   btn.addEventListener('click', () => $('#selfieFile').click());
-  if (!('IntersectionObserver' in window)) return;
+  $('#headSelfie').addEventListener('click', () => $('#selfieFile').click());
+  if (BookNav.on || !('IntersectionObserver' in window)) return;
   const seen = new Set();
   const io = new IntersectionObserver(ents => {
     ents.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
@@ -1568,7 +1848,7 @@ const PublicWall = (() => {
   const url = String(EVENT.supabaseUrl || '').replace(/\/+$/, ''), key = String(EVENT.supabaseKey || '');
   const ready = !IN_VIEWER && key.length > 20 && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url);
   const form = $('#fbForm'), done = $('#fbDone'), note = $('#fbNote'), status = $('#fbStatus'), send = $('#fbSend');
-  const wall = $('#fbWall'), empty = $('#fbEmpty'), summary = $('#fbSummary'), wallState = $('#fbWallState');
+  const wall = $('#fbWall'), empty = $('#fbEmpty'), summary = $('#fbSummary'), wallState = $('#fbWallState'), replies = $('#fbReplies');
   const showNote = text => { note.textContent = text; note.hidden = false; };
   if (!ready){ showNote(IN_VIEWER ? 'Feedback is collected on the public website.' : 'Feedback is not available right now.'); return; }
   const auth = /^eyJ/.test(key) ? { Authorization: 'Bearer ' + key } : {};
@@ -1577,39 +1857,45 @@ const PublicWall = (() => {
   const stars = n => el('span', { class: 'fb-stars', role: 'img', 'aria-label': n + ' of 5 stars' },
     [el('span', { class: 'on', text: '★'.repeat(n) }), el('span', { class: 'off', text: '★'.repeat(5 - n) })]);
   const okRating = v => Number.isInteger(v) && v >= 1 && v <= 5;
+  const hasText = r => !!(r.comment || r.improve || r.next_topics || r.best_session);
+  // Each reply is a card coloured like a prayer flag (blue, white, red, green, yellow, in turn).
   function card(r){
     const days = [1, 2, 3].filter(d => okRating(r['day' + d])).map(d => 'Day ' + d + ': ' + r['day' + d] + '★');
     const line = (label, text) => text ? el('p', { class: 'fb-line' }, [el('span', { text: label }), String(text)]) : null;
     return el('article', { class: 'fb-card' }, [
-      el('div', { class: 'fb-top' }, [stars(r.overall), el('span', { class: 'fb-date', text: fmtDay(r.created_at) })]),
+      el('div', { class: 'fb-top' }, [okRating(r.overall) ? stars(r.overall) : el('span'), el('span', { class: 'fb-date', text: fmtDay(r.created_at) })]),
+      r.comment ? el('p', { class: 'fb-quote', text: String(r.comment) }) : null,
       days.length ? el('p', { class: 'fb-dayline', text: days.join(' · ') }) : null,
       line('Most useful', r.best_session), line('To improve', r.improve), line('Next year', r.next_topics),
     ]);
   }
   function render(rows){
     wall.replaceChildren(...rows.map(card));
-    empty.hidden = rows.length > 0;
-    summary.hidden = !rows.length;
-    if (rows.length){
-      const avg = rows.reduce((a, r) => a + r.overall, 0) / rows.length;
-      summary.replaceChildren(el('b', { text: avg.toFixed(1) }), el('span', { class: 'st', 'aria-hidden': 'true', text: '★' }),
-        ' average from ' + rows.length + (rows.length === 1 ? ' reply' : ' replies'));
-    }
+    replies.hidden = !rows.length; empty.hidden = rows.length > 0;
+    if (!rows.length) return;
+    const rated = rows.filter(r => okRating(r.overall)), count = rows.length + (rows.length === 1 ? ' reply' : ' replies');
+    if (rated.length){
+      const avg = rated.reduce((a, r) => a + r.overall, 0) / rated.length;
+      summary.replaceChildren(el('b', { text: avg.toFixed(1) }), el('span', { class: 'st', 'aria-hidden': 'true', text: '★' }), ' average · ' + count);
+    } else summary.textContent = count;
   }
   let loaded = false;
   async function load(){
     try {
-      const r = await fetch(url + '/rest/v1/feedback?select=id,overall,day1,day2,day3,best_session,improve,next_topics,created_at&order=created_at.desc&limit=300',
+      const r = await fetch(url + '/rest/v1/feedback?select=id,overall,day1,day2,day3,best_session,improve,next_topics,comment,created_at&order=created_at.desc&limit=300',
         { headers: Object.assign({ apikey: key }, auth), cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const rows = await r.json();
-      render(Array.isArray(rows) ? rows.filter(x => x && okRating(x.overall)) : []);
+      render(Array.isArray(rows) ? rows.filter(x => x && (okRating(x.overall) || hasText(x))) : []);
       loaded = true; wallState.textContent = '';
     } catch (e) {
       if (!loaded) wallState.textContent = 'Replies could not be loaded. Check your connection and reload.';
     }
   }
   load();
+  const step = dir => { const c = wall.firstElementChild; wall.scrollBy({ left: dir * (c ? c.getBoundingClientRect().width + 16 : 300), behavior: reduceMotion ? 'auto' : 'smooth' }); };
+  $('#fbPrevR').addEventListener('click', () => step(-1));
+  $('#fbNextR').addEventListener('click', () => step(1));
   setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
 
@@ -1650,12 +1936,13 @@ const PublicWall = (() => {
   };
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const overall = rating('overall');
-    if (!overall){ status.textContent = 'Please rate the Forum overall.'; try { form.querySelector('input[name="overall"]').focus(); } catch (err) {} return; }
+    const overall = rating('overall'), comment = $('#fbComment').value.trim().slice(0, 1000);
+    const improve = $('#fbImprove').value.trim().slice(0, 1000), nextTopics = $('#fbNext').value.trim().slice(0, 1000);
+    if (!overall && !comment && !improve && !nextTopics && !best.value){ status.textContent = 'Please add a rating or a comment.'; try { $('#fbComment').focus(); } catch (err) {} return; }
     let device = store.get(DEVICE);
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(device || '')){ device = newId(); store.set(DEVICE, device); }
     const body = { device, overall, day1: rating('day1'), day2: rating('day2'), day3: rating('day3'),
-      best_session: best.value.slice(0, 200), improve: $('#fbImprove').value.trim().slice(0, 1000), next_topics: $('#fbNext').value.trim().slice(0, 1000) };
+      best_session: best.value.slice(0, 200), improve, next_topics: nextTopics, comment };
     send.disabled = true; status.textContent = 'Sending…';
     try {
       const r = await fetch(url + '/rest/v1/feedback', { method: 'POST', body: JSON.stringify(body),
@@ -1674,7 +1961,7 @@ const PublicWall = (() => {
 /* ---------------- nav highlight ---------------- */
 (function nav(){
   const links = $$('.nav a'), ids = links.map(a => a.getAttribute('href').slice(1));
-  if (!('IntersectionObserver' in window)) return;
+  if (BookNav.on || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(ents => { ents.forEach(e => { if (e.isIntersecting){ links.forEach(a => a.classList.toggle('is-here', a.getAttribute('href') === '#' + e.target.id)); } }); }, { rootMargin:'-45% 0px -50% 0px' });
   ids.forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
 })();

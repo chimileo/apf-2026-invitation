@@ -39,6 +39,8 @@ the site for everyone, newest first.
 
 - **Take a reply off the site:** Table Editor → `feedback` → tick `hidden` on that row.
 - **Download all replies:** Table Editor → `feedback` → Export → CSV.
+- **What a reply holds:** any of an overall rating, ratings per day, the most useful session, two
+  short answers and a free comment ("Your comments"). A completely empty reply is refused.
 - **What the public key can do:** add a reply and read the replies that are not hidden. It can't
   change or delete replies, or read the `device` column (a random id per browser, used only to
   spot the same phone sending twice).

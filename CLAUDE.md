@@ -114,27 +114,41 @@ width (375 px) before asking for review.
     guests can keep anyone's photo, not just their own. Right after posting, the status line
     offers "Undo"; later, "Remove" sits under the guest's own photos (same browser only,
     because the removal token lives in that browser's storage).
-  - A floating "Add a selfie" button opens the phone's camera/gallery picker from anywhere;
-    it hides while the selfie section or footer is on screen.
+  - "Add a selfie" (the camera button in the header, or a floating button on older browsers)
+    opens the phone's camera/gallery picker from anywhere.
 - The book greets every visit (the organisers chose an entrance on every visit on 2026-11-30, and a
-  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#feedback` or
-  `#selfies` skip it, and the footer button replays it. Tapping the cover turns it onto "Welcome to
-  the Annual Planning Forum 2026", which rests until 3.6 s, and the view moves into that page. The
-  organisers removed the Dzongkha greeting page from the book on 2026-12-02; always say "Annual
-  Planning Forum", never just "Planning Forum". The sound is one file, `public/sound/page-turn.mp3`
-  (the cover turning, synthesised by `tools/page-turn-sound.html` and converted with
-  `tools/wav_to_mp3.py`), played by an `<audio>` element so it plays at media volume and with an
-  iPhone's silent switch on. Its timing matches the `at` times in `Entrance.open()`; change both
-  together. The organisers asked
-  for no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
+  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
+  `#feedback` skip it, and the "See the entrance again" button on the last page replays it. Tapping
+  the cover turns it (with its board edge and moving light) onto "Welcome to the Annual Planning
+  Forum 2026", which rests until 3.4 s; then that page turns onto an "Invitation" title page and the
+  view moves into the reading book. A maroon ribbon marker hangs from the book. The organisers
+  removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
+  "Planning Forum". Sounds: `public/sound/page-turn.mp3` (the entrance: cover at 0 s, page at 3.4 s)
+  and `public/sound/page-flip.mp3` (one page of the reading book), both synthesised by
+  `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by `<audio>`
+  elements so they play at media volume and with an iPhone's silent switch on. The entrance timing
+  is the `at` list in `Entrance.open()`; change it and the sound together. The organisers asked for
+  no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
+- The reading book (2026-12-02, the organisers asked for less scrolling and a book feel): on modern
+  browsers (`MODERN`) the site is a book of pages inside a navy cover board instead of one long
+  scroll. The pages are the children of `#rbPages` with class `page`, in order: Invitation, Agenda,
+  Venue, Selfie wall, Feedback and a navy "Farewell" back page (the old footer). `BookNav` in the
+  script turns pages with a page-flip animation and sound from the menu tabs, the pager under the
+  page, the folded corner, a sideways swipe or the arrow keys; long pages scroll inside. Each page
+  has a running head and a page number from its `data-name` and `data-folio`. The address shows
+  `#agenda` and so on, except on the first page, so a reload still opens with the entrance. The
+  header has an "Add a selfie" camera button and a sound button (the floating selfie button is
+  only used on older browsers). Older browsers get the plain scrolling page with no book.
 - Feedback (added 2026-12-01; made public on 2026-12-02 at the organisers' request): the last
   section of the page and the last menu item. A short anonymous form (overall rating, a rating per
-  day, most useful session from `AGENDA`, two optional comments), open now until
+  day, most useful session from `AGENDA`, two short answers, and "Your comments" for anything at
+  all; only a rating or some text is needed, and the detailed questions sit under "More
+  questions"), open now until
   `EVENT.feedbackUntil` (end of December). Replies go to the Supabase table from
-  `supabase/feedback.sql` and are shown to everyone below the form, newest first, with the average
-  rating; they refresh every minute. Organisers take a reply off the site in Supabase → Table
+  `supabase/feedback.sql` and are shown to everyone below the form as a sideways row of cards in
+  prayer-flag colours, newest first, with the average rating; they refresh every minute. Organisers take a reply off the site in Supabase → Table
   Editor → feedback → tick "hidden", and export all replies as CSV. The public key can read replies
   (never the `device` column) and add them, but not change or delete them. One reply per browser
   (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
