@@ -5,7 +5,7 @@ serves them itself (no request to Google, and Dzongkha always renders).
     python tools/fetch_fonts.py
 
 Run it again only if the font families in src/invitation.html change.
-All four families are under the SIL Open Font License 1.1; their licence
+All three families are under the SIL Open Font License 1.1; their licence
 files are saved next to the fonts.
 """
 from __future__ import annotations
@@ -17,13 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "fonts"
 CSS_URL = (
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700"
-    "&family=Jomolhari&family=Marcellus&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+    "https://fonts.googleapis.com/css2?family=Jomolhari&family=Montserrat:wght@400;500;600;700"
+    "&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap"
 )
 LICENCES = {
-    "Hanken Grotesk": "https://raw.githubusercontent.com/google/fonts/main/ofl/hankengrotesk/OFL.txt",
     "Jomolhari": "https://raw.githubusercontent.com/google/fonts/main/ofl/jomolhari/OFL.txt",
-    "Marcellus": "https://raw.githubusercontent.com/google/fonts/main/ofl/marcellus/OFL.txt",
+    "Montserrat": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/OFL.txt",
     "Spectral": "https://raw.githubusercontent.com/google/fonts/main/ofl/spectral/OFL.txt",
 }
 # A current browser user agent makes Google serve woff2 files with unicode-range subsets.

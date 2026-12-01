@@ -25,6 +25,12 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   Do not "correct" Dzongkha text; ask a Dzongkha speaker first.
 - The agenda in `AGENDA` comes from OCASC's draft agenda (a Google Doc kept by the organisers).
   It is still a draft, so keep the "draft programme" wording until OCASC confirms it.
+- Look (2026-12-01): OCASC's logo file sets the theme. Colours navy #14264A, gold #D9A62B and cream
+  #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it
+  Bhutanese. The logo is the Royal Government emblem (`public/brand/emblem.png`, from that file)
+  above ANNUAL / PLANNING / FORUM / 2026, drawn as SVG on the book cover.
+- Selfie frame: only "ANNUAL PLANNING FORUM 2026" and the venue. No Dzongkha line, no "for
+  Planning Officers", no dates. The entrance must not say "cordially invited".
 - Leads are shown as offices or roles only (OCASC, DG OCASC, RCSC, DMDF MoF and so on).
   The organisers decided: no individual names, and nothing marked TBC or left blank in the
   draft, until speakers are confirmed. Leave the lead empty rather than guess.
@@ -42,7 +48,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 - `src/head.html` is the public `<head>`: page title, favicon, link-preview (Open Graph) tags
   and the robots `noindex` tag. If the site moves to a new address, update `og:url` and
   `og:image` here (the calendar file takes its link from `og:url`).
-- `public/fonts/` holds self-hosted copies of the four Google Fonts (OFL licences included).
+- `public/fonts/` holds self-hosted copies of the three Google Fonts, Montserrat, Spectral and
+  Jomolhari (OFL licences included).
   `build.py` swaps the page's Google Fonts links for `fonts/fonts.css` on the public site;
   claude.ai keeps loading them from Google. Re-run `python tools/fetch_fonts.py` only if the
   font families change.
@@ -50,8 +57,9 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   project is `apf-2026-selfies` (ref `ideatzqzxzvycomnvcgr`, Singapore, free plan) in the
   owner's Supabase organisation; `setup.sql` was run there on 2026-11-30. Only the owner can
   open its dashboard.
-- `public/og.jpg` is the link-preview picture: a 1200×630 screenshot of the door scene. Retake it
-  when the text on the building changes (dates, venue).
+- `public/og.jpg` is the link-preview picture: a 1200×630 screenshot of the closed book. Retake it
+  when the cover changes (dates, venue), e.g. with
+  `msedge --headless=new --window-size=1200,630 --virtual-time-budget=4000 --screenshot=og.png http://localhost:8000/`.
 - `public/` is copied to the site as is: `og.jpg` (link-preview picture), `photos.json` and `photos/`.
 - `build.py` joins head + page into `_site/index.html`, checks `photos.json`, uses the bundled
   fonts, and writes `_site/apf-2026.ics` (one calendar entry per Forum day) from `EVENT`
@@ -67,7 +75,7 @@ python build.py
 python -m http.server 8000 --directory _site
 ```
 
-Then open http://localhost:8000. Check the door entrance, every section, and a phone
+Then open http://localhost:8000. Check the book entrance, every section, and a phone
 width (375 px) before asking for review.
 
 ## How we work together
@@ -111,18 +119,17 @@ width (375 px) before asking for review.
     because the removal token lives in that browser's storage).
   - A floating "Add a selfie" button opens the phone's camera/gallery picker from anywhere;
     it hides while the selfie section or footer is on screen.
-- The door scene greets every visit (the organisers chose this on 2026-11-30). Links ending in
-  `#agenda`, `#venue`, `#pictures` or `#selfies` skip it, and the footer button replays it.
-  The entrance: a white khadar (scarf of welcome) is draped across the doors; tapping lifts it
-  away, the doors swing open, and the view moves through the doorway. The sound is one file,
-  `public/sound/welcome.mp3`, played by an `<audio>` element (plays at media volume and with an
-  iPhone's silent switch on; generated web audio was too quiet and too low-pitched for phone
-  speakers). For now it holds only synthesised door sounds, kept above ~400 Hz. The organisers
-  want a real lingm (Bhutanese bamboo flute) after the doors, not a synthesised flute and not a
-  jaling. No openly licensed lingm recording was found (2026-12-01): RTB45's "Thimphu Musical
-  Instrument Market" on Freesound is tagged lingm but is a jaling, and Shejun Agency's lingm
-  recordings need their permission. When OCASC supplies a recording it may use, set `LINGM` in
-  `tools/entrance-sound.html`, rebuild with it + `tools/wav_to_mp3.py`, and credit the player.
+- The book greets every visit (the organisers chose an entrance on every visit on 2026-11-30, and a
+  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#pictures` or
+  `#selfies` skip it, and the footer button replays it. Tapping the cover turns it, then the first
+  page (the Dzongkha greeting) turns onto "Welcome to the Planning Forum, 2026", and the view moves
+  into that page. The sound is one file, `public/sound/page-turn.mp3` (the cover, then the page,
+  synthesised by `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`), played by
+  an `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Its
+  timing matches the `at` times in `Entrance.open()`; change both together. The organisers asked
+  for no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
+  hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
+  is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
 - Postcards (`POSTCARDS`) are real photos from Wikimedia Commons in `public/postcards/`,
   cropped to 1200×900. Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
@@ -130,7 +137,7 @@ width (375 px) before asking for review.
   - Forum photos come from `photos.json`.
   Test that changes work in public mode and do not break the claude.ai code paths.
 - Older browsers (no container query units or `color-mix`, roughly pre-2022 phones) skip the
-  door scene and open the invitation directly (`MODERN` in the script). Keep plain fallback
+  book and open the invitation directly (`MODERN` in the script). Keep plain fallback
   colours before any `color-mix()`.
 - Keep it working at 375 px wide with no sideways scrolling, in light and dark themes, and
   with `prefers-reduced-motion`.
