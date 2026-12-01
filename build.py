@@ -126,7 +126,7 @@ def calendar(body: str, head: str) -> str:
         f"DTSTAMP:{stamp}", f"DTSTART:{start}", f"DTEND:{day_end}", f"RRULE:FREQ=DAILY;COUNT={days}",
         "SUMMARY:Annual Planning Forum 2026",
         f"LOCATION:{ics_text(venue)}",
-        f"DESCRIPTION:{ics_text(f'Annual Planning Forum for Planning Officers, hosted by {host}. Invitation and agenda: {url}')}",
+        f"DESCRIPTION:{ics_text(f'Annual Planning Forum 2026, hosted by {host}. Invitation and agenda: {url}')}",
         f"URL:{url}",
         "END:VEVENT", "END:VCALENDAR",
     ]

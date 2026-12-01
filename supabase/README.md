@@ -29,3 +29,16 @@ selfie and save or share it from their phone, but nothing is posted.
 - **Keeping it awake:** free projects pause after a week with no visits. The
   `Keep the selfie wall awake` workflow in `.github/workflows/keepalive.yml` visits it once a day.
 - **After the Forum:** download what you want to keep, then pause or delete the project.
+
+## Feedback form
+
+The same project holds the Forum feedback (`feedback.sql`, run on 2026-12-01). The form shows on
+the site from Tuesday 15 December until the end of December (Bhutan time); add `?feedback` to the
+link to see it earlier. Replies are anonymous.
+
+- **Read the replies:** Table Editor → `feedback` → Export → CSV. The public key can add a reply
+  but can't read, change or delete any, so only people with dashboard access see them.
+- **Repeats:** each browser sends once; `device` is a random id per browser, so if the same id
+  appears twice, keep the newer reply.
+- **Limits:** 60 replies a minute, 2000 in total; the database stops accepting replies after
+  31 December 2026 (Bhutan time).
