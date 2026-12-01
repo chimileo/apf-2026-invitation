@@ -60,8 +60,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 - `public/og.jpg` is the link-preview picture: a 1200×630 screenshot of the closed book. Retake it
   when the cover changes (dates, venue), e.g. with
   `msedge --headless=new --window-size=1200,630 --virtual-time-budget=4000 --screenshot=og.png http://localhost:8000/`.
-- `public/` is copied to the site as is: `og.jpg` (link-preview picture), `photos.json` and `photos/`.
-- `build.py` joins head + page into `_site/index.html`, checks `photos.json`, uses the bundled
+- `public/` is copied to the site as is (link-preview picture, emblem, sound, fonts, postcards).
+- `build.py` joins head + page into `_site/index.html`, uses the bundled
   fonts, and writes `_site/apf-2026.ics` (one calendar entry per Forum day) from `EVENT`
   (`startUtc`, `dayEndUtc`, `days`, venue, host). It fails the build on mistakes, so run it
   before opening a pull request.
@@ -91,9 +91,6 @@ width (375 px) before asking for review.
 
 - Everything committed here is public and stays in the git history even after deletion.
   No personal details (emails, phone numbers, ID numbers), no internal documents.
-- Forum photos of people go up only with OCASC approval. To add one, put the JPG in
-  `public/photos/` and add `{"src": "photos/name.jpg", "caption": "..."}` to
-  `public/photos.json`. Resize to about 1800 px on the long side first.
 - Keep the `noindex` robots tag in `src/head.html` (the organisers asked for it; `build.py` enforces it).
 - The same `src/invitation.html` is also published to a private claude.ai artifact, so:
   - no `<!doctype>`, `<html>`, `<head>` or `<body>` tags in it (`build.py` enforces this);
@@ -102,8 +99,8 @@ width (375 px) before asking for review.
     (files the page uses, like `public/postcards/`, must also be published alongside the
     claude.ai artifact);
   - no `alert()`, `confirm()` or `prompt()`; build confirmations into the page.
-- The page runs in two modes. When `window.claude` exists (claude.ai), the selfie wall and
-  Forum photos use claude.ai storage. On the public site it does not exist:
+- The page runs in two modes. When `window.claude` exists (claude.ai), the selfie wall uses
+  claude.ai storage. On the public site it does not exist:
   - Selfies: guests frame a photo (drag to move, Zoom slider), then share it, save it, or post
     it. Posting goes to the Supabase project in `EVENT.supabaseUrl` / `EVENT.supabaseKey`
     (`PublicWall` in the script); with those empty, posting is hidden and nothing is stored.
@@ -113,36 +110,38 @@ width (375 px) before asking for review.
     never a service_role or secret key.
   - On iPhones, Save shows the picture to press and hold (downloads would land in Files),
     and Share is labelled "Save or share".
-  - Every photo on the wall (and every Forum photo) opens in a viewer with Save / Share, so
+  - Every photo on the wall opens in a viewer with Save / Share, so
     guests can keep anyone's photo, not just their own. Right after posting, the status line
     offers "Undo"; later, "Remove" sits under the guest's own photos (same browser only,
     because the removal token lives in that browser's storage).
   - A floating "Add a selfie" button opens the phone's camera/gallery picker from anywhere;
     it hides while the selfie section or footer is on screen.
 - The book greets every visit (the organisers chose an entrance on every visit on 2026-11-30, and a
-  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#pictures` or
-  `#selfies` skip it, and the footer button replays it. Tapping the cover turns it, then the first
-  page (the Dzongkha greeting) turns onto "Welcome to the Planning Forum, 2026", and the view moves
-  into that page. The sound is one file, `public/sound/page-turn.mp3` (the cover, then the page,
-  synthesised by `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`), played by
-  an `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Its
-  timing matches the `at` times in `Entrance.open()` (the greeting page rests until 2.4 s, the
-  welcome page until 5.2 s, as the organisers asked); change both together. The organisers asked
+  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#feedback` or
+  `#selfies` skip it, and the footer button replays it. Tapping the cover turns it onto "Welcome to
+  the Annual Planning Forum 2026", which rests until 3.6 s, and the view moves into that page. The
+  organisers removed the Dzongkha greeting page from the book on 2026-12-02; always say "Annual
+  Planning Forum", never just "Planning Forum". The sound is one file, `public/sound/page-turn.mp3`
+  (the cover turning, synthesised by `tools/page-turn-sound.html` and converted with
+  `tools/wav_to_mp3.py`), played by an `<audio>` element so it plays at media volume and with an
+  iPhone's silent switch on. Its timing matches the `at` times in `Entrance.open()`; change both
+  together. The organisers asked
   for no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
 - Feedback (added 2026-12-01 at the organisers' request): a short anonymous form in `#feedback`
   (overall rating, a rating per day, most useful session from `AGENDA`, two optional comments).
-  It shows from `EVENT.feedbackFrom` (Tue 15 Dec) until `EVENT.feedbackUntil` (end of December),
-  with a "Feedback" nav link and a "Give feedback" button in the details panel; `?feedback` in the
-  link shows it earlier. Replies go to the Supabase table from `supabase/feedback.sql`, which the
+  The section took the place of Pictures (2026-12-02) and is always in the page and the menu; the
+  form opens from `EVENT.feedbackFrom` (Tue 15 Dec) until `EVENT.feedbackUntil` (end of December),
+  with "Opens on Tuesday 15 December" before that and a "Give feedback" button in the details panel
+  while open; `?feedback` in the link opens it earlier. Replies go to the Supabase table from `supabase/feedback.sql`, which the
   public key can add to but never read; organisers export them from the dashboard. One reply per
-  browser (`apf26-feedback-sent` in localStorage). It is hidden in the claude.ai copy.
-- Postcards (`POSTCARDS`) are real photos from Wikimedia Commons in `public/postcards/`,
-  cropped to 1200×900. Their licences (CC BY-SA 4.0 / CC0) require the author and licence
+  browser (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
+- Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
+  `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
+  Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
   CC BY-SA photos stay under CC BY-SA.
-  - Forum photos come from `photos.json`.
   Test that changes work in public mode and do not break the claude.ai code paths.
 - Older browsers (no container query units or `color-mix`, roughly pre-2022 phones) skip the
   book and open the invitation directly (`MODERN` in the script). Keep plain fallback
