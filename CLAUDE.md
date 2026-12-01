@@ -126,7 +126,8 @@ width (375 px) before asking for review.
   into that page. The sound is one file, `public/sound/page-turn.mp3` (the cover, then the page,
   synthesised by `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`), played by
   an `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Its
-  timing matches the `at` times in `Entrance.open()`; change both together. The organisers asked
+  timing matches the `at` times in `Entrance.open()` (the greeting page rests until 2.4 s, the
+  welcome page until 5.2 s, as the organisers asked); change both together. The organisers asked
   for no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
