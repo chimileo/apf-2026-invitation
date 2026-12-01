@@ -5,7 +5,7 @@
 
 Joins src/head.html (the public <head>: link preview and "don't index" tags)
 with src/invitation.html (the master page, also published to claude.ai),
-checks public/photos.json, copies public/ alongside, swaps Google Fonts for
+copies public/ alongside, swaps Google Fonts for
 the copies in public/fonts/, and writes the calendar file apf-2026.ics from
 the EVENT details. GitHub runs this on every pull request and on every change
 to main. Standard library only.
@@ -34,7 +34,6 @@ ARTIFACT_ONLY = (
 )
 # claude.ai wraps the page itself, so the master page must not carry its own skeleton.
 SKELETON = re.compile(r"<!doctype|<html[\s>]|<head[\s>]|<body[\s>]", re.IGNORECASE)
-PHOTO_SRC = re.compile(r"^photos/[A-Za-z0-9_.\-]+$")
 # The three Google Fonts <link> lines in src/invitation.html (claude.ai needs them).
 GOOGLE_FONT_LINKS = re.compile(
     r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\n'
@@ -62,25 +61,6 @@ def page_body() -> str:
     if m:
         fail(f"src/invitation.html must not contain {m.group(0)!r}; claude.ai adds the page skeleton")
     return body
-
-
-def check_photos() -> int:
-    try:
-        photos = json.loads(read(PUBLIC / "photos.json"))
-    except json.JSONDecodeError as e:
-        fail(f"public/photos.json is not valid JSON: {e}")
-    if not isinstance(photos, list):
-        fail("public/photos.json must be a list, for example []")
-    for i, p in enumerate(photos):
-        if not isinstance(p, dict) or not isinstance(p.get("src"), str):
-            fail(f'public/photos.json entry {i} needs a "src" text value')
-        if not PHOTO_SRC.match(p["src"]):
-            fail(f"public/photos.json entry {i}: src must look like photos/name.jpg (got {p['src']!r})")
-        if not (PUBLIC / p["src"]).is_file():
-            fail(f"public/photos.json entry {i}: public/{p['src']} does not exist")
-        if "caption" in p and not isinstance(p["caption"], str):
-            fail(f"public/photos.json entry {i}: caption must be text")
-    return len(photos)
 
 
 def event_value(body: str, name: str) -> str:
@@ -138,7 +118,6 @@ def main() -> None:
     if 'name="robots" content="noindex' not in head:
         fail("src/head.html must keep the robots noindex tag")
     body = page_body()
-    count = check_photos()
     fonts = (PUBLIC / "fonts" / "fonts.css").is_file()
     if fonts:
         body, n = GOOGLE_FONT_LINKS.subn('<link rel="stylesheet" href="fonts/fonts.css">\n', body, count=1)
@@ -151,8 +130,7 @@ def main() -> None:
         f.write(head + body + "\n</body>\n</html>\n")
     with open(OUT / "apf-2026.ics", "w", encoding="utf-8", newline="") as f:
         f.write(calendar(body, head))
-    print(f"built _site/ with {count} forum photo{'' if count == 1 else 's'}"
-          f"{', bundled fonts' if fonts else ''} and apf-2026.ics")
+    print(f"built _site/ with {'bundled fonts and ' if fonts else ''}apf-2026.ics")
 
 
 def forward(target: str) -> None:

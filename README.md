@@ -15,12 +15,6 @@ Live: https://invitation-to-annual-planning-forum.pages.dev/ (the old GitHub add
 5. Commit, push the branch, and open a pull request: `gh pr create --fill`
 6. The other person reviews and approves. After merging, the live site updates in about a minute.
 
-## Adding Forum photos
-
-Put the JPG in `public/photos/`, add it to `public/photos.json`, for example
-`[{"src": "photos/day1-opening.jpg", "caption": "Opening ceremony"}]`, and open a pull request.
-Only post photos OCASC has approved: everything in this repository is public.
-
 ## Shared selfie wall
 
 Guests can post framed selfies for everyone to see once the Supabase project is set up:
