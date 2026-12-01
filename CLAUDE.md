@@ -29,8 +29,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it
   Bhutanese. The logo is the Royal Government emblem (`public/brand/emblem.png`, from that file)
   above ANNUAL / PLANNING / FORUM / 2026, drawn as SVG on the book cover.
-- Selfie frame: only "ANNUAL PLANNING FORUM 2026" and the venue. No Dzongkha line, no "for
-  Planning Officers", no dates. The entrance must not say "cordially invited".
+- Selfie frame: "ANNUAL PLANNING FORUM 2026", the dates (13–15 December 2026) and the venue
+  (Tashi Namgay Grand, Phuentsholing). No Dzongkha line, no "for Planning Officers". The entrance must not say "cordially invited".
 - Leads are shown as offices or roles only (OCASC, DG OCASC, RCSC, DMDF MoF and so on).
   The organisers decided: no individual names, and nothing marked TBC or left blank in the
   draft, until speakers are confirmed. Leave the lead empty rather than guess.
