@@ -123,10 +123,10 @@ width (375 px) before asking for review.
   book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
   `#feedback` skip it, and the "See the entrance again" button on the last page replays it. Tapping
   the cover turns it (with its board edge and moving light) onto "Welcome to the Annual Planning
-  Forum 2026", which rests until 3.4 s; then that page turns onto an "Invitation" title page and the
-  view moves into the reading book. A maroon ribbon marker hangs from the book. The organisers
+  Forum 2026", which rests until 3.6 s; then the view moves into the reading book (the organisers
+  removed an extra "Invitation" title page on 2026-12-02). A maroon ribbon marker hangs from the book. The organisers
   removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
-  "Planning Forum". Sounds: `public/sound/page-turn.mp3` (the entrance: cover at 0 s, page at 3.4 s)
+  "Planning Forum". Sounds: `public/sound/page-turn.mp3` (the entrance: the cover turning)
   and `public/sound/page-flip.mp3` (one page of the reading book), both synthesised by
   `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by `<audio>`
   elements so they play at media volume and with an iPhone's silent switch on. The entrance timing
