@@ -123,10 +123,10 @@ width (375 px) before asking for review.
   book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
   `#feedback` skip it, and the "See the entrance again" button on the last page replays it. Tapping
   the cover turns it (with its board edge and moving light) onto "Welcome to the Annual Planning
-  Forum 2026", which rests until 3.4 s; then that page turns onto an "Invitation" title page and the
-  view moves into the reading book. A maroon ribbon marker hangs from the book. The organisers
+  Forum 2026", which rests until 3.6 s; then the view moves into the reading book (the organisers
+  removed an extra "Invitation" title page on 2026-12-02). A maroon ribbon marker hangs from the book. The organisers
   removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
-  "Planning Forum". Sounds: `public/sound/page-turn.mp3` (the entrance: cover at 0 s, page at 3.4 s)
+  "Planning Forum". Sounds: `public/sound/page-turn.mp3` (the entrance: the cover turning)
   and `public/sound/page-flip.mp3` (one page of the reading book), both synthesised by
   `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by `<audio>`
   elements so they play at media volume and with an iPhone's silent switch on. The entrance timing
@@ -165,9 +165,15 @@ width (375 px) before asking for review.
   (instructions at the top of `moderate.sql`). Removing hides the post; organisers can also untick
   "hidden" in the Supabase dashboard. Guests can still remove their own photos from the phone they
   posted from.
+- Venue facts (checked 2026-12-02): Thimphu to Phuentsholing is about 150 km and around 4 hours by
+  road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
+  Chhukha, Gedu and Kharbandi). December in Phuentsholing: about 25 °C by day, 14–18 °C at night,
+  almost no rain. The organisers removed the Arrival, Accommodation and Bring lines on 2026-12-02.
 - Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
   `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
-  Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Their licences (CC BY-SA 4.0 / CC0) require the author and licence
+  Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Since 2026-12-02 there are six: the
+  Bhutan Gate, Palden Tashi Chholing Shedra, Kharbandi Goenpa, the town from the hills, the town
+  prayer wheel and prayer flags (two a row on phones). Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
   CC BY-SA photos stay under CC BY-SA.
   Test that changes work in public mode and do not break the claude.ai code paths.

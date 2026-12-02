@@ -3,8 +3,8 @@
 <title>Build the page-turn sound</title>
 <!--
   Builds the two page sounds:
-  - page-turn.wav → public/sound/page-turn.mp3, the entrance: the cover turning (from 0 s, landing
-    at about 0.9 s), then the welcome page turning (from 3.4 s), timed to Entrance.open().
+  - page-turn.wav → public/sound/page-turn.mp3, the entrance: the cover turning onto the welcome
+    page (from 0 s, landing at about 0.9 s), timed to Entrance.open().
   - page-flip.wav → public/sound/page-flip.mp3, one page of the reading book (0.75 s turn).
 
   1. Serve this folder with a server that accepts POST /save?name=… and open this page; or open it
@@ -104,7 +104,7 @@ async function render(name, length, turns){
 
 (async () => {
   window.result = [
-    await render('page-turn.wav', 4.4, [[0.0, 0.9, true, 11], [3.4, 0.8, false, 41]]),   // the cover, then the welcome page
+    await render('page-turn.wav', 1.4, [[0.0, 0.9, true, 11]]),                          // the cover, onto the welcome page
     await render('page-flip.wav', 1.1, [[0.0, 0.62, false, 73]]),                        // one page of the reading book
   ];
   document.getElementById('status').textContent = JSON.stringify(window.result);

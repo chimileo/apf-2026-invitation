@@ -1,29 +1,56 @@
 [
  {
+  "file": "bhutan-gate.jpg",
+  "title": "The Bhutan Gate",
+  "source": "https://commons.wikimedia.org/wiki/File:Bhutan_gate_Jaigaon_2.jpg",
+  "author": "Christopher J. Fynn",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "cropped to 4:3 and resized"
+ },
+ {
+  "file": "shedra.jpg",
+  "title": "Palden Tashi Chholing Shedra",
+  "source": "https://commons.wikimedia.org/wiki/File:Palden_Tashi_Chholing_Shedra_01.jpg",
+  "author": "Leoneix",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "cropped to 4:3 and resized"
+ },
+ {
   "file": "kharbandi.jpg",
+  "title": "Kharbandi Goenpa",
   "source": "https://commons.wikimedia.org/wiki/File:Kharbandi_Gompa,_Phuentsholing_01.jpg",
-  "title": "File:Kharbandi Gompa, Phuentsholing 01.jpg",
   "author": "Bernard Gagnon",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "changes": "cropped and resized"
+  "changes": "cropped to 4:3 and resized"
  },
  {
-  "file": "bhutan-gate.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Bhutan_gate_Phuentsholing_during_LGFC_-_Bhutan_2019_(1).jpg",
-  "title": "File:Bhutan gate Phuentsholing during LGFC - Bhutan 2019 (1).jpg",
-  "author": "Vinayaraj",
+  "file": "town-from-hills.jpg",
+  "title": "Phuentsholing from the hills",
+  "source": "https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_03.jpg",
+  "author": "Pinakpani",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "changes": "resized"
+  "changes": "cropped to 4:3 and resized"
  },
  {
-  "file": "riverside.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Phuentsholing,_Bhutan.jpg",
-  "title": "File:Phuentsholing, Bhutan.jpg",
-  "author": "Hemchandra Mili, Dergaon",
-  "licence": "CC0",
-  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "changes": "cropped and resized"
+  "file": "prayer-wheel.jpg",
+  "title": "The town prayer wheel",
+  "source": "https://commons.wikimedia.org/wiki/File:Prayer_wheel_Phuntsholing,_Bhutan.jpg",
+  "author": "Christopher J. Fynn",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "cropped to 4:3 and resized"
+ },
+ {
+  "file": "prayer-flags.jpg",
+  "title": "Prayer flags above the town",
+  "source": "https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_21.jpg",
+  "author": "Pinakpani",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "cropped to 4:3 and resized"
  }
 ]
