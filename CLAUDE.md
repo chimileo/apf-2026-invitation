@@ -168,7 +168,7 @@ width (375 px) before asking for review.
 - Venue facts (checked 2026-12-02): Thimphu to Phuentsholing is about 150 km and around 4 hours by
   road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
   Chhukha, Gedu and Kharbandi). December in Phuentsholing: about 25 °C by day, 14–18 °C at night,
-  almost no rain. "Arrival: by Saturday 12 December" and "Bring" are our suggestions, not OCASC's.
+  almost no rain. The organisers removed the Arrival, Accommodation and Bring lines on 2026-12-02.
 - Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
   `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
   Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Since 2026-12-02 there are six: the
