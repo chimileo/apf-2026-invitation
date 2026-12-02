@@ -152,6 +152,16 @@ width (375 px) before asking for review.
   Editor → feedback → tick "hidden", and export all replies as CSV. The public key can read replies
   (never the `device` column) and add them, but not change or delete them. One reply per browser
   (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
+- Moderator (2026-12-02, at the organisers' request): one person OCASC designates can take any
+  selfie or feedback reply off the site. They open the site once with `?moderator` in the address
+  and enter the moderator code; that browser then shows Remove on every photo and reply (with Undo),
+  and "Moderator mode · Sign out" under the menu. `Mod` in the script calls `is_moderator` and
+  `moderate` from `supabase/moderate.sql`; the database stores only the SHA-256 fingerprint of the
+  code (table `moderators`), never the code. The code is not in this repository: the owner keeps it
+  outside it. To change or withdraw it, delete its row in `moderators` and add a new fingerprint
+  (instructions at the top of `moderate.sql`). Removing hides the post; organisers can also untick
+  "hidden" in the Supabase dashboard. Guests can still remove their own photos from the phone they
+  posted from.
 - Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
   `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
   Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Their licences (CC BY-SA 4.0 / CC0) require the author and licence

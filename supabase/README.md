@@ -46,3 +46,15 @@ the site for everyone, newest first.
   spot the same phone sending twice).
 - **Limits:** 60 replies a minute, 2000 in total; the database stops accepting replies after
   31 December 2026 (Bhutan time).
+
+## Moderator
+
+`moderate.sql` (run on 2026-12-02) lets one designated person take any photo or feedback reply off
+the site from their phone: they open the site with `?moderator` at the end of the address, enter the
+moderator code once, and Remove appears on every photo and reply. Only the code's fingerprint is
+stored (table `moderators`); the code itself is kept by the owner, outside this repository.
+
+- **Change or withdraw the code:** delete its row in `moderators`, then add a new one as shown at the
+  top of `moderate.sql`. The old code stops working, also on phones that were signed in.
+- **Bring a removed post back:** the moderator can tap Undo right after removing; later, untick
+  `hidden` in Table Editor → `selfies` or `feedback`.
