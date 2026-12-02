@@ -2,14 +2,14 @@
 <meta charset="utf-8">
 <title>Build the page-turn sound</title>
 <!--
-  Builds the two page sounds:
+  Builds the entrance sound:
   - page-turn.wav → public/sound/page-turn.mp3, the entrance: the cover turning onto the welcome
     page (from 0 s, landing at about 0.9 s), timed to Entrance.open().
-  - page-flip.wav → public/sound/page-flip.mp3, one page of the reading book (0.75 s turn).
+  (Turning the reading book's pages is silent since 2026-12-02; render() still takes several turns.)
 
   1. Serve this folder with a server that accepts POST /save?name=… and open this page; or open it
      any way you like and use the "Download WAV" links it shows.
-  2. Convert each WAV to MP3, e.g. python tools/wav_to_mp3.py page-turn.wav public/sound/page-turn.mp3
+  2. Convert the WAV to MP3, e.g. python tools/wav_to_mp3.py page-turn.wav public/sound/page-turn.mp3
 
   Everything is synthesised from noise, so there is nothing to credit. Paper sounds sit mostly above
   1 kHz, which phone speakers play well; the landings keep their body around 400-800 Hz.
@@ -105,7 +105,6 @@ async function render(name, length, turns){
 (async () => {
   window.result = [
     await render('page-turn.wav', 1.4, [[0.0, 0.9, true, 11]]),                          // the cover, onto the welcome page
-    await render('page-flip.wav', 1.1, [[0.0, 0.62, false, 73]]),                        // one page of the reading book
   ];
   document.getElementById('status').textContent = JSON.stringify(window.result);
 })();

@@ -18,6 +18,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 - Theme: “Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”.
 - Venue: Tashi Namgay Grand, Phuentsholing, Chhukha Dzongkhag.
 - Host: Office of Cabinet Affairs and Strategic Coordination (OCASC).
+- Opening dinner: Sunday 13 December, 6:30 PM at the venue, for all participants (added
+  2026-12-02; in `AGENDA` Day 1 and the details list).
 - Dress: "National dress" only. The organisers asked not to mention kabney or rachu.
 - Writing style the organisers asked for (2026-11-30): officers don't want explanations.
   Keep labels and messages short, no explanatory paragraphs or how-to boxes; add text only
@@ -126,10 +128,11 @@ width (375 px) before asking for review.
   Forum 2026", which rests until 3.6 s; then the view moves into the reading book (the organisers
   removed an extra "Invitation" title page on 2026-12-02). A maroon ribbon marker hangs from the book. The organisers
   removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
-  "Planning Forum". Sounds: `public/sound/page-turn.mp3` (the entrance: the cover turning)
-  and `public/sound/page-flip.mp3` (one page of the reading book), both synthesised by
-  `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by `<audio>`
-  elements so they play at media volume and with an iPhone's silent switch on. The entrance timing
+  "Planning Forum". Sound: `public/sound/page-turn.mp3` (the entrance: the cover turning),
+  synthesised by `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by an
+  `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Turning the
+  reading book's pages is silent: the organisers said on 2026-12-02 that a sound on every page is
+  not needed (there was a `page-flip.mp3` before that). The entrance timing
   is the `at` list in `Entrance.open()`; change it and the sound together. The organisers asked for
   no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
@@ -138,20 +141,23 @@ width (375 px) before asking for review.
   browsers (`MODERN`) the site is a book of pages inside a navy cover board instead of one long
   scroll. The pages are the children of `#rbPages` with class `page`, in order: Invitation, Agenda,
   Venue, Selfie wall, Feedback and a navy "Farewell" back page (the old footer). `BookNav` in the
-  script turns pages with a page-flip animation and sound from the menu tabs, the pager under the
+  script turns pages with a page-flip animation (no sound) from the menu tabs, the pager under the
   page, the folded corner, a sideways swipe or the arrow keys; long pages scroll inside. Each page
   has a running head and a page number from its `data-name` and `data-folio`. The address shows
   `#agenda` and so on, except on the first page, so a reload still opens with the entrance. The
-  header has an "Add a selfie" camera button and a sound button (the floating selfie button is
-  only used on older browsers). Older browsers get the plain scrolling page with no book.
+  header has an "Add a selfie" camera button (the floating selfie button is only used on older
+  browsers); the sound on/off button is on the entrance. Older browsers get the plain scrolling page with no book.
 - Feedback (added 2026-12-01; made public on 2026-12-02 at the organisers' request): the last
-  section of the page and the last menu item. A short anonymous form (overall rating, a rating per
-  day, most useful session from `AGENDA`, two short answers, and "Your comments" for anything at
-  all; only a rating or some text is needed, and the detailed questions sit under "More
-  questions"), open now until
+  section of the page and the last menu item. An anonymous form with OCASC's five sections
+  (2026-12-02): Overall forum (stars), AI Capability Building sessions (stars and "one thing you
+  plan to apply"), All other sessions (stars and the most valuable session, from `AGENDA` without
+  the AI sessions), Improvements, and Additional comments. Any one answer is enough. Open now until
   `EVENT.feedbackUntil` (end of December). Replies go to the Supabase table from
   `supabase/feedback.sql` and are shown to everyone below the form as a sideways row of cards in
-  prayer-flag colours, newest first, with the average rating; they refresh every minute. Organisers take a reply off the site in Supabase → Table
+  prayer-flag colours, newest first, under a scorecard with the average of each of the three
+  ratings and how many gave it; they refresh every minute. The organisers wanted the ratings for an
+  overall view once replies come in (CSV export has every answer). Columns `day1`-`day3` and
+  `next_topics` are from the first form and are no longer filled. Organisers take a reply off the site in Supabase → Table
   Editor → feedback → tick "hidden", and export all replies as CSV. The public key can read replies
   (never the `device` column) and add them, but not change or delete them. One reply per browser
   (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.

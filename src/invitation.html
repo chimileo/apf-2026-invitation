@@ -342,14 +342,14 @@ section{scroll-margin-top:84px}
 .fb{display:grid;gap:24px;max-width:660px;margin-top:32px;background:var(--paper);border:1px solid var(--line);padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}
 .fb fieldset{border:0;margin:0;padding:0;min-width:0}
 .fb legend,.fb-l{display:block;font:600 15px/1.35 var(--f-ui);margin:0 0 8px;padding:0;color:var(--ink)}
-.fb-days{display:grid;gap:14px}
-.fb-days legend{font-weight:500;font-size:14px;color:var(--muted)}
-.fb-days legend b{font-weight:700;color:var(--ink);margin-right:6px}
+.fb-l small{display:block;margin-top:3px;font-weight:500;font-size:13.5px;color:var(--muted)}
+.fb-sec{display:grid;gap:16px;min-width:0}
+.fb-sec + .fb-sec{border-top:1px solid var(--line);padding-top:22px}
+.fb-k{margin:0 0 -6px;font:700 11px/1.3 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--kemar-text)}
 .stars{display:flex;gap:2px;align-items:center}
 .star{cursor:pointer;line-height:1;padding:2px 3px;position:relative}
 .star input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .star .st{font-size:34px;color:#c5cad8;color:var(--star-off);transition:color .12s ease}
-.fb-days .star .st{font-size:28px}
 .star input:focus-visible + .st{outline:2px solid var(--saffron);outline-offset:2px;border-radius:2px}
 .stars[data-v="1"] .star:nth-of-type(-n+1) .st,.stars[data-v="2"] .star:nth-of-type(-n+2) .st,.stars[data-v="3"] .star:nth-of-type(-n+3) .st,
 .stars[data-v="4"] .star:nth-of-type(-n+4) .st,.stars[data-v="5"] .star:nth-of-type(-n+5) .st{color:var(--gold)}
@@ -363,19 +363,17 @@ section{scroll-margin-top:84px}
 .fb-note{margin-top:32px;max-width:660px;padding:24px 22px;border:1px dashed var(--line-strong);background:var(--paper);color:var(--muted);text-align:center;font-weight:600}
 .btn.gold{background:#d9a62b;border-color:#d9a62b;color:#14264a}
 .fb textarea#fbComment{min-height:110px}
-.fb-more{border-top:1px solid var(--line);padding-top:14px}
-.fb-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font:600 14px/1.3 var(--f-ui);color:var(--kemar-text)}
-.fb-more summary::-webkit-details-marker{display:none}
-.fb-more summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;font:700 15px/1 var(--f-ui)}
-.fb-more[open] summary::before{content:"−"}
-.fb-more summary:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
-.fb-more-in{display:grid;gap:22px;margin-top:18px}
 .fb-replies{margin-top:44px;display:grid;gap:10px;min-width:0}
 .fb-replies-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
 .fb-replies-head h3{font-family:var(--f-display);font-weight:700;font-size:1.3rem;margin:0}
-.fb-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:6px 0 0;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
-.fb-summary b{font:700 24px/1 var(--f-display);color:var(--ink)}
-.fb-summary .st{color:var(--gold);font-size:20px;line-height:1}
+.fb-replies-head > div:first-child{flex:1 1 260px;min-width:0}
+.fb-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px;margin:12px 0 0;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
+.fb-tile{min-width:0;padding:9px 10px 8px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold)}
+.fb-tile b{font:700 24px/1 var(--f-display);color:var(--ink)}
+.fb-tile .st{color:var(--gold);font-size:18px;line-height:1}
+.fb-tile small{display:block;margin-top:5px;font:700 10.5px/1.45 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fb-tile small i{display:block;font-style:normal;font-weight:600;letter-spacing:.04em;text-transform:none}
+.fb-count{grid-column:1/-1}
 .fb-arrows{display:flex;gap:6px}
 .fb-arrow{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;background:var(--paper);color:var(--ink);font:600 20px/1 var(--f-ui);cursor:pointer}
 .fb-arrow:hover{border-color:var(--gold)}
@@ -394,7 +392,7 @@ section{scroll-margin-top:84px}
 .fb-stars .off{color:#c5cad8;color:var(--star-off)}
 .fb-date{font:600 11px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .fb-quote{margin:0;font:italic 400 17px/1.5 var(--f-prose);white-space:pre-line;overflow-wrap:anywhere}
-.fb-dayline{margin:0;font-size:13.5px;color:var(--muted)}
+.fb-scores{margin:0;font-size:13.5px;color:var(--muted)}
 .fb-line{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
 .fb-line span{display:block;font:700 10.5px/1.7 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--kemar-text);white-space:normal}
 
@@ -641,7 +639,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
         </a>
         <div class="head-tools">
           <button type="button" class="tool" id="headSelfie" aria-label="Add a selfie" title="Add a selfie"><svg aria-hidden="true"><use href="#i-cam"/></svg></button>
-          <button type="button" class="tool" id="headSound" aria-pressed="true" aria-label="Page sounds" title="Sound on"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
         </div>
       </div>
       <nav class="nav" aria-label="Sections">
@@ -696,6 +693,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
             <div><dt>Venue</dt><dd><span data-bind="venueName">Tashi Namgay Grand</span>, Phuentsholing</dd></div>
             <div><dt>Host</dt><dd data-bind="hostShort">OCASC</dd></div>
             <div><dt>Registration</dt><dd>Sun 13 Dec, 09:00</dd></div>
+            <div><dt>Opening dinner</dt><dd>Sun 13 Dec, 6:30 PM at the venue · all participants</dd></div>
             <div><dt>Dress</dt><dd>National dress</dd></div>
           </dl>
           <div>
@@ -789,23 +787,34 @@ dialog{overflow:auto;overscroll-behavior:contain}
         </header>
         <p class="fb-note" id="fbNote" hidden></p>
         <form class="fb" id="fbForm" novalidate hidden>
-          <fieldset class="stars" id="fbOverall" data-v=""><legend>Overall, how useful was the Forum?</legend></fieldset>
-          <div><label class="fb-l" for="fbComment">Your comments</label><textarea id="fbComment" maxlength="1000" rows="4"></textarea></div>
-          <details class="fb-more" id="fbMore">
-            <summary>More questions</summary>
-            <div class="fb-more-in">
-              <div class="fb-days" id="fbDays"></div>
-              <div><label class="fb-l" for="fbBest">Most useful session</label><select id="fbBest"><option value="">Choose a session</option></select></div>
-              <div><label class="fb-l" for="fbImprove">One thing to improve</label><textarea id="fbImprove" maxlength="600" rows="3"></textarea></div>
-              <div><label class="fb-l" for="fbNext">Topics for next year's Forum</label><textarea id="fbNext" maxlength="600" rows="3"></textarea></div>
-            </div>
-          </details>
+          <div class="fb-sec">
+            <p class="fb-k">Overall forum</p>
+            <fieldset class="stars" id="fbOverall" data-v=""><legend>Overall, how would you rate the Annual Planning Forum 2026?</legend></fieldset>
+          </div>
+          <div class="fb-sec">
+            <p class="fb-k">AI Capability Building sessions</p>
+            <fieldset class="stars" id="fbAi" data-v=""><legend>How useful were the AI sessions?</legend></fieldset>
+            <div><label class="fb-l" for="fbAiApply">Please share one thing you plan to apply.</label><textarea id="fbAiApply" maxlength="1000" rows="3"></textarea></div>
+          </div>
+          <div class="fb-sec">
+            <p class="fb-k">All other sessions</p>
+            <fieldset class="stars" id="fbSessions" data-v=""><legend>Taken together, how useful were the remaining sessions (presentations, cluster discussions, toolkit sessions)?</legend></fieldset>
+            <div><label class="fb-l" for="fbBest">Which session did you find most valuable?</label><select id="fbBest"><option value="">Choose a session</option></select></div>
+          </div>
+          <div class="fb-sec">
+            <p class="fb-k">Improvements</p>
+            <div><label class="fb-l" for="fbImprove">What could be improved for the next Forum?<small>The content, format, time management, speakers or logistics</small></label><textarea id="fbImprove" maxlength="1000" rows="3"></textarea></div>
+          </div>
+          <div class="fb-sec">
+            <p class="fb-k">Additional comments</p>
+            <div><label class="fb-l" for="fbComment">Is there anything else you would like to share, such as topics you would like covered in 2027?</label><textarea id="fbComment" maxlength="1000" rows="4"></textarea></div>
+          </div>
           <div class="fb-actions"><button type="submit" class="btn" id="fbSend">Send feedback</button><p class="status" id="fbStatus" role="status"></p></div>
         </form>
         <div class="fb-done" id="fbDone" hidden tabindex="-1"><strong>Thank you</strong><span>Your feedback has been sent.</span></div>
         <div class="fb-replies" id="fbReplies" hidden>
           <div class="fb-replies-head">
-            <div><h3>What participants said</h3><p class="fb-summary" id="fbSummary"></p></div>
+            <div><h3>What participants said</h3><div class="fb-summary" id="fbSummary"></div></div>
             <div class="fb-arrows"><button type="button" class="fb-arrow" id="fbPrevR" aria-label="Previous replies">‹</button><button type="button" class="fb-arrow" id="fbNextR" aria-label="Next replies">›</button></div>
           </div>
           <div class="fb-wall" id="fbWall"></div>
@@ -839,7 +848,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
 </div>
 
 <audio id="pageSound" src="sound/page-turn.mp3" preload="auto" playsinline></audio>
-<audio id="flipSound" src="sound/page-flip.mp3" preload="auto" playsinline></audio>
 
 <dialog id="composer" aria-labelledby="compTitle">
   <div class="dlg-in">
@@ -927,6 +935,7 @@ const AGENDA = [
     ['15:45','16:00','Tea break','','Break',''],
     ['16:00','17:00','Are we on track? Governance and Security Clusters','Joint agency presentations on the progress of the Governance and Security Clusters, followed by a plenary on gaps common to all clusters.','Plenary','Governance and Security Cluster leads'],
     ['17:00','17:15','Day 1 wrap-up: key takeaways','','Plenary','OCASC'],
+    ['18:30','','Opening dinner','All participants, at the venue.','Social',''],
   ]},
   { date:'2026-12-14', dow:'Mon', num:'14', theme:'The toolkit', title:'How do we get there?',
     about:'Equipping ourselves to deliver: plans and policies, finance and people, discipline of implementation, and the role of PPDs.', items:[
@@ -1008,29 +1017,26 @@ const CAN_SHARE_FILES = (() => {
   try { return navigator.canShare({ files: [new File([new Blob(['x'], { type:'image/jpeg' })], 'x.jpg', { type:'image/jpeg' })] }); } catch (e) { return false; }
 })();
 
-/* ---------------- sound: page turns, short files played by the media player ----------------
-   sound/page-turn.mp3 is the entrance (the cover, then the welcome page); sound/page-flip.mp3 is one
-   page of the reading book. Both are built with tools/page-turn-sound.html. <audio> elements play at
-   media volume and even with an iPhone's silent switch on, which generated web audio did not
-   reliably do. The entrance button and the header button share one on/off setting. */
+/* ---------------- sound: the cover turning, a short file played by the media player ----------------
+   sound/page-turn.mp3 is the entrance (the cover turning onto the welcome page), built with
+   tools/page-turn-sound.html. Turning the pages of the reading book is silent (the organisers asked
+   on 2026-12-02). <audio> plays at media volume and even with an iPhone's silent switch on, which
+   generated web audio did not reliably do. The entrance has the on/off button. */
 const Sound = (() => {
-  const entrance = $('#pageSound'), flip = $('#flipSound');
+  const entrance = $('#pageSound'), btn = $('#soundToggle');
   let on = store.get('apf26-sound') !== 'off';
-  const btns = [$('#soundToggle'), $('#headSound')].filter(Boolean);
   function paint(){
-    btns.forEach(b => {
-      b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Sound on' : 'Sound off';
-      const u = b.querySelector('use'); if (u) u.setAttribute('href', on ? '#i-sound' : '#i-mute');
-      const s = b.querySelector('span'); if (s) s.textContent = on ? 'Sound on' : 'Sound off';
-    });
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(on)); btn.title = on ? 'Sound on' : 'Sound off';
+    const u = btn.querySelector('use'); if (u) u.setAttribute('href', on ? '#i-sound' : '#i-mute');
+    const s = btn.querySelector('span'); if (s) s.textContent = on ? 'Sound on' : 'Sound off';
   }
-  btns.forEach(b => b.addEventListener('click', () => {
+  if (btn) btn.addEventListener('click', () => {
     on = !on; store.set('apf26-sound', on ? 'on' : 'off'); paint();
-    if (!on){ [entrance, flip].forEach(a => { try { a.pause(); } catch (e) {} }); }
-  }));
+    if (!on){ try { entrance.pause(); } catch (e) {} }
+  });
   paint();
-  const fire = a => { if (!on || !a) return; try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
-  return { play: () => fire(entrance), flip: () => fire(flip) };
+  return { play(){ if (!on || !entrance) return; try { entrance.currentTime = 0; const p = entrance.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } };
 })();
 
 /* ---------------- night sky over the hills, behind the book ---------------- */
@@ -1196,11 +1202,9 @@ const BookNav = (() => {
     to.scrollTop = 0; cur = i; paint();
     if (!animate || reduceMotion){
       from.classList.remove('is-current'); to.classList.add('is-current');
-      if (animate) Sound.flip();
       try { to.focus({ preventScroll: true }); } catch (e) {}
       return;
     }
-    Sound.flip();
     pending = { from, to };
     box.classList.add(fwd ? 'flip-fwd' : 'flip-back');
     from.classList.remove('is-current');
@@ -1914,16 +1918,17 @@ const PublicWall = (() => {
   const stars = n => el('span', { class: 'fb-stars', role: 'img', 'aria-label': n + ' of 5 stars' },
     [el('span', { class: 'on', text: '★'.repeat(n) }), el('span', { class: 'off', text: '★'.repeat(5 - n) })]);
   const okRating = v => Number.isInteger(v) && v >= 1 && v <= 5;
-  const hasText = r => !!(r.comment || r.improve || r.next_topics || r.best_session);
+  const hasText = r => !!(r.comment || r.improve || r.ai_apply || r.best_session);
+  const hasAny = r => okRating(r.overall) || okRating(r.ai_rating) || okRating(r.sessions_rating) || hasText(r);
   // Each reply is a card coloured like a prayer flag (blue, white, red, green, yellow, in turn).
   function card(r){
-    const days = [1, 2, 3].filter(d => okRating(r['day' + d])).map(d => 'Day ' + d + ': ' + r['day' + d] + '★');
+    const scores = [['AI sessions', r.ai_rating], ['Other sessions', r.sessions_rating]].filter(s => okRating(s[1])).map(s => s[0] + ': ' + s[1] + '★');
     const line = (label, text) => text ? el('p', { class: 'fb-line' }, [el('span', { text: label }), String(text)]) : null;
     const box = el('article', { class: 'fb-card' }, [
       el('div', { class: 'fb-top' }, [okRating(r.overall) ? stars(r.overall) : el('span'), el('span', { class: 'fb-date', text: fmtDay(r.created_at) })]),
       r.comment ? el('p', { class: 'fb-quote', text: String(r.comment) }) : null,
-      days.length ? el('p', { class: 'fb-dayline', text: days.join(' · ') }) : null,
-      line('Most useful', r.best_session), line('To improve', r.improve), line('Next year', r.next_topics),
+      scores.length ? el('p', { class: 'fb-scores', text: scores.join(' · ') }) : null,
+      line('Will apply', r.ai_apply), line('Most valuable', r.best_session), line('To improve', r.improve),
     ]);
     if (Mod.on() && r.id) confirmRemove(box, () => modRemove(r.id), 'Remove this reply?');
     return box;
@@ -1934,20 +1939,26 @@ const PublicWall = (() => {
     wall.replaceChildren(...rows.map(card));
     replies.hidden = !rows.length; empty.hidden = rows.length > 0;
     if (!rows.length) return;
-    const rated = rows.filter(r => okRating(r.overall)), count = rows.length + (rows.length === 1 ? ' reply' : ' replies');
-    if (rated.length){
-      const avg = rated.reduce((a, r) => a + r.overall, 0) / rated.length;
-      summary.replaceChildren(el('b', { text: avg.toFixed(1) }), el('span', { class: 'st', 'aria-hidden': 'true', text: '★' }), ' average · ' + count);
-    } else summary.textContent = count;
+    // The average of each rating question, with how many people answered it.
+    const tiles = [['Overall', 'overall'], ['AI sessions', 'ai_rating'], ['Other sessions', 'sessions_rating']].map(([label, k]) => {
+      const vals = rows.map(r => r[k]).filter(okRating);
+      if (!vals.length) return null;
+      const avg = (vals.reduce((a, v) => a + v, 0) / vals.length).toFixed(1), n = vals.length + (vals.length === 1 ? ' rating' : ' ratings');
+      return el('div', { class: 'fb-tile', role: 'img', 'aria-label': label + ': ' + avg + ' out of 5 from ' + n }, [
+        el('b', { text: avg }), el('span', { class: 'st', 'aria-hidden': 'true', text: '★' }),
+        el('small', { 'aria-hidden': 'true' }, [label, el('i', { text: n })]),
+      ]);
+    }).filter(Boolean);
+    summary.replaceChildren(...tiles, el('span', { class: 'fb-count', text: rows.length + (rows.length === 1 ? ' reply' : ' replies') }));
   }
   let loaded = false;
   async function load(){
     try {
-      const r = await fetch(url + '/rest/v1/feedback?select=id,overall,day1,day2,day3,best_session,improve,next_topics,comment,created_at&order=created_at.desc&limit=300',
+      const r = await fetch(url + '/rest/v1/feedback?select=id,overall,ai_rating,sessions_rating,ai_apply,best_session,improve,comment,created_at&order=created_at.desc&limit=300',
         { headers: Object.assign({ apikey: key }, auth), cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const rows = await r.json();
-      render(Array.isArray(rows) ? rows.filter(x => x && (okRating(x.overall) || hasText(x))) : []);
+      render(Array.isArray(rows) ? rows.filter(x => x && hasAny(x)) : []);
       loaded = true; wallState.textContent = '';
     } catch (e) {
       if (!loaded) wallState.textContent = 'Replies could not be loaded. Check your connection and reload.';
@@ -1991,12 +2002,12 @@ const PublicWall = (() => {
     return fs;
   }
   starRow($('#fbOverall'), 'overall');
-  AGENDA.forEach((d, i) => {
-    $('#fbDays').append(starRow(el('fieldset', { class: 'stars', 'data-v': '' }, [el('legend', {}, [el('b', { text: 'Day ' + (i + 1) }), d.title])]), 'day' + (i + 1)));
-  });
+  starRow($('#fbAi'), 'ai');
+  starRow($('#fbSessions'), 'sessions');
+  // "Most valuable" lists the sessions other than the AI ones, which have their own question.
   const best = $('#fbBest');
   AGENDA.forEach((d, i) => {
-    const items = d.items.filter(it => !['Break', 'Arrival'].includes(it[4]));
+    const items = d.items.filter(it => !['Break', 'Arrival', 'Social'].includes(it[4]) && !/^AI capability/i.test(it[2]));
     best.append(el('optgroup', { label: 'Day ' + (i + 1) + ' · ' + d.dow + ' ' + d.num + ' Dec' }, items.map(it => el('option', { value: it[2].slice(0, 200), text: it[2] }))));
   });
 
@@ -2009,13 +2020,13 @@ const PublicWall = (() => {
   };
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const overall = rating('overall'), comment = $('#fbComment').value.trim().slice(0, 1000);
-    const improve = $('#fbImprove').value.trim().slice(0, 1000), nextTopics = $('#fbNext').value.trim().slice(0, 1000);
-    if (!overall && !comment && !improve && !nextTopics && !best.value){ status.textContent = 'Please add a rating or a comment.'; try { $('#fbComment').focus(); } catch (err) {} return; }
+    const text = sel => $(sel).value.trim().slice(0, 1000);
+    const body = { overall: rating('overall'), ai_rating: rating('ai'), ai_apply: text('#fbAiApply'), sessions_rating: rating('sessions'),
+      best_session: best.value.slice(0, 200), improve: text('#fbImprove'), comment: text('#fbComment') };
+    if (!hasAny(body)){ status.textContent = 'Please answer at least one question.'; try { form.querySelector('input').focus(); } catch (err) {} return; }
     let device = store.get(DEVICE);
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(device || '')){ device = newId(); store.set(DEVICE, device); }
-    const body = { device, overall, day1: rating('day1'), day2: rating('day2'), day3: rating('day3'),
-      best_session: best.value.slice(0, 200), improve, next_topics: nextTopics, comment };
+    body.device = device;
     send.disabled = true; status.textContent = 'Sending…';
     try {
       const r = await fetch(url + '/rest/v1/feedback', { method: 'POST', body: JSON.stringify(body),
