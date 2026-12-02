@@ -165,9 +165,15 @@ width (375 px) before asking for review.
   (instructions at the top of `moderate.sql`). Removing hides the post; organisers can also untick
   "hidden" in the Supabase dashboard. Guests can still remove their own photos from the phone they
   posted from.
+- Venue facts (checked 2026-12-02): Thimphu to Phuentsholing is about 150 km and around 4 hours by
+  road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
+  Chhukha, Gedu and Kharbandi). December in Phuentsholing: about 25 °C by day, 14–18 °C at night,
+  almost no rain. "Arrival: by Saturday 12 December" and "Bring" are our suggestions, not OCASC's.
 - Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
   `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
-  Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Their licences (CC BY-SA 4.0 / CC0) require the author and licence
+  Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Since 2026-12-02 there are six: the
+  Bhutan Gate, Palden Tashi Chholing Shedra, Kharbandi Goenpa, the town from the hills, the town
+  prayer wheel and prayer flags (two a row on phones). Their licences (CC BY-SA 4.0 / CC0) require the author and licence
   under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
   CC BY-SA photos stay under CC BY-SA.
   Test that changes work in public mode and do not break the claude.ai code paths.

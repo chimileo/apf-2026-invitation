@@ -298,7 +298,7 @@ section{scroll-margin-top:84px}
 /* Phuentsholing photos (under Venue) */
 .pc-head{font-family:var(--f-display);font-weight:700;font-size:1.5rem;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
-@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pc{gap:8px}.pc-frame{padding:5px}.pc figcaption b{font-size:14px}.pc-credit{font-size:10.5px}}
 .pc{margin:0;display:grid;gap:12px;min-width:0}
 .pc-frame{background:#fffcf5;padding:9px;border:1px solid #e3d4b2;box-shadow:var(--shadow);transition:transform .35s ease;cursor:zoom-in;display:block;width:100%;border-radius:0}
 .pc-frame:hover{transform:translateY(-3px) rotate(-.6deg)}
@@ -674,7 +674,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
           <svg class="letter-cloud" aria-hidden="true"><use href="#i-cloud"/></svg>
           <p class="dz-greet" lang="dz">སྐུ་གཟུགས་བཟང་པོ་ལགས།</p>
           <p class="dz-tr">Kuzuzangpo la</p>
-          <p class="lead"><span data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</span> requests the pleasure of your presence at the</p>
+          <p class="lead"><span data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</span> requests your presence at the</p>
           <h1 id="heroTitle" tabindex="-1">Annual Planning Forum <span>2026</span></h1>
           <p class="theme-line">“Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”</p>
           <p class="when">13–15 December 2026<br>Tashi Namgay Grand, Phuentsholing</p>
@@ -736,8 +736,8 @@ dialog{overflow:auto;overscroll-behavior:contain}
         </header>
         <div class="venue-grid">
           <figure class="map-card">
-            <svg id="routeMap" viewBox="0 0 300 430" role="img" aria-label="Route from Thimphu to Phuentsholing via Chuzom, Chhukha, Gedu and Kharbandi"></svg>
-            <figcaption>Thimphu to Phuentsholing: about 170 km, 5–6 hours by road</figcaption>
+            <svg id="routeMap" viewBox="0 0 300 430" role="img" aria-label="Route from Thimphu to Phuentsholing via Chuzom, Damchu, Chhukha, Gedu and Kharbandi"></svg>
+            <figcaption>Thimphu to Phuentsholing: about 150 km, around 4 hours by road</figcaption>
           </figure>
           <div class="venue-card">
             <h3 data-bind="venueName">Tashi Namgay Grand</h3>
@@ -746,7 +746,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
               <a class="btn" id="mapLink" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>
             </div>
             <dl class="info">
-              <div><dt>Weather</dt><dd>About 22 °C by day, 12 °C at night</dd></div>
+              <div><dt>Weather</dt><dd>About 25 °C by day, 15 °C at night; little rain</dd></div>
               <div><dt>Arrival</dt><dd>By Saturday 12 December</dd></div>
               <div><dt>Accommodation</dt><dd>To be shared with participants</dd></div>
               <div><dt>Bring</dt><dd>Laptop and a light jacket</dd></div>
@@ -1310,7 +1310,7 @@ tick(); setInterval(tick, 30000);
 
 /* ---------------- route map ---------------- */
 (function routeMap(){
-  const svg = $('#routeMap'), P = [['Thimphu',178,52,'r','Capital'],['Chuzom',112,118,'l',''],['Chhukha',196,196,'r',''],['Gedu',118,268,'l',''],['Kharbandi',186,332,'r',''],['Phuentsholing',138,382,'r','Forum venue']];
+  const svg = $('#routeMap'), P = [['Thimphu',178,50,'r','Capital'],['Chuzom',112,106,'l',''],['Damchu',186,160,'r',''],['Chhukha',118,214,'l',''],['Gedu',190,268,'r',''],['Kharbandi',126,328,'l',''],['Phuentsholing',132,382,'r','Forum venue']];
   let s = '';
   const r = rng(5);
   for (let k = 0; k < 9; k++){
@@ -1341,12 +1341,18 @@ tick(); setInterval(tick, 30000);
 
 /* ---------------- Phuentsholing photos under Venue (Wikimedia Commons, credited) ---------------- */
 const POSTCARDS = [
+  { title:'The Bhutan Gate', src:'postcards/bhutan-gate.jpg', credit:'Christopher J. Fynn', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Bhutan_gate_Jaigaon_2.jpg' },
+  { title:'Palden Tashi Chholing Shedra', src:'postcards/shedra.jpg', credit:'Leoneix', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Palden_Tashi_Chholing_Shedra_01.jpg' },
   { title:'Kharbandi Goenpa', src:'postcards/kharbandi.jpg', credit:'Bernard Gagnon', licence:'CC BY-SA 4.0',
     link:'https://commons.wikimedia.org/wiki/File:Kharbandi_Gompa,_Phuentsholing_01.jpg' },
-  { title:'The Bhutan Gate', src:'postcards/bhutan-gate.jpg', credit:'Vinayaraj', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Bhutan_gate_Phuentsholing_during_LGFC_-_Bhutan_2019_(1).jpg' },
-  { title:'By the river', src:'postcards/riverside.jpg', credit:'Hemchandra Mili', licence:'CC0',
-    link:'https://commons.wikimedia.org/wiki/File:Phuentsholing,_Bhutan.jpg' },
+  { title:'Phuentsholing from the hills', src:'postcards/town-from-hills.jpg', credit:'Pinakpani', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_03.jpg' },
+  { title:'The town prayer wheel', src:'postcards/prayer-wheel.jpg', credit:'Christopher J. Fynn', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Prayer_wheel_Phuntsholing,_Bhutan.jpg' },
+  { title:'Prayer flags above the town', src:'postcards/prayer-flags.jpg', credit:'Pinakpani', licence:'CC BY-SA 4.0',
+    link:'https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_21.jpg' },
 ];
 (function postcards(){
   const host = $('#postcards');
