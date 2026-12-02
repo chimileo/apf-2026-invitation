@@ -13,7 +13,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 
 - Event: Annual Planning Forum 2026, for Planning Officers.
 - Dates: Sunday 13 to Tuesday 15 December 2026 (three days). Registration from 09:00 on the 13th,
-  close at 17:00 on the 15th (Bhutan time, UTC+6). Changed from 7–11 December on 2026-11-30.
+  close at 17:30 on the 15th (Bhutan time, UTC+6). Changed from 7–11 December on 2026-11-30;
+  the closing time moved to 17:30 with the revised agenda of 2026-12-02.
 - Theme: “Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”.
 - Venue: Tashi Namgay Grand, Phuentsholing, Chhukha Dzongkhag.
 - Host: Office of Cabinet Affairs and Strategic Coordination (OCASC).
@@ -25,6 +26,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   Do not "correct" Dzongkha text; ask a Dzongkha speaker first.
 - The agenda in `AGENDA` comes from OCASC's draft agenda (a Google Doc kept by the organisers).
   It is still a draft, so keep the "draft programme" wording until OCASC confirms it.
+  Last updated from the doc on 2026-12-02 (revised agenda). Where the doc names people, the site
+  shows only their office or organisation, and "TBC" names become the role (e.g. "Guest speaker").
 - Look (2026-12-01): OCASC's logo file sets the theme. Colours navy #14264A, gold #D9A62B and cream
   #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it
   Bhutanese. The logo is the Royal Government emblem (`public/brand/emblem.png`, from that file)
@@ -114,29 +117,54 @@ width (375 px) before asking for review.
     guests can keep anyone's photo, not just their own. Right after posting, the status line
     offers "Undo"; later, "Remove" sits under the guest's own photos (same browser only,
     because the removal token lives in that browser's storage).
-  - A floating "Add a selfie" button opens the phone's camera/gallery picker from anywhere;
-    it hides while the selfie section or footer is on screen.
+  - "Add a selfie" (the camera button in the header, or a floating button on older browsers)
+    opens the phone's camera/gallery picker from anywhere.
 - The book greets every visit (the organisers chose an entrance on every visit on 2026-11-30, and a
-  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#feedback` or
-  `#selfies` skip it, and the footer button replays it. Tapping the cover turns it onto "Welcome to
-  the Annual Planning Forum 2026", which rests until 3.6 s, and the view moves into that page. The
-  organisers removed the Dzongkha greeting page from the book on 2026-12-02; always say "Annual
-  Planning Forum", never just "Planning Forum". The sound is one file, `public/sound/page-turn.mp3`
-  (the cover turning, synthesised by `tools/page-turn-sound.html` and converted with
-  `tools/wav_to_mp3.py`), played by an `<audio>` element so it plays at media volume and with an
-  iPhone's silent switch on. Its timing matches the `at` times in `Entrance.open()`; change both
-  together. The organisers asked
-  for no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
+  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
+  `#feedback` skip it, and the "See the entrance again" button on the last page replays it. Tapping
+  the cover turns it (with its board edge and moving light) onto "Welcome to the Annual Planning
+  Forum 2026", which rests until 3.4 s; then that page turns onto an "Invitation" title page and the
+  view moves into the reading book. A maroon ribbon marker hangs from the book. The organisers
+  removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
+  "Planning Forum". Sounds: `public/sound/page-turn.mp3` (the entrance: cover at 0 s, page at 3.4 s)
+  and `public/sound/page-flip.mp3` (one page of the reading book), both synthesised by
+  `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by `<audio>`
+  elements so they play at media volume and with an iPhone's silent switch on. The entrance timing
+  is the `at` list in `Entrance.open()`; change it and the sound together. The organisers asked for
+  no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
-- Feedback (added 2026-12-01 at the organisers' request): a short anonymous form in `#feedback`
-  (overall rating, a rating per day, most useful session from `AGENDA`, two optional comments).
-  The section took the place of Pictures (2026-12-02) and is always in the page and the menu; the
-  form opens from `EVENT.feedbackFrom` (Tue 15 Dec) until `EVENT.feedbackUntil` (end of December),
-  with "Opens on Tuesday 15 December" before that and a "Give feedback" button in the details panel
-  while open; `?feedback` in the link opens it earlier. Replies go to the Supabase table from `supabase/feedback.sql`, which the
-  public key can add to but never read; organisers export them from the dashboard. One reply per
-  browser (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
+- The reading book (2026-12-02, the organisers asked for less scrolling and a book feel): on modern
+  browsers (`MODERN`) the site is a book of pages inside a navy cover board instead of one long
+  scroll. The pages are the children of `#rbPages` with class `page`, in order: Invitation, Agenda,
+  Venue, Selfie wall, Feedback and a navy "Farewell" back page (the old footer). `BookNav` in the
+  script turns pages with a page-flip animation and sound from the menu tabs, the pager under the
+  page, the folded corner, a sideways swipe or the arrow keys; long pages scroll inside. Each page
+  has a running head and a page number from its `data-name` and `data-folio`. The address shows
+  `#agenda` and so on, except on the first page, so a reload still opens with the entrance. The
+  header has an "Add a selfie" camera button and a sound button (the floating selfie button is
+  only used on older browsers). Older browsers get the plain scrolling page with no book.
+- Feedback (added 2026-12-01; made public on 2026-12-02 at the organisers' request): the last
+  section of the page and the last menu item. A short anonymous form (overall rating, a rating per
+  day, most useful session from `AGENDA`, two short answers, and "Your comments" for anything at
+  all; only a rating or some text is needed, and the detailed questions sit under "More
+  questions"), open now until
+  `EVENT.feedbackUntil` (end of December). Replies go to the Supabase table from
+  `supabase/feedback.sql` and are shown to everyone below the form as a sideways row of cards in
+  prayer-flag colours, newest first, with the average rating; they refresh every minute. Organisers take a reply off the site in Supabase → Table
+  Editor → feedback → tick "hidden", and export all replies as CSV. The public key can read replies
+  (never the `device` column) and add them, but not change or delete them. One reply per browser
+  (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
+- Moderator (2026-12-02, at the organisers' request): one person OCASC designates can take any
+  selfie or feedback reply off the site. They open the site once with `?moderator` in the address
+  and enter the moderator code; that browser then shows Remove on every photo and reply (with Undo),
+  and "Moderator mode · Sign out" under the menu. `Mod` in the script calls `is_moderator` and
+  `moderate` from `supabase/moderate.sql`; the database stores only the SHA-256 fingerprint of the
+  code (table `moderators`), never the code. The code is not in this repository: the owner keeps it
+  outside it. To change or withdraw it, delete its row in `moderators` and add a new fingerprint
+  (instructions at the top of `moderate.sql`). Removing hides the post; organisers can also untick
+  "hidden" in the Supabase dashboard. Guests can still remove their own photos from the phone they
+  posted from.
 - Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
   `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
   Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Their licences (CC BY-SA 4.0 / CC0) require the author and licence

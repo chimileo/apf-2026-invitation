@@ -30,15 +30,31 @@ selfie and save or share it from their phone, but nothing is posted.
   `Keep the selfie wall awake` workflow in `.github/workflows/keepalive.yml` visits it once a day.
 - **After the Forum:** download what you want to keep, then pause or delete the project.
 
-## Feedback form
+## Feedback
 
-The same project holds the Forum feedback (`feedback.sql`, run on 2026-12-01). The form shows on
-the site from Tuesday 15 December until the end of December (Bhutan time); add `?feedback` to the
-link to see it earlier. Replies are anonymous.
+The same project holds the Forum feedback (`feedback.sql`, first run on 2026-12-01 and updated on
+2026-12-02, when the organisers made replies visible to everyone). The form is the last section of
+the site and is open until the end of December (Bhutan time). Replies are anonymous and appear on
+the site for everyone, newest first.
 
-- **Read the replies:** Table Editor → `feedback` → Export → CSV. The public key can add a reply
-  but can't read, change or delete any, so only people with dashboard access see them.
-- **Repeats:** each browser sends once; `device` is a random id per browser, so if the same id
-  appears twice, keep the newer reply.
+- **Take a reply off the site:** Table Editor → `feedback` → tick `hidden` on that row.
+- **Download all replies:** Table Editor → `feedback` → Export → CSV.
+- **What a reply holds:** any of an overall rating, ratings per day, the most useful session, two
+  short answers and a free comment ("Your comments"). A completely empty reply is refused.
+- **What the public key can do:** add a reply and read the replies that are not hidden. It can't
+  change or delete replies, or read the `device` column (a random id per browser, used only to
+  spot the same phone sending twice).
 - **Limits:** 60 replies a minute, 2000 in total; the database stops accepting replies after
   31 December 2026 (Bhutan time).
+
+## Moderator
+
+`moderate.sql` (run on 2026-12-02) lets one designated person take any photo or feedback reply off
+the site from their phone: they open the site with `?moderator` at the end of the address, enter the
+moderator code once, and Remove appears on every photo and reply. Only the code's fingerprint is
+stored (table `moderators`); the code itself is kept by the owner, outside this repository.
+
+- **Change or withdraw the code:** delete its row in `moderators`, then add a new one as shown at the
+  top of `moderate.sql`. The old code stops working, also on phones that were signed in.
+- **Bring a removed post back:** the moderator can tap Undo right after removing; later, untick
+  `hidden` in Table Editor → `selfies` or `feedback`.
