@@ -13,7 +13,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 
 - Event: Annual Planning Forum 2026, for Planning Officers.
 - Dates: Sunday 13 to Tuesday 15 December 2026 (three days). Registration from 09:00 on the 13th,
-  close at 17:00 on the 15th (Bhutan time, UTC+6). Changed from 7–11 December on 2026-11-30.
+  close at 17:30 on the 15th (Bhutan time, UTC+6). Changed from 7–11 December on 2026-11-30;
+  the closing time moved to 17:30 with the revised agenda of 2026-12-02.
 - Theme: “Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”.
 - Venue: Tashi Namgay Grand, Phuentsholing, Chhukha Dzongkhag.
 - Host: Office of Cabinet Affairs and Strategic Coordination (OCASC).
@@ -25,6 +26,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   Do not "correct" Dzongkha text; ask a Dzongkha speaker first.
 - The agenda in `AGENDA` comes from OCASC's draft agenda (a Google Doc kept by the organisers).
   It is still a draft, so keep the "draft programme" wording until OCASC confirms it.
+  Last updated from the doc on 2026-12-02 (revised agenda). Where the doc names people, the site
+  shows only their office or organisation, and "TBC" names become the role (e.g. "Guest speaker").
 - Look (2026-12-01): OCASC's logo file sets the theme. Colours navy #14264A, gold #D9A62B and cream
   #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it
   Bhutanese. The logo is the Royal Government emblem (`public/brand/emblem.png`, from that file)
