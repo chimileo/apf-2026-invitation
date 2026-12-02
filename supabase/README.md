@@ -39,8 +39,11 @@ the site for everyone, newest first.
 
 - **Take a reply off the site:** Table Editor → `feedback` → tick `hidden` on that row.
 - **Download all replies:** Table Editor → `feedback` → Export → CSV.
-- **What a reply holds:** any of an overall rating, ratings per day, the most useful session, two
-  short answers and a free comment ("Your comments"). A completely empty reply is refused.
+- **What a reply holds** (OCASC's questions, 2026-12-02): `overall` (1–5), `ai_rating` (1–5) and
+  `ai_apply` (one thing they plan to apply), `sessions_rating` (1–5, all other sessions) and
+  `best_session`, `improve`, and `comment` (additional comments). Any one answer is enough; a
+  completely empty reply is refused. `day1`–`day3` and `next_topics` are from the first form.
+  Run `feedback.sql` again after pulling this change: the page reads the new columns.
 - **What the public key can do:** add a reply and read the replies that are not hidden. It can't
   change or delete replies, or read the `device` column (a random id per browser, used only to
   spot the same phone sending twice).
