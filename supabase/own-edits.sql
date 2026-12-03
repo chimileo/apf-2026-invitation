@@ -1,5 +1,5 @@
--- Participants change or remove their own feedback reply, and change the caption on their own selfie
--- (added 2026-12-04). Run in the selfie wall's project (apf-2026-selfies) after setup.sql,
+-- Participants change or remove their own feedback reply, and change the caption or the photo on
+-- their own selfie (added 2026-12-04). Run in the selfie wall's project (apf-2026-selfies) after setup.sql,
 -- feedback.sql and moderate.sql: Dashboard > SQL Editor > New query > paste > Run. Safe to run again.
 --
 -- How ownership works (the same as Remove on the selfie wall since the start): when someone sends a
@@ -58,3 +58,20 @@ language sql security definer set search_path = public, extensions as $$
 $$;
 revoke all on function public.edit_selfie(uuid, text, text) from public;
 grant execute on function public.edit_selfie(uuid, text, text) to anon, authenticated;
+
+-- Change the photo on your own post: the browser uploads the new photo and thumbnail first (new
+-- file names), then points the post at them. Only files uploaded in the last 30 minutes count, so
+-- a post can't be pointed at an older photo. The old files stay in storage, no longer shown.
+create or replace function public.replace_selfie(p_id uuid, p_token text, p_path text, p_thumb_path text, p_caption text) returns boolean
+language sql security definer set search_path = public, extensions as $$
+  with done as (
+    update public.selfies set path = p_path, thumb_path = p_thumb_path,
+      caption = left(btrim(regexp_replace(coalesce(p_caption, ''), '[[:cntrl:]]', ' ', 'g')), 100)
+    where id = p_id and hidden = false and owner_hash = encode(digest(coalesce(p_token, ''), 'sha256'), 'hex')
+      and exists (select 1 from storage.objects o where o.bucket_id = 'selfies' and o.name = p_path and o.created_at > now() - interval '30 minutes')
+      and exists (select 1 from storage.objects o where o.bucket_id = 'selfies' and o.name = p_thumb_path and o.created_at > now() - interval '30 minutes')
+    returning 1)
+  select exists (select 1 from done);
+$$;
+revoke all on function public.replace_selfie(uuid, text, text, text, text) from public;
+grant execute on function public.replace_selfie(uuid, text, text, text, text) to anon, authenticated;

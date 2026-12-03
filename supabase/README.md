@@ -65,5 +65,6 @@ stored (table `moderators`); the code itself is kept by the owner, outside this 
 ## Own posts
 
 `own-edits.sql` (run on 2026-12-04) lets each participant change or remove their own feedback reply
-and change the caption on their own selfie, from the browser they posted from. Nobody else can
-change them; the moderator can still remove anything.
+and change the photo or caption on their own selfie, from the browser they posted from. Nobody else
+can change them; the moderator can still remove anything. A changed photo leaves its old files in
+Storage → `selfies`, no longer shown; delete them there if you want the space back.

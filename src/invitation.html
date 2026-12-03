@@ -772,6 +772,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
             <a class="btn ghost" id="albumLink" target="_blank" rel="noopener" hidden>Open the shared album</a>
             <input type="file" id="selfieCam" accept="image/*" capture="user" class="visually-hidden" tabindex="-1">
             <input type="file" id="selfieFile" accept="image/*" class="visually-hidden" tabindex="-1">
+            <input type="file" id="selfieReplace" accept="image/*" class="visually-hidden" tabindex="-1">
           </div>
         </header>
         <p class="note-inline" id="inAppHint" hidden>Saving not working? Open this page in Chrome or Safari.</p>
@@ -1656,6 +1657,8 @@ const Mod = (() => {
 /* ---------------- public selfie wall (Supabase, public website only) ----------------
    Talks to Supabase's REST and Storage APIs with the public key; the database's
    row-level security (supabase/setup.sql) decides what the key may do. */
+// The post whose photo is being changed ("Change photo" under your own post opens #selfieReplace).
+const SelfieReplace = { target: null };
 const PublicWall = (() => {
   const url = String(EVENT.supabaseUrl || '').replace(/\/+$/, ''), key = String(EVENT.supabaseKey || '');
   const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(url);
@@ -1696,10 +1699,11 @@ const PublicWall = (() => {
         imgOrPlaceholder(imgUrl(it.thumb_path), caption ? 'Forum selfie: ' + caption : 'Forum selfie', 'This photo could not be loaded.'));
       view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when, 'APF-2026-selfie.jpg'));
       const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ caption ? el('span', { class:'shot-cap', text: caption }) : null, el('span', { class:'shot-by' + (own ? ' shot-mine' : ''), text: when }) ]) ]);
-      // Only the person who posted a photo can change its caption or remove it; the moderator can remove any.
+      // Only the person who posted a photo can change its photo or caption, or remove it; the moderator can remove any.
       if (own){
-        const edit = el('button', { type:'button', text:'Edit caption' });
-        const box = confirmRemove(fig, () => remove(it.id), undefined, [edit]);
+        const swap = el('button', { type:'button', text:'Change photo' }), edit = el('button', { type:'button', text:'Edit caption' });
+        const box = confirmRemove(fig, () => remove(it.id), undefined, [swap, edit]);
+        swap.addEventListener('click', () => { SelfieReplace.target = { id: it.id, caption }; $('#selfieReplace').click(); });
         edit.addEventListener('click', () => editCaption(box, it, caption));
       }
       else if (Mod.on()) confirmRemove(fig, () => modRemove(it.id));
@@ -1753,6 +1757,18 @@ const PublicWall = (() => {
     await refresh();
     return id;
   }
+  // A new photo for your own post: upload it under new names, then point the post at it.
+  async function replace(id, full, thumb, caption){
+    const token = tokens()[id]; if (!token) throw { code:'replace' };
+    const nid = uuid(), day = new Date().toISOString().slice(0, 10);
+    const path = day + '/' + nid + '.jpg', thumbPath = day + '/' + nid + '_t.jpg';
+    await upload(path, full);
+    await upload(thumbPath, thumb);
+    const r = await fetch(url + '/rest/v1/rpc/replace_selfie', { method: 'POST',
+      body: JSON.stringify({ p_id: id, p_token: token, p_path: path, p_thumb_path: thumbPath, p_caption: caption }), headers: headers({ 'Content-Type': 'application/json' }) });
+    if (!r.ok || await r.json() !== true) throw { code:'replace', status: r.status };
+    await refresh();
+  }
   async function remove(id){
     const token = tokens()[id]; if (!token) return;
     const r = await fetch(url + '/rest/v1/rpc/remove_selfie', { method: 'POST', body: JSON.stringify({ p_id: id, p_token: token }), headers: headers({ 'Content-Type': 'application/json' }) });
@@ -1778,7 +1794,7 @@ const PublicWall = (() => {
     setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 45000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && loaded) refresh(); });
   }
-  return { on, start, post, remove, note: () => note };
+  return { on, start, post, replace, remove, note: () => note };
 })();
 
 /* ---------------- selfie composer ---------------- */
@@ -1804,7 +1820,7 @@ const PublicWall = (() => {
     setTimeout(() => { if (s.textContent === shown) updateWallState(); }, 20000);
   }
   const target = () => Caps.inViewer ? (canPost() ? 'claude' : null) : (PublicWall.on ? 'public' : null);
-  let photo = null, view = null, busy = false, raf = 0, drag = null;
+  let photo = null, view = null, busy = false, raf = 0, drag = null, replacing = null;
 
   const openDlg = () => { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); };
   const close = () => { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); };
@@ -1841,17 +1857,22 @@ const PublicWall = (() => {
 
   async function choose(input){
     const f = input.files && input.files[0]; input.value = '';
+    // "Change photo" under your own post: the new photo replaces that post's photo.
+    const rep = input.id === 'selfieReplace' ? SelfieReplace.target : null;
+    SelfieReplace.target = null;
     if (!f) return;
     if (f.type && !/^image\//.test(f.type)){ $('#wallState').textContent = 'Choose a photo file (JPG or PNG).'; return; }
     let img;
     try { img = await loadImage(f); } catch (e) { $('#wallState').textContent = 'That photo could not be opened. Try a JPG or PNG.'; return; }
     photo = img; reset(); showCanvas();
+    replacing = rep && target() === 'public' ? rep : null;
     await drawFrame(canvas, photo, view);
     const t = target();
-    cap.value = ''; consent.checked = false; status.textContent = '';
+    cap.value = replacing ? replacing.caption : ''; consent.checked = false; status.textContent = '';
+    $('#compTitle').textContent = replacing ? 'Change your photo' : 'Your selfie';
     $('#compCaptionField').hidden = !t;
     $('#compConsentField').hidden = t !== 'public';
-    postBtn.hidden = !t; postBtn.disabled = t === 'public'; postBtn.textContent = 'Post';
+    postBtn.hidden = !t; postBtn.disabled = t === 'public'; postBtn.textContent = replacing ? 'Replace photo' : 'Post';
     shareBtn.hidden = !canShareFiles; shareBtn.textContent = isIOS ? 'Save or share' : 'Share';
     saveBtn.hidden = Caps.inViewer ? !Caps.downloads : (isIOS && canShareFiles);
     saveBtn.textContent = 'Save';
@@ -1863,6 +1884,7 @@ const PublicWall = (() => {
   $('#selfieFileBtn').addEventListener('click', () => $('#selfieFile').click());
   $('#selfieCam').addEventListener('change', e => choose(e.target));
   $('#selfieFile').addEventListener('change', e => choose(e.target));
+  $('#selfieReplace').addEventListener('change', e => choose(e.target));
 
   shareBtn.addEventListener('click', async () => {
     let file; try { file = fileFromCanvas(); } catch (e) { status.textContent = 'The photo could not be prepared.'; return; }
@@ -1895,12 +1917,20 @@ const PublicWall = (() => {
   postBtn.addEventListener('click', async () => {
     const t = target(); if (busy || !t) return;
     if (t === 'public' && !consent.checked){ status.textContent = 'Please tick the box first.'; return; }
-    busy = true; postBtn.disabled = true; postBtn.textContent = 'Posting…'; status.textContent = '';
+    busy = true; postBtn.disabled = true; postBtn.textContent = replacing ? 'Replacing…' : 'Posting…'; status.textContent = '';
     try {
       const caption = cap.value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 100);
       const sized = (w, h, q) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0, w, h); return toBlob(c, q); };
       const full = await sized(864, 1080, 0.86); if (!full) throw { code:'prep' };
       let postedId = null;
+      if (t === 'public' && replacing){
+        const thumb = await sized(432, 540, 0.8); if (!thumb) throw { code:'prep' };
+        await PublicWall.replace(replacing.id, full, thumb, caption);
+        close(); replacing = null;
+        $('#wallState').textContent = 'Photo changed.';
+        if (BookNav.on) BookNav.go('selfies'); else $('#selfies').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        return;
+      }
       if (t === 'public'){
         const thumb = await sized(432, 540, 0.8); if (!thumb) throw { code:'prep' };
         postedId = await PublicWall.post(full, thumb, caption);
@@ -1915,7 +1945,7 @@ const PublicWall = (() => {
       posted(postedId);
     } catch (e) {
       status.textContent = e && e.code === 'limit' ? 'You have posted 12 selfies, the most each person can have on the wall. Remove one to add another.' : errText(e);
-      postBtn.disabled = false; postBtn.textContent = 'Post';
+      postBtn.disabled = false; postBtn.textContent = replacing ? 'Replace photo' : 'Post';
     } finally { busy = false; }
   });
 })();

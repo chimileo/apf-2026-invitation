@@ -167,11 +167,14 @@ width (375 px) before asking for review.
   One reply per browser (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note
   instead of the form.
 - Own posts only (2026-12-04, at the owner's request): a participant can change or remove their own
-  feedback reply and change the caption on (or remove) their own selfie; nobody else can, except the
-  moderator, who can remove anything. As with selfies from the start, the browser that posts keeps
-  a secret token (`apf26-feedback-own` / `apf26-selfie-tokens` in localStorage) and sends only its
-  SHA-256 fingerprint (`owner_hash`); `edit_feedback`, `remove_feedback` and `edit_selfie` in
-  `supabase/own-edits.sql` (run on 2026-12-04) change a row only with the matching token. So it
+  feedback reply, and change the photo or caption on (or remove) their own selfie; nobody else can,
+  except the moderator, who can remove anything. As with selfies from the start, the browser that
+  posts keeps a secret token (`apf26-feedback-own` / `apf26-selfie-tokens` in localStorage) and sends
+  only its SHA-256 fingerprint (`owner_hash`); `edit_feedback`, `remove_feedback`, `edit_selfie` and
+  `replace_selfie` in `supabase/own-edits.sql` (run on 2026-12-04) change a row only with the
+  matching token. "Change photo" opens the same composer ("Change your photo", "Replace photo") from
+  the hidden `#selfieReplace` input; the new photo is uploaded under new names and the post points
+  at it (the old files stay in storage, unshown). So it
   works from the same browser only (clearing site data or another phone loses it), and replies sent
   before 2026-12-04 can't be edited. Their own card says "You", with Edit and Remove; an edited reply
   says "edited". Removing your own reply hides it and opens the form again.
