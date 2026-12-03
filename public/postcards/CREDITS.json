@@ -1,56 +1,56 @@
 [
  {
-  "file": "bhutan-gate.jpg",
-  "title": "The Bhutan Gate",
-  "source": "https://commons.wikimedia.org/wiki/File:Bhutan_gate_Jaigaon_2.jpg",
-  "author": "Christopher J. Fynn",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "changes": "cropped to 4:3 and resized"
- },
- {
-  "file": "shedra.jpg",
+  "file": "shedra-roofs.jpg",
   "title": "Palden Tashi Chholing Shedra",
-  "source": "https://commons.wikimedia.org/wiki/File:Palden_Tashi_Chholing_Shedra_01.jpg",
-  "author": "Leoneix",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://www.pexels.com/photo/decorative-bhutanese-temple-facade-in-phuentsholing-37846788/",
+  "author": "Soham Kundu",
+  "licence": "Pexels licence",
+  "licence_url": "https://www.pexels.com/license/",
   "changes": "cropped to 4:3 and resized"
  },
  {
-  "file": "kharbandi.jpg",
-  "title": "Kharbandi Goenpa",
-  "source": "https://commons.wikimedia.org/wiki/File:Kharbandi_Gompa,_Phuentsholing_01.jpg",
-  "author": "Bernard Gagnon",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "file": "temple-dusk.jpg",
+  "title": "Temple roofs at dusk",
+  "source": "https://www.pexels.com/photo/traditional-bhutanese-temple-architecture-in-phuentsholing-37828039/",
+  "author": "Soham Kundu",
+  "licence": "Pexels licence",
+  "licence_url": "https://www.pexels.com/license/",
   "changes": "cropped to 4:3 and resized"
  },
  {
-  "file": "town-from-hills.jpg",
-  "title": "Phuentsholing from the hills",
-  "source": "https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_03.jpg",
-  "author": "Pinakpani",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "file": "flags-corridor.jpg",
+  "title": "Prayer flags",
+  "source": "https://www.pexels.com/photo/vibrant-prayer-flags-in-bhutanese-monastery-37845688/",
+  "author": "Soham Kundu",
+  "licence": "Pexels licence",
+  "licence_url": "https://www.pexels.com/license/",
   "changes": "cropped to 4:3 and resized"
  },
  {
-  "file": "prayer-wheel.jpg",
-  "title": "The town prayer wheel",
-  "source": "https://commons.wikimedia.org/wiki/File:Prayer_wheel_Phuntsholing,_Bhutan.jpg",
+  "file": "town-amo-chhu.jpg",
+  "title": "Phuentsholing and the Amo Chhu",
+  "source": "https://commons.wikimedia.org/wiki/File:Phuentsoling-051215.JPG",
   "author": "Christopher J. Fynn",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licence": "CC BY 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by/2.5",
   "changes": "cropped to 4:3 and resized"
  },
  {
-  "file": "prayer-flags.jpg",
-  "title": "Prayer flags above the town",
-  "source": "https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_21.jpg",
-  "author": "Pinakpani",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "file": "gateway-bell.jpg",
+  "title": "A gateway bell",
+  "source": "https://unsplash.com/photos/traditional-bhutanese-archway-with-prayer-flags-and-bell-9FQH0yftFnQ",
+  "author": "Rama Krushna Behera",
+  "licence": "Unsplash licence",
+  "licence_url": "https://unsplash.com/license",
   "changes": "cropped to 4:3 and resized"
+ },
+ {
+  "file": "bhutan-gate-night.jpg",
+  "title": "The Bhutan Gate at night",
+  "source": "https://commons.wikimedia.org/wiki/File:Bhutan_Gate.jpg",
+  "author": "SingyeDzong",
+  "licence": "CC0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "changes": "cropped to 4:3"
  }
 ]

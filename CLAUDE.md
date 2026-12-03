@@ -28,7 +28,8 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   Do not "correct" Dzongkha text; ask a Dzongkha speaker first.
 - The agenda in `AGENDA` comes from OCASC's draft agenda (a Google Doc kept by the organisers).
   It is still a draft, so keep the "draft programme" wording until OCASC confirms it.
-  Last updated from the doc on 2026-12-02 (revised agenda). Where the doc names people, the site
+  Last updated from the doc on 2026-12-04 (Day 1: opening 09:30–09:40, Prime Minister's address
+  09:40–10:00, keynote 10:00–10:45, tea 10:45–11:00, overview 11:00–11:45). Where the doc names people, the site
   shows only their office or organisation, and "TBC" names become the role (e.g. "Guest speaker").
 - Look (2026-12-01): OCASC's logo file sets the theme. Colours navy #14264A, gold #D9A62B and cream
   #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it
@@ -175,13 +176,16 @@ width (375 px) before asking for review.
   road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
   Chhukha, Gedu and Kharbandi). December in Phuentsholing: about 25 °C by day, 14–18 °C at night,
   almost no rain. The organisers removed the Arrival, Accommodation and Bring lines on 2026-12-02.
-- Phuentsholing photos (`POSTCARDS`, shown under Venue) are real photos from Wikimedia Commons in
-  `public/postcards/`, cropped to 1200×900. The organisers removed Zangtho Pelri Lhakhang and the
-  Forum photos gallery on 2026-12-02 (the selfie wall covers Forum photos). Since 2026-12-02 there are six: the
-  Bhutan Gate, Palden Tashi Chholing Shedra, Kharbandi Goenpa, the town from the hills, the town
-  prayer wheel and prayer flags (two a row on phones). Their licences (CC BY-SA 4.0 / CC0) require the author and licence
-  under each photo, so keep the credit lines and `public/postcards/CREDITS.json`; cropped
-  CC BY-SA photos stay under CC BY-SA.
+- Phuentsholing photos (`POSTCARDS`, shown under Venue, two a row on phones) are in
+  `public/postcards/`, cropped to 4:3 (1200×900 where the source allows). The organisers removed
+  Zangtho Pelri Lhakhang and the Forum photos gallery on 2026-12-02 (the selfie wall covers Forum
+  photos). On 2026-12-04 the organisers found the town photos unappealing, so the six were replaced
+  with brighter ones: Palden Tashi Chholing Shedra, temple roofs at dusk and prayer flags (Pexels),
+  the town and the Amo Chhu (Commons, CC BY 2.5), a gateway bell (Unsplash) and the Bhutan Gate at
+  night (Commons, CC0). Photos from tourism or hotel websites are copyrighted, so use only freely
+  licensed ones (Pexels, Unsplash, Wikimedia Commons). Keep the credit line under each photo and
+  `public/postcards/CREDITS.json`; CC BY photos require it. The photos have no white postcard border
+  since 2026-12-04 (rounded corners and a shadow instead).
   Test that changes work in public mode and do not break the claude.ai code paths.
 - Older browsers (no container query units or `color-mix`, roughly pre-2022 phones) skip the
   book and open the invitation directly (`MODERN` in the script). Keep plain fallback
