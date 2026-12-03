@@ -61,3 +61,9 @@ stored (table `moderators`); the code itself is kept by the owner, outside this 
   top of `moderate.sql`. The old code stops working, also on phones that were signed in.
 - **Bring a removed post back:** the moderator can tap Undo right after removing; later, untick
   `hidden` in Table Editor → `selfies` or `feedback`.
+
+## Own posts
+
+`own-edits.sql` (run on 2026-12-04) lets each participant change or remove their own feedback reply
+and change the caption on their own selfie, from the browser they posted from. Nobody else can
+change them; the moderator can still remove anything.
