@@ -50,21 +50,15 @@ the site for everyone, newest first.
 - **Limits:** 60 replies a minute, 2000 in total; the database stops accepting replies after
   31 December 2026 (Bhutan time).
 
-## Moderator
+## Taking posts off the site
 
-`moderate.sql` (run on 2026-12-02) lets one designated person take any photo or feedback reply off
-the site from their phone: they open the site with `?moderator` at the end of the address, enter the
-moderator code once, and Remove appears on every photo and reply. Only the code's fingerprint is
-stored (table `moderators`); the code itself is kept by the owner, outside this repository.
-
-- **Change or withdraw the code:** delete its row in `moderators`, then add a new one as shown at the
-  top of `moderate.sql`. The old code stops working, also on phones that were signed in.
-- **Bring a removed post back:** the moderator can tap Undo right after removing; later, untick
-  `hidden` in Table Editor → `selfies` or `feedback`.
+There is no moderator code any more (`remove-moderator.sql`, run on 2026-12-04, removed it). To take
+a photo or feedback reply off the site, tick `hidden` on its row in Table Editor → `selfies` or
+`feedback`; untick it to bring it back.
 
 ## Own posts
 
 `own-edits.sql` (run on 2026-12-04) lets each participant change or remove their own feedback reply
 and change the photo or caption on their own selfie, from the browser they posted from. Nobody else
-can change them; the moderator can still remove anything. A changed photo leaves its old files in
+can change them (the owner can still hide anything in the dashboard). A changed photo leaves its old files in
 Storage → `selfies`, no longer shown; delete them there if you want the space back.

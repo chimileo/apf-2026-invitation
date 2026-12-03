@@ -1,12 +1,12 @@
 -- Participants change or remove their own feedback reply, and change the caption or the photo on
--- their own selfie (added 2026-12-04). Run in the selfie wall's project (apf-2026-selfies) after setup.sql,
--- feedback.sql and moderate.sql: Dashboard > SQL Editor > New query > paste > Run. Safe to run again.
+-- their own selfie (added 2026-12-04). Run in the selfie wall's project (apf-2026-selfies) after setup.sql and
+-- feedback.sql: Dashboard > SQL Editor > New query > paste > Run. Safe to run again.
 --
 -- How ownership works (the same as Remove on the selfie wall since the start): when someone sends a
 -- reply or posts a photo, their browser makes a secret token, keeps it, and sends only its SHA-256
 -- fingerprint ("owner_hash"). The functions below change a row only when given the token that
 -- matches. The public key can't read owner_hash or update rows directly, so nobody else can change
--- someone's reply or caption. The moderator (moderate.sql) can still hide or bring back anything.
+-- someone's reply or caption. The owner can still hide or bring back anything in the dashboard.
 -- Replies sent before this have no owner_hash, so they can't be changed through the site.
 
 create extension if not exists pgcrypto with schema extensions;
@@ -35,7 +35,7 @@ end $$;
 revoke all on function public.edit_feedback(uuid, text, int, int, int, text, text, text, text) from public;
 grant execute on function public.edit_feedback(uuid, text, int, int, int, text, text, text, text) to anon, authenticated;
 
--- Take your own reply off the site (it is hidden, as the moderator does).
+-- Take your own reply off the site (it is hidden, as the dashboard's "hidden" box does).
 create or replace function public.remove_feedback(p_id uuid, p_token text) returns boolean
 language sql security definer set search_path = public, extensions as $$
   with done as (

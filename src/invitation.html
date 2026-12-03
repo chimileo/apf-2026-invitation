@@ -462,14 +462,6 @@ html.book-mode,html.book-mode body{height:100%;overflow:hidden}
 @media (max-width:760px){.book-mode main{padding-top:8px;padding-left:max(4px, env(safe-area-inset-left,0px));padding-right:max(4px, env(safe-area-inset-right,0px))}.book-mode .rb-frame{padding:7px 13px 0 8px}.book-mode .page > .wrap{padding-top:12px}}
 @media (prefers-reduced-motion: reduce){.book-mode .rb-corner.hint{animation:none}.site-in .rb-frame{animation:none}}
 
-/* moderator sign-in and bar (public site, ?moderator) */
-.mod-login,.mod-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px 10px;font:600 13px/1.3 var(--f-ui)}
-.mod-login label{color:var(--muted);letter-spacing:.06em}
-.mod-login input{flex:1 1 170px;min-width:0;font:inherit;font-size:16px;letter-spacing:.08em;padding:9px 11px;border:1px solid var(--line-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
-.mod-login .btn{padding:10px 16px}
-.mod-msg{color:var(--maroon)}
-.mod-bar{color:var(--maroon)}
-.mod-bar b{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .fb-card .rm{padding-inline:0}
 
 /* dialogs */
@@ -640,15 +632,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
         <a href="#selfies">Selfie wall</a>
         <a href="#feedback">Feedback</a>
       </nav>
-    </div>
-    <div class="wrap mod-wrap">
-      <form class="mod-login" id="modLogin" hidden>
-        <label for="modCode">Moderator code</label>
-        <input type="password" id="modCode" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <button type="submit" class="btn">Sign in</button>
-        <span class="mod-msg" id="modMsg" role="status"></span>
-      </form>
-      <div class="mod-bar" id="modBar" hidden><b>Moderator mode</b><button type="button" class="link-btn" id="modOut">Sign out</button></div>
     </div>
     <div class="dentil" aria-hidden="true"></div>
   </header>
@@ -1581,51 +1564,8 @@ async function drawFrame(canvas, img, view){
   g.save(); g.translate(W / 2, 1326); g.rotate(Math.PI / 4); g.fillRect(-8, -8, 16, 16); g.restore();
 }
 
-/* ---------------- moderator (public website only) ----------------
-   The person OCASC designates can take any photo or feedback reply off the site. They open the site
-   once with ?moderator in the address and enter their moderator code; that browser then shows
-   Remove on every photo and reply. The database checks the code (supabase/moderate.sql) and stores
-   only its fingerprint. Removing hides the post; Undo, or the Supabase dashboard, brings it back. */
-const Mod = (() => {
-  const url = String(EVENT.supabaseUrl || '').replace(/\/+$/, ''), key = String(EVENT.supabaseKey || '');
-  const usable = !IN_VIEWER && key.length > 20 && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url);
-  const KEY = 'apf26-moderator', listeners = [];
-  const tidy = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');   // capitals or small letters, dashes or not
-  let code = usable ? tidy(store.get(KEY)) : '';
-  async function rpc(fn, body){
-    const r = await fetch(url + '/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(body),
-      headers: Object.assign({ apikey: key, 'Content-Type': 'application/json' }, /^eyJ/.test(key) ? { Authorization: 'Bearer ' + key } : {}) });
-    if (!r.ok) throw new Error(fn + ' ' + r.status);
-    return r.json();
-  }
-  const login = $('#modLogin'), bar = $('#modBar'), input = $('#modCode'), msg = $('#modMsg');
-  function paint(){
-    const asked = usable && /[?&]moderator(=|&|$)/.test(location.search);
-    bar.hidden = !code; login.hidden = !!code || !asked;
-  }
-  function set(c){ code = c; store.set(KEY, c); paint(); listeners.forEach(f => { try { f(); } catch (e) {} }); }
-  login.addEventListener('submit', async e => {
-    e.preventDefault();
-    const c = tidy(input.value);
-    if (!c){ msg.textContent = 'Enter the code.'; return; }
-    msg.textContent = 'Checking…';
-    try {
-      if (await rpc('is_moderator', { p_code: c }) === true){ input.value = ''; msg.textContent = ''; set(c); }
-      else msg.textContent = 'That code is not right.';
-    } catch (err) { msg.textContent = 'Could not check the code. Try again.'; }
-  });
-  $('#modOut').addEventListener('click', () => set(''));
-  paint();
-  // A code that has been withdrawn stops working on the next visit.
-  if (code) rpc('is_moderator', { p_code: code }).then(ok => { if (ok !== true) set(''); }).catch(() => {});
-  return {
-    on: () => !!code,
-    onChange: f => listeners.push(f),
-    async setHidden(kind, id, hidden){
-      if (await rpc('moderate', { p_code: code, p_kind: kind, p_id: id, p_hidden: hidden }) !== true) throw new Error('not changed');
-    },
-  };
-})();
+// Moderator mode was removed on 2026-12-04; forget a code saved on this device before then.
+try { localStorage.removeItem('apf26-moderator'); } catch (e) {}
 
 /* ---------------- public selfie wall (Supabase, public website only) ----------------
    Talks to Supabase's REST and Storage APIs with the public key; the database's
@@ -1672,14 +1612,13 @@ const PublicWall = (() => {
         imgOrPlaceholder(imgUrl(it.thumb_path), caption ? 'Forum selfie: ' + caption : 'Forum selfie', 'This photo could not be loaded.'));
       view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when, 'APF-2026-selfie.jpg'));
       const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ caption ? el('span', { class:'shot-cap', text: caption }) : null, el('span', { class:'shot-by' + (own ? ' shot-mine' : ''), text: when }) ]) ]);
-      // Only the person who posted a photo can change its photo or caption, or remove it; the moderator can remove any.
+      // Only the person who posted a photo can change its photo or caption, or remove it.
       if (own){
         const swap = el('button', { type:'button', text:'Change photo' }), edit = el('button', { type:'button', text:'Edit caption' });
         const box = confirmRemove(fig, () => remove(it.id), undefined, [swap, edit]);
         swap.addEventListener('click', () => { SelfieReplace.target = { id: it.id, caption }; $('#selfieReplace').click(); });
         edit.addEventListener('click', () => editCaption(box, it, caption));
       }
-      else if (Mod.on()) confirmRemove(fig, () => modRemove(it.id));
       return fig;
     }));
     $('#wallEmpty').hidden = items.length > 0;
@@ -1749,18 +1688,6 @@ const PublicWall = (() => {
     const m = tokens(); delete m[id]; setTokens(m);
     items = items.filter(x => x.id !== id); render();
   }
-  // The moderator takes a photo off the wall; Undo puts it back.
-  async function modRemove(id){
-    await Mod.setHidden('selfie', id, true);
-    items = items.filter(x => x.id !== id); render();
-    const s = $('#wallState'), undo = el('button', { type:'button', class:'link-btn', text:'Undo' });
-    s.replaceChildren('Removed. ', undo);
-    undo.addEventListener('click', async () => {
-      undo.disabled = true;
-      try { await Mod.setHidden('selfie', id, false); s.textContent = ''; refresh(); } catch (e) { s.textContent = 'Could not undo. Try again.'; }
-    });
-  }
-  Mod.onChange(() => { if (loaded) render(); });
   function start(){
     if (!on || started) return; started = true;
     setNote('Loading…'); refresh();
@@ -1944,7 +1871,7 @@ const PublicWall = (() => {
    to the Supabase table "feedback" (supabase/feedback.sql) and are shown to everyone below the
    form; organisers take one off the site by ticking "hidden" in the dashboard. One reply per
    browser. The browser that sent a reply keeps a secret token for it, so only that browser can
-   change or remove it (supabase/own-edits.sql); the moderator can remove any reply. The claude.ai
+   change or remove it (supabase/own-edits.sql). The claude.ai
    copy shows a note instead (it cannot reach Supabase). */
 (function feedback(){
   const url = String(EVENT.supabaseUrl || '').replace(/\/+$/, ''), key = String(EVENT.supabaseKey || '');
@@ -1983,13 +1910,12 @@ const PublicWall = (() => {
       scores.length ? el('p', { class: 'fb-scores', text: scores.join(' · ') }) : null,
       line('Will apply', r.ai_apply), line('Most valuable', r.best_session), line('To improve', r.improve),
     ]);
-    // Only the person who sent a reply can change or remove it; the moderator can remove any.
+    // Only the person who sent a reply can change or remove it.
     if (mine){
       const edit = isOpen() ? el('button', { type: 'button', text: 'Edit' }) : null;
       if (edit) edit.addEventListener('click', () => startEdit(r));
       confirmRemove(box, () => ownRemove(r.id), 'Remove your reply?', edit ? [edit] : []);
     }
-    else if (Mod.on() && r.id) confirmRemove(box, () => modRemove(r.id), 'Remove this reply?');
     return box;
   }
   let lastRows = [];
@@ -2026,18 +1952,6 @@ const PublicWall = (() => {
     }
   }
   load();
-  // The moderator takes a reply off the site; Undo puts it back.
-  async function modRemove(id){
-    await Mod.setHidden('feedback', id, true);
-    render(lastRows.filter(x => x.id !== id));
-    const undo = el('button', { type:'button', class:'link-btn', text:'Undo' });
-    wallState.replaceChildren('Removed. ', undo);
-    undo.addEventListener('click', async () => {
-      undo.disabled = true;
-      try { await Mod.setHidden('feedback', id, false); wallState.textContent = ''; load(); } catch (e) { wallState.textContent = 'Could not undo. Try again.'; }
-    });
-  }
-  Mod.onChange(() => render(lastRows));
   const step = dir => { const c = wall.firstElementChild; wall.scrollBy({ left: dir * (c ? c.getBoundingClientRect().width + 16 : 300), behavior: reduceMotion ? 'auto' : 'smooth' }); };
   $('#fbPrevR').addEventListener('click', () => step(-1));
   $('#fbNextR').addEventListener('click', () => step(1));

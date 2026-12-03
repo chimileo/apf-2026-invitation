@@ -170,8 +170,8 @@ width (375 px) before asking for review.
   One reply per browser (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note
   instead of the form.
 - Own posts only (2026-12-04, at the owner's request): a participant can change or remove their own
-  feedback reply, and change the photo or caption on (or remove) their own selfie; nobody else can,
-  except the moderator, who can remove anything. As with selfies from the start, the browser that
+  feedback reply, and change the photo or caption on (or remove) their own selfie; nobody else can
+  on the site. As with selfies from the start, the browser that
   posts keeps a secret token (`apf26-feedback-own` / `apf26-selfie-tokens` in localStorage) and sends
   only its SHA-256 fingerprint (`owner_hash`); `edit_feedback`, `remove_feedback`, `edit_selfie` and
   `replace_selfie` in `supabase/own-edits.sql` (run on 2026-12-04) change a row only with the
@@ -181,16 +181,12 @@ width (375 px) before asking for review.
   works from the same browser only (clearing site data or another phone loses it), and replies sent
   before 2026-12-04 can't be edited. Their own card says "You", with Edit and Remove; an edited reply
   says "edited". Removing your own reply hides it and opens the form again.
-- Moderator (2026-12-02, at the organisers' request): one person OCASC designates can take any
-  selfie or feedback reply off the site. They open the site once with `?moderator` in the address
-  and enter the moderator code; that browser then shows Remove on every photo and reply (with Undo),
-  and "Moderator mode · Sign out" under the menu. `Mod` in the script calls `is_moderator` and
-  `moderate` from `supabase/moderate.sql`; the database stores only the SHA-256 fingerprint of the
-  code (table `moderators`), never the code. The code is not in this repository: the owner keeps it
-  outside it. To change or withdraw it, delete its row in `moderators` and add a new fingerprint
-  (instructions at the top of `moderate.sql`). Removing hides the post; organisers can also untick
-  "hidden" in the Supabase dashboard. Guests can still remove their own photos from the phone they
-  posted from.
+- No moderator mode (removed 2026-12-04 at the owner's request; it had a `?moderator` sign-in and a
+  code since 2026-12-02). The owner asks their Claude to take a photo or reply off the site, or put
+  it back: tick or untick `hidden` on that row in the Supabase dashboard (Table Editor or SQL
+  editor, signed in by the owner). Hiding is reversible; do not delete rows unless the owner asks.
+  `supabase/remove-moderator.sql` (run 2026-12-04) dropped the `moderators` table and the
+  `is_moderator` / `moderate` functions; the page clears a code saved as `apf26-moderator`.
 - Venue facts (checked 2026-12-02): Thimphu to Phuentsholing is about 150 km and around 4 hours by
   road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
   Chhukha, Gedu and Kharbandi). December in Phuentsholing: about 25 °C by day, 14–18 °C at night,
