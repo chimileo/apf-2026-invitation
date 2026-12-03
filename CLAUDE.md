@@ -124,7 +124,8 @@ width (375 px) before asking for review.
     opens the phone's camera/gallery picker from anywhere.
 - The book greets every visit (the organisers chose an entrance on every visit on 2026-11-30, and a
   book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
-  `#feedback` skip it, and the "See the entrance again" button on the last page replays it. Tapping
+  `#feedback` skip it. (The "See the entrance again" button was on the Farewell page, removed on
+  2026-12-04.) Tapping
   the cover turns it (with its board edge and moving light) onto "Welcome to the Annual Planning
   Forum 2026", which rests until 3.6 s; then the view moves into the reading book (the organisers
   removed an extra "Invitation" title page on 2026-12-02). A maroon ribbon marker hangs from the book. The organisers
@@ -141,7 +142,9 @@ width (375 px) before asking for review.
 - The reading book (2026-12-02, the organisers asked for less scrolling and a book feel): on modern
   browsers (`MODERN`) the site is a book of pages inside a navy cover board instead of one long
   scroll. The pages are the children of `#rbPages` with class `page`, in order: Invitation, Agenda,
-  Venue, Selfie wall, Feedback and a navy "Farewell" back page (the old footer). `BookNav` in the
+  Venue, Selfie wall and Feedback. The owner removed the navy "Farewell" back page (the old footer,
+  with "See the entrance again") on 2026-12-04; restore it from the commit before "Remove the
+  Farewell page" if they want it back. `BookNav` in the
   script turns pages with a page-flip animation (no sound) from the menu tabs, the pager under the
   page, the folded corner, a sideways swipe or the arrow keys; long pages scroll inside. Each page
   has a running head and a page number from its `data-name` and `data-folio`. The address shows
