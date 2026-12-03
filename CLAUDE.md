@@ -148,6 +148,9 @@ width (375 px) before asking for review.
   `#agenda` and so on, except on the first page, so a reload still opens with the entrance. The
   header has an "Add a selfie" camera button (the floating selfie button is only used on older
   browsers); the sound on/off button is on the entrance. Older browsers get the plain scrolling page with no book.
+  Since 2026-12-04 the book fills the whole window on laptops and phones (the owner saw cream bands
+  either side on a laptop): no width cap on `.rb-frame`, a full-width header, page content up to
+  1320 px, and `100dvh` height where supported.
 - Feedback (added 2026-12-01; made public on 2026-12-02 at the organisers' request): the last
   section of the page and the last menu item. An anonymous form with OCASC's five sections
   (2026-12-02): Overall forum (stars), AI Capability Building sessions (stars and "one thing you
@@ -160,8 +163,21 @@ width (375 px) before asking for review.
   overall view once replies come in (CSV export has every answer). Columns `day1`-`day3` and
   `next_topics` are from the first form and are no longer filled. Organisers take a reply off the site in Supabase → Table
   Editor → feedback → tick "hidden", and export all replies as CSV. The public key can read replies
-  (never the `device` column) and add them, but not change or delete them. One reply per browser
-  (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note instead of the form.
+  (never the `device` or `owner_hash` columns) and add them, but not change or delete them directly.
+  One reply per browser (`apf26-feedback-sent` in localStorage). The claude.ai copy shows a note
+  instead of the form.
+- Own posts only (2026-12-04, at the owner's request): a participant can change or remove their own
+  feedback reply, and change the photo or caption on (or remove) their own selfie; nobody else can,
+  except the moderator, who can remove anything. As with selfies from the start, the browser that
+  posts keeps a secret token (`apf26-feedback-own` / `apf26-selfie-tokens` in localStorage) and sends
+  only its SHA-256 fingerprint (`owner_hash`); `edit_feedback`, `remove_feedback`, `edit_selfie` and
+  `replace_selfie` in `supabase/own-edits.sql` (run on 2026-12-04) change a row only with the
+  matching token. "Change photo" opens the same composer ("Change your photo", "Replace photo") from
+  the hidden `#selfieReplace` input; the new photo is uploaded under new names and the post points
+  at it (the old files stay in storage, unshown). So it
+  works from the same browser only (clearing site data or another phone loses it), and replies sent
+  before 2026-12-04 can't be edited. Their own card says "You", with Edit and Remove; an edited reply
+  says "edited". Removing your own reply hides it and opens the form again.
 - Moderator (2026-12-02, at the organisers' request): one person OCASC designates can take any
   selfie or feedback reply off the site. They open the site once with `?moderator` in the address
   and enter the moderator code; that browser then shows Remove on every photo and reply (with Undo),
@@ -179,10 +195,10 @@ width (375 px) before asking for review.
 - Phuentsholing photos (`POSTCARDS`, shown under Venue, two a row on phones) are in
   `public/postcards/`, cropped to 4:3 (1200×900 where the source allows). The organisers removed
   Zangtho Pelri Lhakhang and the Forum photos gallery on 2026-12-02 (the selfie wall covers Forum
-  photos). On 2026-12-04 the organisers found the town photos unappealing, so the six were replaced
-  with brighter ones: Palden Tashi Chholing Shedra, temple roofs at dusk and prayer flags (Pexels),
-  the town and the Amo Chhu (Commons, CC BY 2.5), a gateway bell (Unsplash) and the Bhutan Gate at
-  night (Commons, CC0). Photos from tourism or hotel websites are copyrighted, so use only freely
+  photos). On 2026-12-04 the organisers found the town photos unappealing; after two rounds the six
+  are Kharbandi Goenpa, the town and the Amo Chhu, chortens at Kharbandi, the town from the hills,
+  Chhukha on the way, and the Bhutan Gate at night (all Wikimedia Commons: CC BY-SA, CC BY 2.5 and
+  CC0; the owner chose to keep the Amo Chhu and Bhutan Gate photos). Photos from tourism or hotel websites are copyrighted, so use only freely
   licensed ones (Pexels, Unsplash, Wikimedia Commons). Keep the credit line under each photo and
   `public/postcards/CREDITS.json`; CC BY photos require it. The photos have no white postcard border
   since 2026-12-04 (rounded corners and a shadow instead).

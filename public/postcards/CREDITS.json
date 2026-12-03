@@ -1,29 +1,11 @@
 [
  {
-  "file": "shedra-roofs.jpg",
-  "title": "Palden Tashi Chholing Shedra",
-  "source": "https://www.pexels.com/photo/decorative-bhutanese-temple-facade-in-phuentsholing-37846788/",
-  "author": "Soham Kundu",
-  "licence": "Pexels licence",
-  "licence_url": "https://www.pexels.com/license/",
-  "changes": "cropped to 4:3 and resized"
- },
- {
-  "file": "temple-dusk.jpg",
-  "title": "Temple roofs at dusk",
-  "source": "https://www.pexels.com/photo/traditional-bhutanese-temple-architecture-in-phuentsholing-37828039/",
-  "author": "Soham Kundu",
-  "licence": "Pexels licence",
-  "licence_url": "https://www.pexels.com/license/",
-  "changes": "cropped to 4:3 and resized"
- },
- {
-  "file": "flags-corridor.jpg",
-  "title": "Prayer flags",
-  "source": "https://www.pexels.com/photo/vibrant-prayer-flags-in-bhutanese-monastery-37845688/",
-  "author": "Soham Kundu",
-  "licence": "Pexels licence",
-  "licence_url": "https://www.pexels.com/license/",
+  "file": "kharbandi-goenpa.jpg",
+  "title": "Kharbandi Goenpa",
+  "source": "https://commons.wikimedia.org/wiki/File:Kharbandi_Gompa,_Phuentsholing_01.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "changes": "cropped to 4:3 and resized"
  },
  {
@@ -36,12 +18,30 @@
   "changes": "cropped to 4:3 and resized"
  },
  {
-  "file": "gateway-bell.jpg",
-  "title": "A gateway bell",
-  "source": "https://unsplash.com/photos/traditional-bhutanese-archway-with-prayer-flags-and-bell-9FQH0yftFnQ",
-  "author": "Rama Krushna Behera",
-  "licence": "Unsplash licence",
-  "licence_url": "https://unsplash.com/license",
+  "file": "kharbandi-chortens.jpg",
+  "title": "Chortens at Kharbandi",
+  "source": "https://commons.wikimedia.org/wiki/File:Stupas_in_Kharbandi_Gompa,_Phuentsholing.jpg",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "cropped to 4:3 and resized"
+ },
+ {
+  "file": "town-hills.jpg",
+  "title": "The town from the hills",
+  "source": "https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_02.jpg",
+  "author": "Pinakpani",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "cropped to 4:3 and resized"
+ },
+ {
+  "file": "chhukha-valley.jpg",
+  "title": "Chhukha, on the way",
+  "source": "https://commons.wikimedia.org/wiki/File:Chukha_Bhutan-2004-a.JPG",
+  "author": "Chris Fynn",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "changes": "cropped to 4:3 and resized"
  },
  {
