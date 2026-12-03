@@ -298,10 +298,10 @@ section{scroll-margin-top:84px}
 /* Phuentsholing photos (under Venue) */
 .pc-head{font-family:var(--f-display);font-weight:700;font-size:1.5rem;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
-@media (max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pc{gap:8px}.pc-frame{padding:5px}.pc figcaption b{font-size:14px}.pc-credit{font-size:10.5px}}
-.pc{margin:0;display:grid;gap:12px;min-width:0}
-.pc-frame{background:#fffcf5;padding:9px;border:1px solid #e3d4b2;box-shadow:var(--shadow);transition:transform .35s ease;cursor:zoom-in;display:block;width:100%;border-radius:0}
-.pc-frame:hover{transform:translateY(-3px) rotate(-.6deg)}
+@media (max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pc{gap:8px}.pc figcaption b{font-size:14px}.pc-credit{font-size:10.5px}}
+.pc{margin:0;display:grid;gap:12px;min-width:0;align-content:start}
+.pc-frame{background:none;padding:0;border:0;box-shadow:var(--shadow);transition:transform .35s ease;cursor:zoom-in;display:block;width:100%;border-radius:6px;overflow:hidden}
+.pc-frame:hover{transform:translateY(-3px)}
 .pc-frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .pc-credit{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-decoration:none}
 .pc-credit:hover{text-decoration:underline}
@@ -922,11 +922,11 @@ const AGENDA = [
   { date:'2026-12-13', dow:'Sun', num:'13', theme:'Taking stock', title:'Where are we right now?',
     about:'Taking stock at the 13th FYP mid-point: the global context, where Bhutan stands, and whether we are on track.', items:[
     ['09:00','09:30','Registration','','Arrival','OCASC / AFD'],
-    ['09:30','09:45','Opening of the Forum','Setting expectations and the significance of the Forum.','Ceremony',"Hon'ble Cabinet Secretary"],
-    ['09:45','10:15',"Keynote address by Hon'ble Prime Minister",'','Ceremony',''],
-    ['09:45','10:15','Overview and strategic direction','A recap of the 2025 Forum and what it achieved, and a mid-course reflection on the 13th FYP.','Plenary','DG, OCASC'],
-    ['10:15','10:45','Tea break and group photo','','Break',''],
-    ['10:45','11:45','Where the world is headed: opportunities and challenges','Where does Bhutan stand, and are we gearing up to take advantage?','Plenary','Guest speaker'],
+    ['09:30','09:40','Opening of the Forum','Setting expectations and the significance of the Forum.','Ceremony',"Hon'ble Cabinet Secretary"],
+    ['09:40','10:00',"Address by Hon'ble Prime Minister",'','Ceremony',''],
+    ['10:00','10:45','Keynote: where the world is headed','Where does Bhutan stand, and are we gearing up to take advantage?','Plenary','Guest speaker, Columbia University'],
+    ['10:45','11:00','Tea break and group photo','','Break',''],
+    ['11:00','11:45','Overview and strategic direction','A recap of the 2025 Forum and what it achieved, and a mid-course reflection on the 13th FYP.','Plenary','DG, OCASC'],
     ['11:45','12:30','Where are we right now?','The current macroeconomic and social status of the nation.','Plenary','SPD, OCASC'],
     ['12:30','13:30','Lunch','','Break',''],
     ['13:30','14:00','Are we on track? National level','Against the 13th FYP outcome indicators (2029), the 2034 strategic framework and 10x (2050).','Plenary','DG, OCASC'],
@@ -1340,20 +1340,20 @@ tick(); setInterval(tick, 30000);
   svg.innerHTML = s;
 })();
 
-/* ---------------- Phuentsholing photos under Venue (Wikimedia Commons, credited) ---------------- */
+/* ---------------- Phuentsholing photos under Venue (free licences, credited; see postcards/CREDITS.json) ---------------- */
 const POSTCARDS = [
-  { title:'The Bhutan Gate', src:'postcards/bhutan-gate.jpg', credit:'Christopher J. Fynn', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Bhutan_gate_Jaigaon_2.jpg' },
-  { title:'Palden Tashi Chholing Shedra', src:'postcards/shedra.jpg', credit:'Leoneix', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Palden_Tashi_Chholing_Shedra_01.jpg' },
-  { title:'Kharbandi Goenpa', src:'postcards/kharbandi.jpg', credit:'Bernard Gagnon', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Kharbandi_Gompa,_Phuentsholing_01.jpg' },
-  { title:'Phuentsholing from the hills', src:'postcards/town-from-hills.jpg', credit:'Pinakpani', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_03.jpg' },
-  { title:'The town prayer wheel', src:'postcards/prayer-wheel.jpg', credit:'Christopher J. Fynn', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Prayer_wheel_Phuntsholing,_Bhutan.jpg' },
-  { title:'Prayer flags above the town', src:'postcards/prayer-flags.jpg', credit:'Pinakpani', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_21.jpg' },
+  { title:'Palden Tashi Chholing Shedra', src:'postcards/shedra-roofs.jpg', credit:'Soham Kundu', licence:'Pexels',
+    link:'https://www.pexels.com/photo/decorative-bhutanese-temple-facade-in-phuentsholing-37846788/' },
+  { title:'Temple roofs at dusk', src:'postcards/temple-dusk.jpg', credit:'Soham Kundu', licence:'Pexels',
+    link:'https://www.pexels.com/photo/traditional-bhutanese-temple-architecture-in-phuentsholing-37828039/' },
+  { title:'Prayer flags', src:'postcards/flags-corridor.jpg', credit:'Soham Kundu', licence:'Pexels',
+    link:'https://www.pexels.com/photo/vibrant-prayer-flags-in-bhutanese-monastery-37845688/' },
+  { title:'Phuentsholing and the Amo Chhu', src:'postcards/town-amo-chhu.jpg', credit:'Christopher J. Fynn', licence:'CC BY 2.5',
+    link:'https://commons.wikimedia.org/wiki/File:Phuentsoling-051215.JPG' },
+  { title:'A gateway bell', src:'postcards/gateway-bell.jpg', credit:'Rama Krushna Behera', licence:'Unsplash',
+    link:'https://unsplash.com/photos/traditional-bhutanese-archway-with-prayer-flags-and-bell-9FQH0yftFnQ' },
+  { title:'The Bhutan Gate at night', src:'postcards/bhutan-gate-night.jpg', credit:'SingyeDzong', licence:'CC0',
+    link:'https://commons.wikimedia.org/wiki/File:Bhutan_Gate.jpg' },
 ];
 (function postcards(){
   const host = $('#postcards');
