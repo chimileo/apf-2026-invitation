@@ -328,17 +328,6 @@ section{scroll-margin-top:84px}
 .rm .rm-err{flex-basis:100%;color:var(--maroon)}
 .img-missing{display:grid;place-items:center;aspect-ratio:4/5;background:var(--band);color:var(--muted);font-size:13px;padding:12px;text-align:center}
 
-/* footer */
-.foot{position:relative;overflow:hidden;background:var(--panel);color:var(--panel-ink)}
-.foot-in{position:relative}
-.foot-cloud{position:absolute;right:-24px;top:16px;width:230px;aspect-ratio:200/140;transform:rotate(180deg);pointer-events:none}
-@media (max-width:600px){.foot-cloud{width:150px;right:-30px}}
-.foot-in{padding-block:44px calc(44px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
-.foot h2{font-family:var(--f-display);font-size:1.6rem;margin:0}
-.foot p{margin:6px 0 0;color:var(--panel-muted);font-size:14px;max-width:60ch}
-.foot p.foot-credit{font-size:12px;margin-top:10px}
-.foot-credit a{color:inherit}
-.foot .dz{font-family:var(--f-dz);font-size:22px;color:#e0b54a;margin:0 0 6px}
 
 /* feedback */
 .fb{display:grid;gap:24px;max-width:660px;margin-top:32px;background:var(--paper);border:1px solid var(--line);padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}
@@ -455,9 +444,6 @@ html.book-mode,html.book-mode body{height:100%;overflow:hidden}
 .book-mode .rb-pages > .page::after{content:attr(data-folio);display:block;width:max-content;margin:4px auto 0;padding:10px 0 40px;
   font:600 12px/1 var(--f-ui);letter-spacing:.2em;color:var(--kemar-text);font-variant-numeric:tabular-nums}
 .book-mode .page > .wrap{padding-top:18px}
-.book-mode .rb-pages > .page.page-back{background:var(--panel);display:flex;flex-direction:column}
-.book-mode .rb-pages > .page.page-back::before,.book-mode .rb-pages > .page.page-back::after{content:none}
-.book-mode .page-back .foot-in{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:48px}
 .book-mode .rb-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:4px 0 5px}
 .rb-btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;max-width:44%;padding:6px 8px;border:0;border-radius:4px;background:transparent;
   color:#f3e2b8;font:600 12px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
@@ -830,18 +816,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
         <div class="empty" id="fbEmpty" hidden><strong>No feedback yet</strong></div>
       </div>
     </section>
-  <footer class="foot page page-back" id="farewell" data-name="Farewell" data-folio="6">
-    <div class="dentil" aria-hidden="true"></div>
-    <svg class="foot-cloud" aria-hidden="true"><use href="#i-cloud"/></svg>
-    <div class="wrap foot-in">
-      <div>
-        <p class="dz" lang="dz">བཀྲ་ཤིས་བདེ་ལེགས།</p>
-        <h2>We look forward to welcoming you in Phuentsholing.</h2>
-        <p>Hosted by <span data-bind="hostShort">OCASC</span> · <span data-bind="venueName">Tashi Namgay Grand</span>, Phuentsholing</p>
-      </div>
-      <button type="button" class="btn on-panel" id="replay">See the entrance again</button>
-    </div>
-  </footer>
     <button type="button" class="rb-corner" id="rbCorner" aria-label="Turn to the next page"></button>
     </div>
     <nav class="rb-pager" aria-label="Pages">
@@ -1161,7 +1135,6 @@ const Entrance = (() => {
   }
   opener.addEventListener('click', open);
   $('#skipEntrance').addEventListener('click', e => { e.preventDefault(); finish(null, false); });
-  $('#replay').addEventListener('click', () => { window.scrollTo(0, 0); show(); });
   return { show, finish, isOpen: () => entered };
 })();
 
@@ -1952,7 +1925,7 @@ const PublicWall = (() => {
 
 /* ---------------- quick "Add a selfie" button ----------------
    Opens the phone's picker (camera or gallery) from anywhere on the page; steps aside
-   while the selfie section or the footer is on screen. */
+   while the selfie or feedback section is on screen. */
 (function fab(){
   const btn = $('#fabSelfie');
   btn.addEventListener('click', () => $('#selfieFile').click());
@@ -1963,7 +1936,7 @@ const PublicWall = (() => {
     ents.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
     btn.classList.toggle('is-away', seen.size > 0);
   }, { threshold: 0.15 });
-  io.observe($('#selfies')); io.observe($('#feedback')); io.observe($('.foot'));
+  io.observe($('#selfies')); io.observe($('#feedback'));
 })();
 
 /* ---------------- feedback (public website only) ----------------
