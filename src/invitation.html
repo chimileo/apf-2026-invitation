@@ -79,7 +79,7 @@ button{font:inherit}
 
 /* The book: a cream cover with a navy spine, like the Forum notebook. Sizes are in cqw (a
    hundredth of the book's width). The is-opening/is-zooming styles (the cover turning onto a
-   welcome page, then a zoom) are unused since 2026-12-07; the opening is .is-turning below. */
+   welcome page, then a zoom) are unused since 2026-12-07; the opening is .opener below. */
 .book-stage{position:relative;width:min(72vw, 46vh, 380px);aspect-ratio:3/4;container-type:inline-size;
   --shift:max(0px, min(50%, calc(50vw - 50% - 16px)));transition:transform 1.1s cubic-bezier(.6,0,.3,1)}
 @supports (height:1dvh){.book-stage{width:min(72vw, 46dvh, 380px)}}
@@ -137,29 +137,29 @@ button{font:inherit}
 .book-open:focus-visible{outline:none;box-shadow:0 0 0 .7cqw #fff3c4,0 0 0 1.4cqw rgba(217,166,43,.6)}
 .is-opening .book-open{visibility:hidden}
 
-/* The opening (2026-12-07): one tap turns the whole cover scene over like a page, from its left
-   edge, onto the invitation already lying underneath, so there is no cut. The cover lifts under the
-   finger, the turning page has a gilt edge and darkens as it turns, its shadow slides off the
-   invitation, gold dust lifts off the edge (Dust in the script) and the letter settles in like ink.
-   Timings match Entrance.open(): a 0.12 s lift, then a 1.15 s turn to just past edge-on (92°). */
-.entrance.is-turning{transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none;will-change:transform;
-  animation:sceneTurn 1.15s cubic-bezier(.5,.05,.35,1) .12s both}
-@keyframes sceneTurn{from{transform:perspective(var(--persp,2400px)) rotateY(0)}to{transform:perspective(var(--persp,2400px)) rotateY(-92deg)}}
-.is-turning .ent-hint,.is-turning .ent-top{opacity:0;transition:opacity .25s}
-.entrance.is-turning .b-cover{animation:none;transform:rotateY(-24deg);transition:transform .45s cubic-bezier(.3,.7,.3,1)}
-.entrance.is-turning .b-glow{opacity:1;transition-delay:0s}
-.ent-sheen{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
-  background:linear-gradient(90deg,rgba(4,10,24,.6),rgba(4,10,24,.2) 45%,rgba(255,236,190,.14) 80%,rgba(255,236,190,0) 92%,rgba(4,10,24,.3))}
-.is-turning .ent-sheen{animation:sheenIn 1.15s cubic-bezier(.5,.05,.35,1) .12s both}
-@keyframes sheenIn{from{opacity:0}to{opacity:1}}
-.entrance::after{content:"";position:absolute;top:0;bottom:0;right:0;z-index:7;width:4px;pointer-events:none;opacity:0;
-  background:linear-gradient(180deg,#b8862a,#f3d27a 30%,#d9a62b 55%,#f7e2a6 80%,#b8862a);box-shadow:-2px 0 6px rgba(0,0,0,.35)}
-.entrance.is-turning::after{opacity:1;transition:opacity .2s}
-.turn-cast{position:fixed;inset:0;z-index:49;pointer-events:none;visibility:hidden;opacity:0;
-  background:linear-gradient(90deg,rgba(8,16,36,.55),rgba(8,16,36,.2) 50%,rgba(8,16,36,.05))}
-.turn-cast.on{visibility:visible;animation:castAway 1.2s cubic-bezier(.5,.05,.35,1) .12s both}
-@keyframes castAway{from{opacity:1}to{opacity:0}}
-.dust{position:fixed;inset:0;z-index:51;width:100%;height:100%;pointer-events:none}
+/* The opening (2026-12-07; the owner asked for a seamless page turn, with the book turning, not
+   the screen): on tap the book comes up to fill the reading book's page while the night scene
+   dissolves into the site around it, then its cover turns open from the spine, like a page, onto
+   the invitation already lying underneath. The moving cover is .opener, a copy of the cover's face
+   sized in container units, so its design keeps its proportions at any size and matches the small
+   cover exactly at the start. Gold dust lifts off the turning edge (Dust in the script) and each
+   line of the invitation inks in as the cover uncovers it. Timings: GROW, TURN_AT, TURN in Entrance. */
+.entrance.is-lifting .b-cover{visibility:hidden;animation:none}
+.is-lifting .ent-hint,.is-lifting .ent-top{opacity:0;transition:opacity .25s}
+.opener{position:fixed;z-index:52;pointer-events:none;container-type:size;transform-origin:0 50%;will-change:transform;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 1.4cqmin 1.4cqmin 0;box-shadow:0 2cqmin 5cqmin rgba(0,0,0,.3)}
+.opener .b-front{border-radius:inherit;
+  background:linear-gradient(90deg,#0f1f3f 0,#1d3567 3cqmin,#14264a 6cqmin,#0b1730 6.6cqmin,rgba(0,0,0,0) 6.6cqmin),
+  linear-gradient(120deg,#f4ead2 0%,#fbf6ea 45%,#efe4cb 100%);box-shadow:inset 0 0 0 .25cqmin rgba(20,38,74,.08),inset -.6cqmin 0 1.4cqmin rgba(120,90,40,.14)}
+.opener .b-frame{inset:4.5cqmin 4.5cqmin 4.5cqmin 10.5cqmin;border-width:.35cqmin;outline-width:.15cqmin;outline-offset:-1.3cqmin}
+.opener .b-cloud{width:30cqmin;height:21cqmin}
+.opener .b-cloud.bl{left:11cqmin;bottom:5cqmin}
+.opener .b-cloud.tr{right:5cqmin;top:5cqmin}
+.opener .b-cover-in{inset:8cqmin 7cqmin 7cqmin 12.5cqmin;gap:min(3.2cqw,2.4cqh)}
+.opener .b-lockup{width:min(64cqw,48cqh)}
+.opener .b-when{font-size:min(4.4cqw,3.3cqh)}
+.opener .b-where{font-size:min(3.9cqw,2.93cqh)}
+.dust{position:fixed;inset:0;z-index:53;width:100%;height:100%;pointer-events:none}
 .ink-in .letter > :not(.letter-cloud),.ink-in .details > *{animation:inkIn .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.5s)}
 @keyframes inkIn{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
@@ -619,9 +619,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
     <p class="ent-hint"><span class="hint-dot" aria-hidden="true"></span>Tap to open</p>
   </div>
   <div class="ent-flash" aria-hidden="true"></div>
-  <span class="ent-sheen" aria-hidden="true"></span>
 </div>
-<div class="turn-cast" id="turnCast" aria-hidden="true"></div>
 
 <!-- ============ SITE ============ -->
 <div id="site">
@@ -1087,9 +1085,9 @@ const Sky = (() => {
   };
 })();
 
-/* ---------------- gold dust off the turning page (the opening, 2026-12-07) ----------------
-   A short-lived canvas over everything: specks spawn along the turning page's free edge, float a
-   little and fade. The edge's place on screen follows the .is-turning animation in the CSS. */
+/* ---------------- gold dust off the turning cover (the opening, 2026-12-07) ----------------
+   A short-lived canvas over everything: specks spawn along the turning cover's free edge, float a
+   little and fade. edgeX() follows the cover's turn in Entrance.open(). */
 const Dust = (() => {
   const bez = (x1, y1, x2, y2) => t => {   // a CSS cubic-bezier easing
     let u = t;
@@ -1101,8 +1099,14 @@ const Dust = (() => {
     }
     return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
   };
-  const ease = bez(.5, .05, .35, 1), COLORS = ['#f3d27a', '#d9a62b', '#fff1c1', '#e9c46a'];
-  function burst(persp, delay, turn){
+  const COLORS = ['#f3d27a', '#d9a62b', '#fff1c1', '#e9c46a'];
+  // Where the cover's free edge is on screen t ms after the tap. k is the turn: the page's box
+  // (left, top, w, h), its perspective, delay and duration, angle and easing (see Entrance.open()).
+  function edgeX(t, k){
+    const p = Math.min(1, Math.max(0, (t - k.delay) / k.turn)), th = k.ease(p) * k.angle * Math.PI / 180;
+    return k.left + k.w * Math.cos(th) * k.persp / (k.persp - k.w * Math.sin(th));
+  }
+  function burst(k){
     if (reduceMotion) return;
     const c = document.createElement('canvas'), g = c.getContext && c.getContext('2d');
     if (!g) return;
@@ -1113,11 +1117,11 @@ const Dust = (() => {
     let last = t0;
     function frame(now){
       const t = now - t0, dt = Math.min(48, now - last); last = now;
-      const p = (t - delay) / turn, x = edgeX(t, persp, delay, turn, W);
-      if (p > 0.04 && p < 0.92 && x > 0 && x < W + 40){
-        for (let k = 0; k < rate; k++) parts.push({ x: x + (Math.random() - 0.5) * 12, y: Math.random() * H,
+      const p = (t - k.delay) / k.turn, x = edgeX(t, k);
+      if (p > 0.04 && p < 0.9 && x > k.left && x < W + 40){
+        for (let n = 0; n < rate; n++) parts.push({ x: x + (Math.random() - 0.5) * 12, y: k.top + Math.random() * k.h,
           vx: Math.random() * 0.12 - 0.02, vy: -(0.01 + Math.random() * 0.05), r: 0.6 + Math.random() * 1.6,
-          life: 900 + Math.random() * 700, age: 0, tw: Math.random() * 6.283, col: COLORS[k % COLORS.length] });
+          life: 900 + Math.random() * 700, age: 0, tw: Math.random() * 6.283, col: COLORS[n % COLORS.length] });
       }
       g.clearRect(0, 0, W, H);
       for (let i = parts.length - 1; i >= 0; i--){
@@ -1130,51 +1134,50 @@ const Dust = (() => {
         g.globalAlpha = a; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
       }
       g.globalAlpha = 1;
-      if ((t > delay + turn && !parts.length) || t > 4000){ c.remove(); return; }
+      if ((t > k.delay + k.turn && !parts.length) || t > k.delay + k.turn + 3000){ c.remove(); return; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
-  // Where the turning page's free edge is on screen t ms after the tap: it turns 92° about the
-  // left edge, seen through perspective(persp) from that edge (see sceneTurn in the CSS).
-  function edgeX(t, persp, delay, turn, W){
-    const p = Math.min(1, Math.max(0, (t - delay) / turn)), th = ease(p) * 92 * Math.PI / 180;
-    return W * Math.cos(th) * persp / (persp - W * Math.sin(th));
-  }
-  return { burst, edgeX };
+  return { burst, edgeX, bez };
 })();
 
 /* ---------------- entrance controller ---------------- */
 let entered = false;
 const Entrance = (() => {
-  const ent = $('#entrance'), site = $('#site'), opener = $('#openBook'), cast = $('#turnCast');
-  const STEPS = ['is-opening', 'is-zooming', 'is-gone', 'is-turning'];
-  const LIFT = 120, TURN = 1150;   // ms; the same as .is-turning in the CSS
-  // Each of the invitation's lines settles in as the turning page uncovers it: when the page's
-  // edge is two-thirds across the line, a little later for each line down its column.
-  function timeInk(persp){
-    const W = innerWidth;
-    $$('.letter > :not(.letter-cloud), .details > *').forEach(el => {
-      const r = el.getBoundingClientRect(), x = r.left + r.width * 0.65;
-      let t = LIFT;
-      while (t < LIFT + TURN && Dust.edgeX(t, persp, LIFT, TURN, W) > x) t += 10;
-      const row = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.style.setProperty('--d', Math.max(0, t - 120 + row * 55) + 'ms');
-    });
-  }
-  let timers = [], state = 'closed';
+  const ent = $('#entrance'), site = $('#site'), opener = $('#openBook');
+  const STEPS = ['is-opening', 'is-zooming', 'is-gone', 'is-lifting'];
+  // The opening, in ms after the tap: the book grows to the page for GROW, and its cover turns
+  // from TURN_AT for TURN, through ANGLE degrees, with the reading book's page-turn easing.
+  const GROW = 650, TURN_AT = 560, TURN = 1000, ANGLE = 95, EASE = [.45, .05, .3, 1];
+  let timers = [], state = 'closed', cover = null;
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const lock = v => document.documentElement.classList.toggle('locked', v);
+  // Each of the invitation's lines settles in as the cover uncovers it: when the cover's edge is
+  // most of the way across the line, a little later for each line down its column.
+  function timeInk(k){
+    $$('.letter > :not(.letter-cloud), .details > *').forEach(el => {
+      const r = el.getBoundingClientRect(), x = r.left + r.width * 0.8;
+      let t = k.delay;
+      while (t < k.delay + k.turn && Dust.edgeX(t, k) > x) t += 10;
+      const row = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.setProperty('--d', Math.max(0, t - 200 + row * 45) + 'ms');
+    });
+  }
+  function dropCover(){
+    if (cover){ cover.remove(); cover = null; }
+    const pages = $('#rbPages'); if (pages) pages.classList.remove('flip-fwd');
+  }
   function show(){
-    clear(); state = 'closed'; entered = false;
-    ent.classList.remove(...STEPS); ent.hidden = false; cast.classList.remove('on');
+    clear(); dropCover(); state = 'closed'; entered = false;
+    ent.classList.remove(...STEPS); ent.hidden = false;
     lock(true); site.setAttribute('inert', ''); site.classList.remove('site-in', 'ink-in');
     Sky.start();
     requestAnimationFrame(() => { try { opener.focus({ preventScroll: true }); } catch (e) {} });
   }
   function finish(target, animate){
-    clear(); state = 'open'; entered = true;
-    ent.hidden = true; cast.classList.remove('on'); lock(false); site.removeAttribute('inert'); Sky.stop();
+    clear(); dropCover(); state = 'open'; entered = true;
+    ent.hidden = true; lock(false); site.removeAttribute('inert'); Sky.stop();
     if (BookNav.on){
       BookNav.go(target || 'invitation', false); window.scrollTo(0, 0);
       if (animate){ site.classList.remove('site-in'); void site.offsetWidth; site.classList.add('site-in'); BookNav.hint(); }
@@ -1188,27 +1191,40 @@ const Entrance = (() => {
   }
   function open(){
     if (state !== 'closed') return; state = 'opening';
-    // One tap turns the whole cover scene over like a page (from its left edge) onto the
-    // invitation, which is already in place underneath: the reading book at its first page. The
-    // owner asked for this on 2026-12-07, after dropping the "Welcome to the Annual Planning Forum
-    // 2026" page. With reduced motion the cover simply fades.
+    // One tap: the book comes up to fill the reading book's page while the night scene dissolves
+    // into the site, then its cover turns open from the spine onto the invitation, which is already
+    // in place underneath (the reading book at its first page). The owner asked for this on
+    // 2026-12-07, after dropping the "Welcome to the Annual Planning Forum 2026" page: the book
+    // turns, not the whole screen. With reduced motion, or without the reading book, it fades.
     Sound.play();
-    if (reduceMotion){
+    const pages = BookNav.on ? $('#rbPages') : null;
+    if (reduceMotion || !pages || !Element.prototype.animate){
       ent.classList.add('is-gone');
       timers.push(setTimeout(() => finish(null, false), 250));
       return;
     }
-    const persp = Math.round(innerWidth * 3 + 400);   // deep enough that the near edge never reaches the eye
-    ent.style.setProperty('--persp', persp + 'px');
-    if (BookNav.on) BookNav.go('invitation', false);
-    window.scrollTo(0, 0);
-    timeInk(persp);
+    BookNav.go('invitation', false); window.scrollTo(0, 0);
+    const a = $('.book-stage').getBoundingClientRect(), b = pages.getBoundingClientRect();
+    const k = { left: b.left, top: b.top, w: b.width, h: b.height, persp: Math.round(b.width * 3 + 400),
+      delay: TURN_AT, turn: TURN, angle: ANGLE, ease: Dust.bez(...EASE) };
+    // The moving cover: a copy of the small cover's face, laid exactly over it.
+    cover = document.createElement('div'); cover.className = 'opener'; cover.setAttribute('aria-hidden', 'true');
+    cover.appendChild($('.b-cover .b-front').cloneNode(true));
+    const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    Object.assign(cover.style, box(a));
+    document.body.appendChild(cover);
+    ent.classList.add('is-lifting', 'is-gone');
+    cover.animate([box(a), box(b)], { duration: GROW, easing: 'cubic-bezier(.6,0,.25,1)', fill: 'forwards' });
+    const turn = d => ({ transform: 'perspective(' + k.persp + 'px) rotateY(' + d + 'deg)' });
+    cover.animate([turn(0), turn(-ANGLE)], { delay: TURN_AT, duration: TURN, easing: 'cubic-bezier(' + EASE.join(',') + ')', fill: 'forwards' });
+    const shade = cover.querySelector('.b-shade');   // the cover darkens as it turns away
+    if (shade) shade.animate([{ opacity: 0 }, { opacity: 1 }], { delay: TURN_AT, duration: TURN * 0.6, easing: 'ease-in', fill: 'forwards' });
+    timers.push(setTimeout(() => pages.classList.add('flip-fwd'), TURN_AT));   // its shadow slides off the page
+    timeInk(k);
     site.classList.remove('ink-in'); void site.offsetWidth; site.classList.add('ink-in');
-    cast.classList.add('on');
-    ent.classList.add('is-turning');
-    Dust.burst(persp, LIFT, TURN);
-    timers.push(setTimeout(() => { finish(null, false); BookNav.hint(); }, LIFT + TURN + 50));
-    setTimeout(() => { if (entered) site.classList.remove('ink-in'); }, 3000);
+    Dust.burst(k);
+    timers.push(setTimeout(() => { finish(null, false); BookNav.hint(); }, TURN_AT + TURN + 30));
+    setTimeout(() => { if (entered) site.classList.remove('ink-in'); }, TURN_AT + TURN + 2000);
   }
   opener.addEventListener('click', open);
   $('#skipEntrance').addEventListener('click', e => { e.preventDefault(); finish(null, false); });

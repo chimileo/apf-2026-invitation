@@ -126,12 +126,14 @@ width (375 px) before asking for review.
   book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
   `#feedback` skip it. (The "See the entrance again" button was on the Farewell page, removed on
   2026-12-04.) One tap on
-  the cover opens the invitation (2026-12-07, the owner asked for a seamless page flip): the cover
-  lifts, then the whole night scene turns over like a page from its left edge (`.is-turning`, 1.15 s)
-  onto the invitation, which is already in place underneath (the reading book at page 1). The
-  turning page has a gilt edge and darkens, its shadow slides off the invitation (`.turn-cast`),
-  gold dust lifts off the edge (`Dust`), and each line of the invitation inks in as the page
-  uncovers it (`.ink-in`, timed in `timeInk()`). With reduced motion the cover just fades.
+  the cover opens the invitation (2026-12-07, the owner asked for a seamless page flip in which the
+  book turns, not the whole screen): the book comes up to fill the reading book's page while the
+  night scene dissolves into the site, then its cover turns open from the spine like a page onto the
+  invitation, which is already in place underneath (the reading book at page 1). The moving cover is
+  `.opener`, a copy of the cover's face sized in container units so it keeps its proportions at any
+  size. The cover darkens as it turns, its shadow slides off the page (`flip-fwd`), gold dust lifts
+  off its edge (`Dust`), and each line of the invitation inks in as the cover uncovers it (`.ink-in`,
+  timed in `timeInk()`). With reduced motion the cover just fades.
   The owner removed the "Welcome to the Annual Planning Forum 2026" page the cover used to turn onto
   on 2026-12-07; the old cover-turn styles (`is-opening`, `is-zooming`) are kept, unused (restore
   the welcome page from the commit before "Open the invitation with one tap").
@@ -142,8 +144,7 @@ width (375 px) before asking for review.
   `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Turning the
   reading book's pages is silent: the organisers said on 2026-12-02 that a sound on every page is
   not needed (there was a `page-flip.mp3` before that). The opening's timing
-  is `LIFT`/`TURN` in `Entrance.open()`, the `.is-turning` CSS and the 92° in `Dust.edgeX()`;
-  change them together. The organisers asked for
+  is `GROW`, `TURN_AT`, `TURN`, `ANGLE` and `EASE` at the top of `Entrance`. The organisers asked for
   no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
