@@ -126,18 +126,22 @@ width (375 px) before asking for review.
   book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
   `#feedback` skip it. (The "See the entrance again" button was on the Farewell page, removed on
   2026-12-04.) One tap on
-  the cover opens the invitation: the cover fades away (0.6 s) onto the reading book's first page.
-  The owner removed the "Welcome to the Annual Planning Forum 2026" page the cover used to turn onto
-  on 2026-12-07; the cover-turn styles (`is-opening`, `is-zooming`) are kept, unused, in case it
-  comes back (restore the welcome page from the commit before "Open the invitation with one tap").
+  the cover opens the invitation, as the owner described it on 2026-12-07: the small book's cover
+  turns open in place (`is-opening`), light blooms from the opened page (`.b-light`, with soft rays
+  turning behind the book, `.b-rays`), the view zooms into the bright page until the screen is all
+  light (`is-zooming`, `.ent-flash`), then the site fades and zooms in out of it (`.site-in`). The
+  owner turned down a whole-screen page turn and the cover growing straight into the site. With
+  reduced motion the cover just fades. The opened page is blank: the owner removed the "Welcome to
+  the Annual Planning Forum 2026" page on 2026-12-07 (restore it from the commit before "Open the
+  invitation with one tap").
   The organisers removed an extra "Invitation" title page on 2026-12-02. A maroon ribbon marker hangs from the book. The organisers
   removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
   "Planning Forum". Sound: `public/sound/page-turn.mp3` (the entrance: played as the cover opens),
   synthesised by `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by an
   `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Turning the
   reading book's pages is silent: the organisers said on 2026-12-02 that a sound on every page is
-  not needed (there was a `page-flip.mp3` before that). The entrance timing
-  is in `Entrance.open()` and the `.entrance` opacity transition; change them together. The organisers asked for
+  not needed (there was a `page-flip.mp3` before that). The opening's timing
+  is `ZOOM_AT`, `REVEAL_AT` and `FADE` in `Entrance`, with the `is-opening`/`is-zooming` transitions. The organisers asked for
   no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
