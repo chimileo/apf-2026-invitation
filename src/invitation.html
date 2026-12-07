@@ -865,14 +865,14 @@ const EVENT = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tashi%20Namgay%20Grand%2C%20Phuentsholing%2C%20Bhutan',
   albumUrl: '',                       // optional: a shared photo album link for selfies
   startUtc: '20261213T030000Z',       // 09:00 Bhutan time, Sun 13 Dec
-  endUtc:   '20261215T113000Z',       // 17:30 Bhutan time, Tue 15 Dec (closing remarks end)
-  dayEndUtc: '20261213T113000Z',      // 17:30 Bhutan time on the first day (calendar entries repeat daily)
+  endUtc:   '20261215T110000Z',       // 17:00 Bhutan time, Tue 15 Dec (closing remarks end)
+  dayEndUtc: '20261213T111500Z',      // 17:15 Bhutan time, the latest finish (Day 1); calendar entries repeat daily
   days: 3,
   // Public selfie wall (Supabase). Both values are public by design; see supabase/README.md.
   supabaseUrl: 'https://ideatzqzxzvycomnvcgr.supabase.co',
   supabaseKey: 'sb_publishable_joSBZx2-2z8nnzUr3e7ghw_peyhPubV',
   start: Date.parse('2026-12-13T09:00:00+06:00'),
-  end:   Date.parse('2026-12-15T17:30:00+06:00'),
+  end:   Date.parse('2026-12-15T17:00:00+06:00'),
   // Feedback is open now and closes at the end of December, Bhutan time
   // (supabase/feedback.sql stops accepting replies at the same moment).
   feedbackUntil: Date.parse('2027-01-01T00:00:00+06:00'),
@@ -890,8 +890,7 @@ const AGENDA = [
     ['10:45','11:00','Tea break and group photo','','Break',''],
     ['11:00','11:45','Overview and strategic direction','A recap of the 2025 Forum and what it achieved, and a mid-course reflection on the 13th FYP.','Plenary','DG, OCASC'],
     ['11:45','12:30','Where are we right now?','The current macroeconomic and social status of the nation.','Plenary','SPD, OCASC'],
-    ['12:30','13:30','Lunch','','Break',''],
-    ['13:30','14:00','Are we on track? National level','Against the 13th FYP outcome indicators (2029), the 2034 strategic framework and 10x (2050).','Plenary','DG, OCASC'],
+    ['12:30','14:00','Lunch','','Break',''],
     ['14:00','15:00','Are we on track? Economic Cluster','Joint agency presentations on the Economic Cluster’s progress, focusing on results and delivery: funding, capacity, and policy and tool gaps.','Plenary','Economic Cluster lead: MoICE'],
     ['15:00','15:45','Are we on track? Social Cluster','Joint agency presentations on the Social Cluster’s progress, focusing on results and delivery: funding, capacity, and policy and tool gaps.','Plenary','Social Cluster lead'],
     ['15:45','16:00','Tea break','','Break',''],
@@ -920,13 +919,12 @@ const AGENDA = [
     ['10:30','10:45','Tea break','','Break',''],
     ['10:45','13:00','AI capability building, part II','Hands-on application to PPD tasks.','Working session','Guest facilitator, Pelsung'],
     ['13:00','14:00','Lunch','','Break',''],
-    ['14:00','14:45','Diamond Strategy: positioning GMC and RGoB for integrated development','','Plenary','RCSC and OCASC'],
-    ['14:30','15:00','Sensitisation on the draft National Human Capital Development Plan','','Plenary','Bhutan Innovation Lab'],
+    ['14:00','14:45','Sensitisation on the draft National Human Capital Development Plan','','Plenary','Bhutan Innovation Lab'],
+    ['14:45','15:00','Voices of Planning Officers and the future of planning: fishbowl','The bottlenecks to clear to make sure we get there: an open floor for planning officers.','Working session','OCASC'],
     ['15:00','15:15','Tea break','','Break',''],
-    ['15:15','15:30','Sensitisation on the draft National Human Capital Development Plan (continued)','','Plenary','Bhutan Innovation Lab'],
-    ['16:00','16:45','Voices of Planning Officers and the future of planning: fishbowl','The bottlenecks to clear to make sure we get there: an open floor for planning officers.','Working session','Facilitator: OCASC'],
-    ['16:45','17:00','Way forward','Consolidated takeaways and commitments from the three days.','Plenary','OCASC'],
-    ['17:00','17:30','Closing remarks','','Ceremony','OCASC'],
+    ['15:15','16:30','Voices of Planning Officers and the future of planning: fishbowl (continued)','','Working session','OCASC'],
+    ['16:30','16:50','Way forward','Consolidated takeaways and commitments from the three days.','Plenary','OCASC'],
+    ['16:50','17:00','Closing remarks','','Ceremony','OCASC'],
   ]},
 ];
 
@@ -2006,7 +2004,7 @@ const PublicWall = (() => {
   // "Most valuable" lists the sessions other than the AI ones, which have their own question.
   const best = $('#fbBest');
   AGENDA.forEach((d, i) => {
-    const items = d.items.filter(it => !['Break', 'Arrival', 'Social'].includes(it[4]) && !/^AI capability/i.test(it[2]));
+    const items = d.items.filter(it => !['Break', 'Arrival', 'Social'].includes(it[4]) && !/^AI capability/i.test(it[2]) && !/\(continued\)$/.test(it[2]));
     best.append(el('optgroup', { label: 'Day ' + (i + 1) + ' · ' + d.dow + ' ' + d.num + ' Dec' }, items.map(it => el('option', { value: it[2].slice(0, 200), text: it[2] }))));
   });
 
