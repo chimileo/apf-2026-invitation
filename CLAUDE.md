@@ -126,17 +126,14 @@ width (375 px) before asking for review.
   book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
   `#feedback` skip it. (The "See the entrance again" button was on the Farewell page, removed on
   2026-12-04.) One tap on
-  the cover opens the invitation (2026-12-07, the owner asked for a seamless page flip in which the
-  book turns, not the whole screen): the book comes up to fill the reading book's page while the
-  night scene dissolves into the site, then its cover turns open from the spine like a page onto the
-  invitation, which is already in place underneath (the reading book at page 1). The moving cover is
-  `.opener`, a copy of the cover's face sized in container units so it keeps its proportions at any
-  size. The cover darkens as it turns, its shadow slides off the page (`flip-fwd`), gold dust lifts
-  off its edge (`Dust`), and each line of the invitation inks in as the cover uncovers it (`.ink-in`,
-  timed in `timeInk()`). With reduced motion the cover just fades.
-  The owner removed the "Welcome to the Annual Planning Forum 2026" page the cover used to turn onto
-  on 2026-12-07; the old cover-turn styles (`is-opening`, `is-zooming`) are kept, unused (restore
-  the welcome page from the commit before "Open the invitation with one tap").
+  the cover opens the invitation, as the owner described it on 2026-12-07: the small book's cover
+  turns open in place (`is-opening`), light blooms from the opened page (`.b-light`, with soft rays
+  turning behind the book, `.b-rays`), the view zooms into the bright page until the screen is all
+  light (`is-zooming`, `.ent-flash`), then the site fades and zooms in out of it (`.site-in`). The
+  owner turned down a whole-screen page turn and the cover growing straight into the site. With
+  reduced motion the cover just fades. The opened page is blank: the owner removed the "Welcome to
+  the Annual Planning Forum 2026" page on 2026-12-07 (restore it from the commit before "Open the
+  invitation with one tap").
   The organisers removed an extra "Invitation" title page on 2026-12-02. A maroon ribbon marker hangs from the book. The organisers
   removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
   "Planning Forum". Sound: `public/sound/page-turn.mp3` (the entrance: played as the cover opens),
@@ -144,7 +141,7 @@ width (375 px) before asking for review.
   `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Turning the
   reading book's pages is silent: the organisers said on 2026-12-02 that a sound on every page is
   not needed (there was a `page-flip.mp3` before that). The opening's timing
-  is `GROW`, `TURN_AT`, `TURN`, `ANGLE` and `EASE` at the top of `Entrance`. The organisers asked for
+  is `ZOOM_AT`, `REVEAL_AT` and `FADE` in `Entrance`, with the `is-opening`/`is-zooming` transitions. The organisers asked for
   no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
