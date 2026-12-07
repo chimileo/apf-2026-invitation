@@ -141,7 +141,7 @@ width (375 px) before asking for review.
   `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Turning the
   reading book's pages is silent: the organisers said on 2026-12-02 that a sound on every page is
   not needed (there was a `page-flip.mp3` before that). The opening's timing
-  is `ZOOM_AT`, `REVEAL_AT` and `FADE` in `Entrance`, with the `is-opening`/`is-zooming` transitions. The organisers asked for
+  is `ZOOM_AT`, `REVEAL_AT` and `FADE` in `Entrance`, with the `is-opening`/`is-zooming` transitions. The cover turns in 1.8 s at an even pace (the owner found 1 s too fast on 2026-12-07). The organisers asked for
   no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
