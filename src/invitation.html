@@ -57,7 +57,7 @@ button{font:inherit}
 :focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
 
 /* =================== ENTRANCE: a book that opens (fixed colours) =================== */
-.entrance{position:fixed;inset:0;z-index:50;background:#0b1730;color:#f8f1e3;overflow:hidden;display:flex;flex-direction:column;transition:opacity .9s ease}
+.entrance{position:fixed;inset:0;z-index:50;background:#0b1730;color:#f8f1e3;overflow:hidden;display:flex;flex-direction:column;transition:opacity .6s ease}
 .entrance.is-gone{opacity:0;pointer-events:none}
 .sky{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity 1.2s ease}
 .ent-top{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -133,16 +133,6 @@ button{font:inherit}
 .b-cover .b-back{background:radial-gradient(circle,rgba(217,166,43,.3) 0 .5cqw,transparent .6cqw) 0 0/7cqw 7cqw,linear-gradient(270deg,#0a152c 0,#14264a 9%,#172b55 100%);
   box-shadow:inset 0 0 0 2cqw #14264a,inset 0 0 0 2.35cqw #d9a62b}
 .b-knot{position:absolute;left:50%;top:50%;width:38cqw;height:38cqw;transform:translate(-50%,-50%);color:#d9a62b}
-.b-welcome{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;text-align:center;color:#14264a;
-  opacity:0;transform:translateY(2.5cqw);transition:opacity .7s ease .5s,transform .7s ease .5s}
-.b-welcome p{margin:0}
-.is-opening .b-welcome{opacity:1;transform:none}
-.bw-pre{font:italic 400 7.6cqw/1.1 var(--f-prose);color:#45517a}
-.bw-title{font:700 11cqw/1.1 var(--f-ui);letter-spacing:.05em;text-transform:uppercase}
-.bw-title span{display:block;letter-spacing:.3em;margin-right:-.3em}
-.bw-title small{display:block;font-size:.42em;font-weight:600;letter-spacing:.42em;margin:0 -.42em .4em 0}
-.bw-year{margin-top:1cqw!important;display:flex;align-items:center;gap:3cqw;font:600 8cqw/1 var(--f-ui);letter-spacing:.14em;color:#b8861c}
-.bw-year::before,.bw-year::after{content:"";width:12cqw;height:.4cqw;background:#d9a62b}
 .book-open{position:absolute;inset:0;z-index:6;margin:0;padding:0;border:0;background:transparent;cursor:pointer;border-radius:0 1.4cqw 1.4cqw 0;-webkit-tap-highlight-color:transparent}
 .book-open:focus-visible{outline:none;box-shadow:0 0 0 .7cqw #fff3c4,0 0 0 1.4cqw rgba(217,166,43,.6)}
 .is-opening .book-open{visibility:hidden}
@@ -517,7 +507,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
   .b-shade,.b-page::after{animation:none!important}
   .book-stage{transition:none}
   .is-opening .book-stage,.is-zooming .book-stage{transform:none}
-  .b-welcome{transition:opacity .45s ease;transform:none}
   .pc-frame:hover{transform:none}
 }
 </style>
@@ -569,11 +558,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
           <span class="b-frame"></span>
           <svg class="b-cloud bl"><use href="#i-cloud"/></svg>
           <svg class="b-cloud tr"><use href="#i-cloud"/></svg>
-          <div class="b-welcome">
-            <p class="bw-pre">Welcome to the</p>
-            <p class="bw-title"><small>Annual</small>Planning<span>Forum</span></p>
-            <p class="bw-year">2026</p>
-          </div>
         </div>
         <span class="b-ribbon"></span>
         <div class="b-leaf b-cover">
@@ -608,7 +592,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
     </div>
     <p class="ent-hint"><span class="hint-dot" aria-hidden="true"></span>Tap to open</p>
   </div>
-  <p class="visually-hidden" id="welcomeLive" aria-live="polite"></p>
   <div class="ent-flash" aria-hidden="true"></div>
 </div>
 
@@ -1079,14 +1062,14 @@ const Sky = (() => {
 /* ---------------- entrance controller ---------------- */
 let entered = false;
 const Entrance = (() => {
-  const ent = $('#entrance'), site = $('#site'), opener = $('#openBook'), live = $('#welcomeLive');
+  const ent = $('#entrance'), site = $('#site'), opener = $('#openBook');
   const STEPS = ['is-opening', 'is-zooming', 'is-gone'];
   let timers = [], state = 'closed';
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const lock = v => document.documentElement.classList.toggle('locked', v);
   function show(){
     clear(); state = 'closed'; entered = false;
-    ent.classList.remove(...STEPS); ent.hidden = false; live.textContent = '';
+    ent.classList.remove(...STEPS); ent.hidden = false;
     lock(true); site.setAttribute('inert', ''); site.classList.remove('site-in');
     Sky.start();
     requestAnimationFrame(() => { try { opener.focus({ preventScroll: true }); } catch (e) {} });
@@ -1107,14 +1090,13 @@ const Entrance = (() => {
   }
   function open(){
     if (state !== 'closed') return; state = 'opening';
+    // One tap opens the invitation: the cover fades away onto the reading book's first page, with
+    // the page-turn sound (sound/page-turn.mp3). The organisers dropped the cover turning onto a
+    // "Welcome to the Annual Planning Forum 2026" page on 2026-12-07; the is-opening/is-zooming
+    // styles for that turn are kept, unused, in case it comes back.
     Sound.play();
-    ent.classList.add('is-opening'); live.textContent = 'Welcome to the Annual Planning Forum 2026';
-    // The cover turns (0–1 s) onto the welcome page, which rests until 3.6 s before the view moves
-    // into the book. sound/page-turn.mp3 (tools/page-turn-sound.html) is the cover turning.
-    const at = reduceMotion ? [3000, 3500, 4100] : [3600, 4300, 4900];
-    timers.push(setTimeout(() => ent.classList.add('is-zooming'), at[0]));
-    timers.push(setTimeout(() => ent.classList.add('is-gone'), at[1]));
-    timers.push(setTimeout(() => finish(null, true), at[2]));
+    ent.classList.add('is-gone');
+    timers.push(setTimeout(() => { finish(null, false); BookNav.hint(); }, reduceMotion ? 250 : 650));
   }
   opener.addEventListener('click', open);
   $('#skipEntrance').addEventListener('click', e => { e.preventDefault(); finish(null, false); });

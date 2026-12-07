@@ -125,17 +125,19 @@ width (375 px) before asking for review.
 - The book greets every visit (the organisers chose an entrance on every visit on 2026-11-30, and a
   book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
   `#feedback` skip it. (The "See the entrance again" button was on the Farewell page, removed on
-  2026-12-04.) Tapping
-  the cover turns it (with its board edge and moving light) onto "Welcome to the Annual Planning
-  Forum 2026", which rests until 3.6 s; then the view moves into the reading book (the organisers
-  removed an extra "Invitation" title page on 2026-12-02). A maroon ribbon marker hangs from the book. The organisers
+  2026-12-04.) One tap on
+  the cover opens the invitation: the cover fades away (0.6 s) onto the reading book's first page.
+  The owner removed the "Welcome to the Annual Planning Forum 2026" page the cover used to turn onto
+  on 2026-12-07; the cover-turn styles (`is-opening`, `is-zooming`) are kept, unused, in case it
+  comes back (restore the welcome page from the commit before "Open the invitation with one tap").
+  The organisers removed an extra "Invitation" title page on 2026-12-02. A maroon ribbon marker hangs from the book. The organisers
   removed the Dzongkha greeting page on 2026-12-02; always say "Annual Planning Forum", never just
-  "Planning Forum". Sound: `public/sound/page-turn.mp3` (the entrance: the cover turning),
+  "Planning Forum". Sound: `public/sound/page-turn.mp3` (the entrance: played as the cover opens),
   synthesised by `tools/page-turn-sound.html` and converted with `tools/wav_to_mp3.py`, played by an
   `<audio>` element so it plays at media volume and with an iPhone's silent switch on. Turning the
   reading book's pages is silent: the organisers said on 2026-12-02 that a sound on every page is
   not needed (there was a `page-flip.mp3` before that). The entrance timing
-  is the `at` list in `Entrance.open()`; change it and the sound together. The organisers asked for
+  is in `Entrance.open()` and the `.entrance` opacity transition; change them together. The organisers asked for
   no door sound and no bell. A real lingm (Bhutanese bamboo flute) was wanted earlier but is on
   hold: no openly licensed recording exists (RTB45's Freesound "Thimphu Musical Instrument Market"
   is tagged lingm but is a jaling; Shejun Agency's recordings need their permission).
