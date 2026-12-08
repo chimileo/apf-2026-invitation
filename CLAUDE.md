@@ -21,6 +21,9 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 - Host: Office of Cabinet Affairs and Strategic Coordination (OCASC).
 - Opening dinner: Sunday 13 December, 6:30 PM at the venue, for all participants (added
   2026-12-02; in `AGENDA` Day 1 and the details list).
+- Invitation page (2026-12-08, the owner): "The Office of Cabinet Affairs and Strategic Coordination
+  (OCASC) presents" above the title (was "requests your presence at the"), and no "With warm
+  regards" sign-off.
 - Dress: "National dress" only. The organisers asked not to mention kabney or rachu.
 - Writing style the organisers asked for (2026-11-30): officers don't want explanations.
   Keep labels and messages short, no explanatory paragraphs or how-to boxes; add text only
@@ -33,17 +36,19 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   session; Day 3 has no Diamond Strategy session, the human capital plan 14:00–14:45, the fishbowl
   14:45–15:00 and 15:15–16:30, way forward 16:30–16:50, closing 16:50–17:00 (the doc's closing lead
   "UNDPDG, OCASC" is shown as OCASC). A session split by a break repeats with "(continued)", which
-  the feedback form's session list leaves out. Where the doc names people, the site
-  shows only their office or organisation, and "TBC" names become the role (e.g. "Guest speaker").
+  the feedback form's session list leaves out. Guest speakers are shown by name (see Leads below);
+  OCASC's own presenters are shown by office, and "TBC" names become the role (e.g. "Guest speaker").
 - Look (2026-12-01): OCASC's logo file sets the theme. Colours navy #14264A, gold #D9A62B and cream
   #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it
   Bhutanese. The logo is the Royal Government emblem (`public/brand/emblem.png`, from that file)
   above ANNUAL / PLANNING / FORUM / 2026, drawn as SVG on the book cover.
 - Selfie frame: "ANNUAL PLANNING FORUM 2026", the dates (13–15 December 2026) and the venue
   (Tashi Namgay Grand, Phuentsholing). No Dzongkha line, no "for Planning Officers". The entrance must not say "cordially invited".
-- Leads are shown as offices or roles only (OCASC, DG OCASC, RCSC, DMDF MoF and so on).
-  The organisers decided: no individual names, and nothing marked TBC or left blank in the
-  draft, until speakers are confirmed. Leave the lead empty rather than guess.
+- Leads: on 2026-12-08 the owner asked for the guest speakers' names from the doc (Dr. Jeffrey D.
+  Sachs, Columbia University; Jagjeet Sareen, Dalberg; Yeshey Lhendup, DMDF, MoF; Adrian Kogl,
+  Pelsung; the doc spells Sachs "Jeffery") and for the RCSC session's lead to stay blank. Everyone
+  else is shown by office or role (OCASC, DG OCASC, SPD OCASC and so on). Nothing marked TBC;
+  leave the lead empty rather than guess.
 
 ## Layout
 
@@ -70,7 +75,7 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 - `public/og.jpg` is the link-preview picture: a 1200×630 screenshot of the closed book. Retake it
   when the cover changes (dates, venue), e.g. with
   `msedge --headless=new --window-size=1200,630 --virtual-time-budget=4000 --screenshot=og.png http://localhost:8000/`.
-- `public/` is copied to the site as is (link-preview picture, emblem, sound, fonts, postcards).
+- `public/` is copied to the site as is (link-preview picture, emblem, sound, fonts).
 - `build.py` joins head + page into `_site/index.html`, uses the bundled
   fonts, and writes `_site/apf-2026.ics` (one calendar entry per Forum day) from `EVENT`
   (`startUtc`, `dayEndUtc`, `days`, venue, host). It fails the build on mistakes, so run it
@@ -106,8 +111,7 @@ width (375 px) before asking for review.
   - no `<!doctype>`, `<html>`, `<head>` or `<body>` tags in it (`build.py` enforces this);
   - no new external scripts, stylesheets, images or fetches to other sites. Only Google Fonts
     is loaded from outside. Draw graphics inline (SVG/canvas) or put files in `public/`
-    (files the page uses, like `public/postcards/`, must also be published alongside the
-    claude.ai artifact);
+    (files the page uses must also be published alongside the claude.ai artifact);
   - no `alert()`, `confirm()` or `prompt()`; build confirmations into the page.
 - The page runs in two modes. When `window.claude` exists (claude.ai), the selfie wall uses
   claude.ai storage. On the public site it does not exist:
@@ -154,7 +158,7 @@ width (375 px) before asking for review.
 - The reading book (2026-12-02, the organisers asked for less scrolling and a book feel): on modern
   browsers (`MODERN`) the site is a book of pages inside a navy cover board instead of one long
   scroll. The pages are the children of `#rbPages` with class `page`, in order: Invitation, Agenda,
-  Venue, Selfie wall and Feedback. The owner removed the navy "Farewell" back page (the old footer,
+  Feedback, Venue and Selfie wall (the owner moved Feedback between Agenda and Venue on 2026-12-08). The owner removed the navy "Farewell" back page (the old footer,
   with "See the entrance again") on 2026-12-04; restore it from the commit before "Remove the
   Farewell page" if they want it back. `BookNav` in the
   script turns pages with a page-flip animation (no sound) from the menu tabs, the pager under the
@@ -166,8 +170,8 @@ width (375 px) before asking for review.
   Since 2026-12-04 the book fills the whole window on laptops and phones (the owner saw cream bands
   either side on a laptop): no width cap on `.rb-frame`, a full-width header, page content up to
   1320 px, and `100dvh` height where supported.
-- Feedback (added 2026-12-01; made public on 2026-12-02 at the organisers' request): the last
-  section of the page and the last menu item. An anonymous form with OCASC's five sections
+- Feedback (added 2026-12-01; made public on 2026-12-02 at the organisers' request): the third
+  page and menu item, after Agenda. An anonymous form with OCASC's five sections
   (2026-12-02): Overall forum (stars), AI Capability Building sessions (stars and "one thing you
   plan to apply"), All other sessions (stars and the most valuable session, from `AGENDA` without
   the AI sessions), Improvements, and Additional comments. Any one answer is enough. Open now until
@@ -203,16 +207,9 @@ width (375 px) before asking for review.
   road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
   Chhukha, Gedu and Kharbandi). December in Phuentsholing: about 25 °C by day, 14–18 °C at night,
   almost no rain. The organisers removed the Arrival, Accommodation and Bring lines on 2026-12-02.
-- Phuentsholing photos (`POSTCARDS`, shown under Venue, two a row on phones) are in
-  `public/postcards/`, cropped to 4:3 (1200×900 where the source allows). The organisers removed
-  Zangtho Pelri Lhakhang and the Forum photos gallery on 2026-12-02 (the selfie wall covers Forum
-  photos). On 2026-12-04 the organisers found the town photos unappealing; after two rounds the six
-  are Kharbandi Goenpa, the town and the Amo Chhu, chortens at Kharbandi, the town from the hills,
-  Chhukha on the way, and the Bhutan Gate at night (all Wikimedia Commons: CC BY-SA, CC BY 2.5 and
-  CC0; the owner chose to keep the Amo Chhu and Bhutan Gate photos). Photos from tourism or hotel websites are copyrighted, so use only freely
-  licensed ones (Pexels, Unsplash, Wikimedia Commons). Keep the credit line under each photo and
-  `public/postcards/CREDITS.json`; CC BY photos require it. The photos have no white postcard border
-  since 2026-12-04 (rounded corners and a shadow instead).
+- No photos under Venue: the owner removed the Phuentsholing photos (`POSTCARDS`, `public/postcards/`)
+  on 2026-12-08; restore them from the commit before "Invitation wording, Feedback after Agenda".
+  Photos from tourism or hotel websites are copyrighted, so use only freely licensed ones, credited.
   Test that changes work in public mode and do not break the claude.ai code paths.
 - Older browsers (no container query units or `color-mix`, roughly pre-2022 phones) skip the
   book and open the invitation directly (`MODERN` in the script). Keep plain fallback
