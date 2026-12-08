@@ -23,7 +23,9 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   2026-12-02; in `AGENDA` Day 1 and the details list).
 - Invitation page (2026-12-08, the owner): "The Office of Cabinet Affairs and Strategic Coordination
   (OCASC) presents" above the title (was "requests your presence at the"), and no "With warm
-  regards" sign-off.
+  regards" sign-off. The owner also removed the dates-and-venue line under the theme (the details
+  panel has them), the "to go" under the countdown, the "Give feedback" button and the calendar
+  buttons (Google Calendar, Apple / Outlook). `build.py` still writes `apf-2026.ics`, unlinked.
 - Dress: "National dress" only. The organisers asked not to mention kabney or rachu.
 - Writing style the organisers asked for (2026-11-30): officers don't want explanations.
   Keep labels and messages short, no explanatory paragraphs or how-to boxes; add text only
@@ -199,16 +201,20 @@ width (375 px) before asking for review.
   (2026-12-08, the owner asked for a clear way back; it opens the form with their answers, from a copy
   kept as `apf26-feedback-mine` until the replies load). Their own card says "You", with Edit and Remove; an edited reply
   says "edited". Removing your own reply hides it and opens the form again.
-- No moderator mode (removed 2026-12-04 at the owner's request; it had a `?moderator` sign-in and a
-  code since 2026-12-02). The owner asks their Claude to take a photo or reply off the site, or put
-  it back: tick or untick `hidden` on that row in the Supabase dashboard (Table Editor or SQL
-  editor, signed in by the owner). Hiding is reversible; do not delete rows unless the owner asks.
-  `supabase/remove-moderator.sql` (run 2026-12-04) dropped the `moderators` table and the
-  `is_moderator` / `moderate` functions; the page clears a code saved as `apf26-moderator`.
+- Moderator mode for the selfie wall, the owner only (brought back on 2026-12-08 at the owner's
+  request; it was added on 2026-12-02 and removed on 2026-12-04). The owner opens the site with
+  `?moderator`, enters their code once (saved as `apf26-moderator`), and Remove appears on every
+  photo; removing hides it, with Undo. `supabase/moderate.sql` holds the `moderators` table (code
+  fingerprints only) and the `is_moderator` / `moderate` functions. The owner sets the code
+  themselves in the SQL editor; never type, store or repeat it. Feedback replies have no Remove for
+  the moderator: the owner asks their Claude to tick or untick `hidden` on that row in the Supabase
+  dashboard (signed in by the owner). Hiding is reversible; do not delete rows unless the owner asks.
 - Venue facts (checked 2026-12-02): Thimphu to Phuentsholing is about 150 km and around 4 hours by
   road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
-  Chhukha, Gedu and Kharbandi). December in Phuentsholing: about 25 °C by day, 14–18 °C at night,
-  almost no rain. The organisers removed the Arrival, Accommodation and Bring lines on 2026-12-02.
+  Chhukha, Gedu and Kharbandi). The hotel's own website gives its address as Rinchending,
+  Phuentsholing; travel listings put it about 4 km above the town near Kharbandi Goenpa (checked
+  2026-12-08). Weather on the Venue page is the forecast for the Forum days (timeanddate.com,
+  2026-12-08): 23–24 °C by day, 10–12 °C at night, no rain; update it if the forecast changes. The organisers removed the Arrival, Accommodation and Bring lines on 2026-12-02.
 - No photos under Venue: the owner removed the Phuentsholing photos (`POSTCARDS`, `public/postcards/`)
   on 2026-12-08; restore them from the commit before "Invitation wording, Feedback after Agenda".
   Photos from tourism or hotel websites are copyrighted, so use only freely licensed ones, credited.

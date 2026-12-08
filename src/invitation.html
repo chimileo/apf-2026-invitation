@@ -186,8 +186,6 @@ section{scroll-margin-top:84px}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{background:var(--band);background:color-mix(in srgb,var(--ink) 5%,transparent);filter:none}
-.btn.on-panel{background:transparent;color:var(--panel-ink);border-color:var(--panel-line)}
-.btn.on-panel:hover{background:rgba(255,255,255,.08);filter:none}
 .btn[disabled]{opacity:.5;cursor:default}
 .btn svg{width:16px;height:16px}
 
@@ -212,7 +210,6 @@ section{scroll-margin-top:84px}
 .letter h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.1rem,4.9vw,3.7rem);line-height:1.06;color:var(--ink);margin:14px 0 0;letter-spacing:0}
 .letter h1 span{color:var(--saffron)}
 .letter h1:focus{outline:none}
-.when{font:400 clamp(18px,2vw,21px)/1.55 var(--f-prose);margin-top:22px!important}
 .purpose{font:400 17px/1.65 var(--f-prose);color:var(--muted);margin-top:22px!important;max-width:60ch}
 .details{background:var(--panel);color:var(--panel-ink);padding:clamp(26px,4vw,40px);display:flex;flex-direction:column;gap:26px;min-width:0}
 .datebox{display:grid;gap:4px}
@@ -233,7 +230,6 @@ section{scroll-margin-top:84px}
 .cd-cell b{display:block;font:600 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
 .cd-cell span{font:600 10px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--panel-muted)}
 .cd-msg{font:italic 400 16px/1.4 var(--f-prose);color:var(--panel-muted);margin:8px 0 0}
-.cal{display:flex;flex-wrap:wrap;gap:8px}
 
 /* agenda */
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:32px 0 22px}
@@ -453,6 +449,14 @@ html.book-mode,html.book-mode body{height:100%;overflow:hidden}
 @media (max-width:760px){.book-mode main{padding-top:8px;padding-left:max(4px, env(safe-area-inset-left,0px));padding-right:max(4px, env(safe-area-inset-right,0px))}.book-mode .rb-frame{padding:7px 13px 0 8px}.book-mode .page > .wrap{padding-top:12px}}
 @media (prefers-reduced-motion: reduce){.book-mode .rb-corner.hint{animation:none}.site-in .rb-frame{animation:none}}
 
+/* moderator sign-in and bar (public site, ?moderator; the owner only, for the selfie wall) */
+.mod-login,.mod-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px 10px;font:600 13px/1.3 var(--f-ui)}
+.mod-login label{color:var(--muted);letter-spacing:.06em}
+.mod-login input{flex:1 1 170px;min-width:0;font:inherit;font-size:16px;letter-spacing:.08em;padding:9px 11px;border:1px solid var(--line-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
+.mod-login .btn{padding:10px 16px}
+.mod-msg{color:var(--maroon)}
+.mod-bar{color:var(--maroon)}
+.mod-bar b{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .fb-card .rm{padding-inline:0}
 
 /* dialogs */
@@ -533,7 +537,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
     </symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
@@ -618,6 +621,15 @@ dialog{overflow:auto;overscroll-behavior:contain}
         <a href="#selfies">Selfie wall</a>
       </nav>
     </div>
+    <div class="wrap mod-wrap">
+      <form class="mod-login" id="modLogin" hidden>
+        <label for="modCode">Moderator code</label>
+        <input type="password" id="modCode" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button type="submit" class="btn">Sign in</button>
+        <span class="mod-msg" id="modMsg" role="status"></span>
+      </form>
+      <div class="mod-bar" id="modBar" hidden><b>Moderator mode</b><button type="button" class="link-btn" id="modOut">Sign out</button></div>
+    </div>
     <div class="dentil" aria-hidden="true"></div>
   </header>
 
@@ -634,7 +646,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
           <p class="lead"><span data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</span> presents</p>
           <h1 id="heroTitle" tabindex="-1">Annual Planning Forum <span>2026</span></h1>
           <p class="theme-line">“Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”</p>
-          <p class="when">13–15 December 2026<br>Tashi Namgay Grand, Phuentsholing</p>
         </article>
 
         <aside class="details" aria-label="Event details">
@@ -661,13 +672,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
               <div class="cd-cell"><b id="cdH">–</b><span>Hours</span></div>
               <div class="cd-cell"><b id="cdM">–</b><span>Minutes</span></div>
             </div>
-            <p class="cd-msg" id="cdMsg">to go</p>
-            <a class="btn gold" id="fbCta" href="#feedback" hidden>Give feedback</a>
-          </div>
-          <div class="cal">
-            <a class="btn on-panel" id="calGoogle" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Google Calendar</a>
-            <a class="btn on-panel" id="calIcs" href="apf-2026.ics" hidden><svg aria-hidden="true"><use href="#i-cal"/></svg>Apple / Outlook</a>
-            <a class="btn on-panel" id="calOutlook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Outlook</a>
+            <p class="cd-msg" id="cdMsg" hidden></p>
           </div>
         </aside>
       </div>
@@ -744,12 +749,13 @@ dialog{overflow:auto;overscroll-behavior:contain}
           </figure>
           <div class="venue-card">
             <h3 data-bind="venueName">Tashi Namgay Grand</h3>
-            <p class="venue-addr" data-bind="venueAddress">Phuentsholing, Chhukha Dzongkhag</p>
+            <p class="venue-addr" data-bind="venueAddress">Rinchending, Phuentsholing, Chhukha Dzongkhag</p>
             <div class="venue-actions">
               <a class="btn" id="mapLink" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>
             </div>
             <dl class="info">
-              <div><dt>Weather</dt><dd>About 25 °C by day, 15 °C at night; little rain</dd></div>
+              <div><dt>Location</dt><dd>About 4 km above the town, near Kharbandi Goenpa</dd></div>
+              <div><dt>Weather</dt><dd>Forecast for 13–15 Dec: 23–24 °C by day, 10–12 °C at night, no rain</dd></div>
             </dl>
           </div>
         </div>
@@ -846,7 +852,7 @@ const EVENT = {
   hostLong: 'The Office of Cabinet Affairs and Strategic Coordination (OCASC)',
   hostShort: 'OCASC',
   venueName: 'Tashi Namgay Grand',
-  venueAddress: 'Phuentsholing, Chhukha Dzongkhag',
+  venueAddress: 'Rinchending, Phuentsholing, Chhukha Dzongkhag',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tashi%20Namgay%20Grand%2C%20Phuentsholing%2C%20Bhutan',
   albumUrl: '',                       // optional: a shared photo album link for selfies
   startUtc: '20261213T030000Z',       // 09:00 Bhutan time, Sun 13 Dec
@@ -940,14 +946,7 @@ const fmtDay = t => { try { return new Date(t).toLocaleDateString('en-GB', { day
 /* ---------------- bind event details ---------------- */
 $$('[data-bind]').forEach(n => { const k = n.getAttribute('data-bind'); if (EVENT[k]) n.textContent = EVENT[k]; });
 $('#mapLink').href = EVENT.mapUrl;
-const calTitle = 'Annual Planning Forum 2026';
-const calDetails = 'Annual Planning Forum 2026, 13–15 December 2026, Tashi Namgay Grand, Phuentsholing.';
-const calLoc = EVENT.venueName && !/announced/i.test(EVENT.venueName) ? EVENT.venueName + ', Phuentsholing, Bhutan' : 'Phuentsholing, Bhutan';
-$('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(calTitle) + '&dates=' + EVENT.startUtc + '/' + EVENT.dayEndUtc + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=' + EVENT.days) + '&details=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
-$('#calOutlook').href = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + encodeURIComponent(calTitle) + '&startdt=2026-12-13T03%3A00%3A00Z&enddt=2026-12-15T11%3A30%3A00Z&body=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
 if (EVENT.albumUrl){ const a = $('#albumLink'); a.href = EVENT.albumUrl; a.hidden = false; }
-// The .ics file only exists on the public website (build.py writes it), not on claude.ai.
-if (!(window.claude && typeof window.claude.use === 'function')){ $('#calIcs').hidden = false; $('#calOutlook').hidden = true; }
 
 // Phones and browsers from before late 2022 lack features the book scene is built on
 // (container query units, color-mix). They skip the book and open the invitation directly.
@@ -1215,12 +1214,13 @@ function tick(){
     let m = Math.floor((EVENT.start - now) / 60000);
     const d = Math.floor(m / 1440); m -= d * 1440; const hh = Math.floor(m / 60); m -= hh * 60;
     cells[0].textContent = d; cells[1].textContent = String(hh).padStart(2, '0'); cells[2].textContent = String(m).padStart(2, '0');
-    msg.textContent = 'to go';
+    msg.textContent = '';
   } else {
     $('#countdown').hidden = true;
     if (now <= EVENT.end){ const i = AGENDA.findIndex(d => d.date === bttDate()); msg.textContent = i >= 0 ? 'The Forum is under way: Day ' + (i + 1) + ' of ' + AGENDA.length + '.' : 'The Forum is under way.'; }
     else msg.textContent = 'Thank you for joining the Forum in Phuentsholing.';
   }
+  msg.hidden = !msg.textContent;
   const today = bttDate();
   $$('#weekdays li').forEach(li => li.classList.toggle('is-today', li.dataset.date === today));
 }
@@ -1534,8 +1534,52 @@ async function drawFrame(canvas, img, view){
   g.save(); g.translate(W / 2, 1326); g.rotate(Math.PI / 4); g.fillRect(-8, -8, 16, 16); g.restore();
 }
 
-// Moderator mode was removed on 2026-12-04; forget a code saved on this device before then.
-try { localStorage.removeItem('apf26-moderator'); } catch (e) {}
+/* ---------------- moderator (public website only) ----------------
+   Brought back on 2026-12-08 for the owner only, to take selfies off the wall (it was removed on
+   2026-12-04). The owner opens the site once with ?moderator in the address and enters their code;
+   that browser then shows Remove on every photo. The database checks the code (supabase/moderate.sql)
+   and stores only its fingerprint. Removing hides the photo; Undo, or the Supabase dashboard, brings
+   it back. */
+const Mod = (() => {
+  const url = String(EVENT.supabaseUrl || '').replace(/\/+$/, ''), key = String(EVENT.supabaseKey || '');
+  const usable = !IN_VIEWER && key.length > 20 && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url);
+  const KEY = 'apf26-moderator', listeners = [];
+  const tidy = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');   // capitals or small letters, dashes or not
+  let code = usable ? tidy(store.get(KEY)) : '';
+  async function rpc(fn, body){
+    const r = await fetch(url + '/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(body),
+      headers: Object.assign({ apikey: key, 'Content-Type': 'application/json' }, /^eyJ/.test(key) ? { Authorization: 'Bearer ' + key } : {}) });
+    if (!r.ok) throw new Error(fn + ' ' + r.status);
+    return r.json();
+  }
+  const login = $('#modLogin'), bar = $('#modBar'), input = $('#modCode'), msg = $('#modMsg');
+  function paint(){
+    const asked = usable && /[?&]moderator(=|&|$)/.test(location.search);
+    bar.hidden = !code; login.hidden = !!code || !asked;
+  }
+  function set(c){ code = c; store.set(KEY, c); paint(); listeners.forEach(f => { try { f(); } catch (e) {} }); }
+  login.addEventListener('submit', async e => {
+    e.preventDefault();
+    const c = tidy(input.value);
+    if (!c){ msg.textContent = 'Enter the code.'; return; }
+    msg.textContent = 'Checking…';
+    try {
+      if (await rpc('is_moderator', { p_code: c }) === true){ input.value = ''; msg.textContent = ''; set(c); }
+      else msg.textContent = 'That code is not right.';
+    } catch (err) { msg.textContent = 'Could not check the code. Try again.'; }
+  });
+  $('#modOut').addEventListener('click', () => set(''));
+  paint();
+  // A code that has been withdrawn stops working on the next visit.
+  if (code) rpc('is_moderator', { p_code: code }).then(ok => { if (ok !== true) set(''); }).catch(() => {});
+  return {
+    on: () => !!code,
+    onChange: f => listeners.push(f),
+    async setHidden(kind, id, hidden){
+      if (await rpc('moderate', { p_code: code, p_kind: kind, p_id: id, p_hidden: hidden }) !== true) throw new Error('not changed');
+    },
+  };
+})();
 
 /* ---------------- public selfie wall (Supabase, public website only) ----------------
    Talks to Supabase's REST and Storage APIs with the public key; the database's
@@ -1582,13 +1626,14 @@ const PublicWall = (() => {
         imgOrPlaceholder(imgUrl(it.thumb_path), caption ? 'Forum selfie: ' + caption : 'Forum selfie', 'This photo could not be loaded.'));
       view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when, 'APF-2026-selfie.jpg'));
       const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ caption ? el('span', { class:'shot-cap', text: caption }) : null, el('span', { class:'shot-by' + (own ? ' shot-mine' : ''), text: when }) ]) ]);
-      // Only the person who posted a photo can change its photo or caption, or remove it.
+      // Only the person who posted a photo can change its photo or caption, or remove it; the moderator (the owner) can remove any.
       if (own){
         const swap = el('button', { type:'button', text:'Change photo' }), edit = el('button', { type:'button', text:'Edit caption' });
         const box = confirmRemove(fig, () => remove(it.id), undefined, [swap, edit]);
         swap.addEventListener('click', () => { SelfieReplace.target = { id: it.id, caption }; $('#selfieReplace').click(); });
         edit.addEventListener('click', () => editCaption(box, it, caption));
       }
+      else if (Mod.on()) confirmRemove(fig, () => modRemove(it.id));
       return fig;
     }));
     $('#wallEmpty').hidden = items.length > 0;
@@ -1658,6 +1703,18 @@ const PublicWall = (() => {
     const m = tokens(); delete m[id]; setTokens(m);
     items = items.filter(x => x.id !== id); render();
   }
+  // The moderator takes a photo off the wall; Undo puts it back.
+  async function modRemove(id){
+    await Mod.setHidden('selfie', id, true);
+    items = items.filter(x => x.id !== id); render();
+    const s = $('#wallState'), undo = el('button', { type:'button', class:'link-btn', text:'Undo' });
+    s.replaceChildren('Removed. ', undo);
+    undo.addEventListener('click', async () => {
+      undo.disabled = true;
+      try { await Mod.setHidden('selfie', id, false); s.textContent = ''; refresh(); } catch (e) { s.textContent = 'Could not undo. Try again.'; }
+    });
+  }
+  Mod.onChange(() => { if (loaded) render(); });
   function start(){
     if (!on || started) return; started = true;
     setNote('Loading…'); refresh();
@@ -1946,7 +2003,6 @@ const PublicWall = (() => {
   }
 
   if (!isOpen()){ form.dataset.closed = '1'; showNote('Feedback has closed. Thank you.'); return; }
-  $('#fbCta').hidden = false;
   const doneMsg = $('#fbDoneMsg'), cancel = $('#fbCancel');
   const showDone = (focus, text) => { form.hidden = true; done.hidden = false; doneMsg.textContent = text || 'Your feedback has been sent.'; showEdit(); if (focus){ try { done.focus({ preventScroll: true }); } catch (e) {} } };
   if (store.get(SENT)) showDone(false); else form.hidden = false;
