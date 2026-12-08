@@ -1155,7 +1155,7 @@ const BookNav = (() => {
     prev.setAttribute('aria-label', cur > 0 ? 'Previous page: ' + names[cur - 1] : 'Previous page');
     next.setAttribute('aria-label', cur < last ? 'Next page: ' + names[cur + 1] : 'Next page');
     $('#rbFolio').textContent = (cur + 1) + ' / ' + pages.length;
-    // The first page keeps the plain address, so a reload still opens with the book entrance.
+    // The first page keeps the plain address; a reload on any page starts again with the book.
     if (writeHash){ try { history.replaceState(null, '', cur === 0 ? location.pathname + location.search : '#' + id); } catch (e) {} }
     const tab = tabs.find(a => a.classList.contains('is-here'));
     if (tab){ try { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
@@ -2100,10 +2100,10 @@ const PublicWall = (() => {
 const SECTIONS = ['invitation', 'agenda', 'venue', 'selfies', 'feedback'];
 function boot(data){
   const h = (location.hash || '').slice(1);
-  // The book greets every visit; links straight to a section (e.g. #selfies) skip it.
-  if (!MODERN) Entrance.finish(SECTIONS.includes(h) && h !== 'invitation' ? h : null, false);
+  // The book greets every visit and opens on the Invitation page, even from a link ending in
+  // #agenda and the like (the owner, 2026-12-08: such a link jumped straight to the Agenda).
+  if (!MODERN) Entrance.finish(null, false);
   else if (data && data.entered) Entrance.finish(SECTIONS.includes(h) ? h : null, false);
-  else if (SECTIONS.includes(h) && h !== 'invitation') Entrance.finish(h, false);
   else Entrance.show();
 }
 const hot = window.claude && window.claude.hot;
