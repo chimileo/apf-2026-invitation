@@ -127,8 +127,10 @@ width (375 px) before asking for review.
   - "Add a selfie" (the camera button in the header, or a floating button on older browsers)
     opens the phone's camera/gallery picker from anywhere.
 - The book greets every visit (the organisers chose an entrance on every visit on 2026-11-30, and a
-  book instead of the door on 2026-12-01). Links ending in `#agenda`, `#venue`, `#selfies` or
-  `#feedback` skip it. (The "See the entrance again" button was on the Farewell page, removed on
+  book instead of the door on 2026-12-01). Every visit starts with the book and opens on the
+  Invitation page, even from a link ending in `#agenda` and the like (on 2026-12-08 the owner found
+  such a link jumped straight to the Agenda, so section links no longer skip the book; share the
+  plain address). (The "See the entrance again" button was on the Farewell page, removed on
   2026-12-04.) One tap on
   the cover opens the invitation, as the owner described it on 2026-12-07: the small book's cover
   turns open in place (`is-opening`), light blooms from the opened page (`.b-light`, with soft rays
@@ -158,7 +160,7 @@ width (375 px) before asking for review.
   script turns pages with a page-flip animation (no sound) from the menu tabs, the pager under the
   page, the folded corner, a sideways swipe or the arrow keys; long pages scroll inside. Each page
   has a running head and a page number from its `data-name` and `data-folio`. The address shows
-  `#agenda` and so on, except on the first page, so a reload still opens with the entrance. The
+  `#agenda` and so on, except on the first page; any reload starts again with the entrance. The
   header has an "Add a selfie" camera button (the floating selfie button is only used on older
   browsers); the sound on/off button is on the entrance. Older browsers get the plain scrolling page with no book.
   Since 2026-12-04 the book fills the whole window on laptops and phones (the owner saw cream bands
