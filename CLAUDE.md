@@ -195,7 +195,9 @@ width (375 px) before asking for review.
   the hidden `#selfieReplace` input; the new photo is uploaded under new names and the post points
   at it (the old files stay in storage, unshown). So it
   works from the same browser only (clearing site data or another phone loses it), and replies sent
-  before 2026-12-04 can't be edited. Their own card says "You", with Edit and Remove; an edited reply
+  before 2026-12-04 can't be edited. After sending, the Thank-you box has a "Change your feedback" button
+  (2026-12-08, the owner asked for a clear way back; it opens the form with their answers, from a copy
+  kept as `apf26-feedback-mine` until the replies load). Their own card says "You", with Edit and Remove; an edited reply
   says "edited". Removing your own reply hides it and opens the form again.
 - No moderator mode (removed 2026-12-04 at the owner's request; it had a `?moderator` sign-in and a
   code since 2026-12-02). The owner asks their Claude to take a photo or reply off the site, or put
