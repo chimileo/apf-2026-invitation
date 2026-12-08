@@ -33,8 +33,8 @@ selfie and save or share it from their phone, but nothing is posted.
 ## Feedback
 
 The same project holds the Forum feedback (`feedback.sql`, first run on 2026-12-01 and updated on
-2026-12-02, when the organisers made replies visible to everyone). The form is the last section of
-the site and is open until the end of December (Bhutan time). Replies are anonymous and appear on
+2026-12-02, when the organisers made replies visible to everyone). The form is the third page of
+the site, after the Agenda, and is open until the end of December (Bhutan time). Replies are anonymous and appear on
 the site for everyone, newest first.
 
 - **Take a reply off the site:** Table Editor → `feedback` → tick `hidden` on that row.

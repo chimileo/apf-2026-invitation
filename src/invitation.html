@@ -186,8 +186,6 @@ section{scroll-margin-top:84px}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{background:var(--band);background:color-mix(in srgb,var(--ink) 5%,transparent);filter:none}
-.btn.on-panel{background:transparent;color:var(--panel-ink);border-color:var(--panel-line)}
-.btn.on-panel:hover{background:rgba(255,255,255,.08);filter:none}
 .btn[disabled]{opacity:.5;cursor:default}
 .btn svg{width:16px;height:16px}
 
@@ -212,10 +210,7 @@ section{scroll-margin-top:84px}
 .letter h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.1rem,4.9vw,3.7rem);line-height:1.06;color:var(--ink);margin:14px 0 0;letter-spacing:0}
 .letter h1 span{color:var(--saffron)}
 .letter h1:focus{outline:none}
-.when{font:400 clamp(18px,2vw,21px)/1.55 var(--f-prose);margin-top:22px!important}
 .purpose{font:400 17px/1.65 var(--f-prose);color:var(--muted);margin-top:22px!important;max-width:60ch}
-.sign{margin-top:30px!important;font:italic 400 17px/1.5 var(--f-prose)}
-.sign span{display:block;font:600 19px/1.3 var(--f-display);font-style:normal;margin-top:4px}
 .details{background:var(--panel);color:var(--panel-ink);padding:clamp(26px,4vw,40px);display:flex;flex-direction:column;gap:26px;min-width:0}
 .datebox{display:grid;gap:4px}
 .d-label{font:600 11px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--panel-muted)}
@@ -235,7 +230,6 @@ section{scroll-margin-top:84px}
 .cd-cell b{display:block;font:600 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
 .cd-cell span{font:600 10px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--panel-muted)}
 .cd-msg{font:italic 400 16px/1.4 var(--f-prose);color:var(--panel-muted);margin:8px 0 0}
-.cal{display:flex;flex-wrap:wrap;gap:8px}
 
 /* agenda */
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:32px 0 22px}
@@ -298,17 +292,6 @@ section{scroll-margin-top:84px}
 .info dd{margin:0;font-size:15.5px}
 @media (max-width:520px){.info div{grid-template-columns:minmax(0,1fr);gap:4px}}
 
-/* Phuentsholing photos (under Venue) */
-.pc-head{font-family:var(--f-display);font-weight:700;font-size:1.5rem;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
-@media (max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pc{gap:8px}.pc figcaption b{font-size:14px}.pc-credit{font-size:10.5px}}
-.pc{margin:0;display:grid;gap:12px;min-width:0;align-content:start}
-.pc-frame{background:none;padding:0;border:0;box-shadow:var(--shadow);transition:transform .35s ease;cursor:zoom-in;display:block;width:100%;border-radius:6px;overflow:hidden}
-.pc-frame:hover{transform:translateY(-3px)}
-.pc-frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.pc-credit{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-decoration:none}
-.pc-credit:hover{text-decoration:underline}
-.pc figcaption b{display:block;font:600 18px/1.25 var(--f-display)}
 .empty{border:1px dashed var(--line-strong);padding:28px 22px;text-align:center;color:var(--muted);margin-top:22px;display:grid;gap:4px;justify-items:center}
 .empty strong{color:var(--ink);font:600 19px/1.3 var(--f-display)}
 .status{font-size:14px;color:var(--muted);margin:14px 0 0}
@@ -354,6 +337,7 @@ section{scroll-margin-top:84px}
 .fb-done{margin-top:32px;max-width:660px;padding:30px 22px;border:1px solid var(--line);background:var(--paper);display:grid;gap:4px;justify-items:center;text-align:center}
 .fb-done strong{font:700 22px/1.3 var(--f-display)}
 .fb-done span{color:var(--muted)}
+.fb-done #fbEdit{margin-top:14px}
 .fb-note{margin-top:32px;max-width:660px;padding:24px 22px;border:1px dashed var(--line-strong);background:var(--paper);color:var(--muted);text-align:center;font-weight:600}
 .btn.gold{background:#d9a62b;border-color:#d9a62b;color:#14264a}
 .fb textarea#fbComment{min-height:110px}
@@ -520,7 +504,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
   .b-shade,.b-page::after{animation:none!important}
   .book-stage{transition:none}
   .is-opening .book-stage,.is-zooming .book-stage{transform:none}
-  .pc-frame:hover{transform:none}
 }
 </style>
 <noscript><style>.entrance{display:none}</style></noscript>
@@ -546,7 +529,6 @@ dialog{overflow:auto;overscroll-behavior:contain}
     </symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
@@ -626,9 +608,9 @@ dialog{overflow:auto;overscroll-behavior:contain}
       <nav class="nav" aria-label="Sections">
         <a href="#invitation">Invitation</a>
         <a href="#agenda">Agenda</a>
+        <a href="#feedback">Feedback</a>
         <a href="#venue">Venue</a>
         <a href="#selfies">Selfie wall</a>
-        <a href="#feedback">Feedback</a>
       </nav>
     </div>
     <div class="dentil" aria-hidden="true"></div>
@@ -644,11 +626,9 @@ dialog{overflow:auto;overscroll-behavior:contain}
           <svg class="letter-cloud" aria-hidden="true"><use href="#i-cloud"/></svg>
           <p class="dz-greet" lang="dz">སྐུ་གཟུགས་བཟང་པོ་ལགས།</p>
           <p class="dz-tr">Kuzuzangpo la</p>
-          <p class="lead"><span data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</span> requests your presence at the</p>
+          <p class="lead"><span data-bind="hostLong">The Office of Cabinet Affairs and Strategic Coordination (OCASC)</span> presents</p>
           <h1 id="heroTitle" tabindex="-1">Annual Planning Forum <span>2026</span></h1>
           <p class="theme-line">“Mid-course Reflections: Repositioning PPDs for the Second Half of the 13th FYP”</p>
-          <p class="when">13–15 December 2026<br>Tashi Namgay Grand, Phuentsholing</p>
-          <p class="sign">With warm regards,<span data-bind="host">Office of Cabinet Affairs and Strategic Coordination</span></p>
         </article>
 
         <aside class="details" aria-label="Event details">
@@ -675,13 +655,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
               <div class="cd-cell"><b id="cdH">–</b><span>Hours</span></div>
               <div class="cd-cell"><b id="cdM">–</b><span>Minutes</span></div>
             </div>
-            <p class="cd-msg" id="cdMsg">to go</p>
-            <a class="btn gold" id="fbCta" href="#feedback" hidden>Give feedback</a>
-          </div>
-          <div class="cal">
-            <a class="btn on-panel" id="calGoogle" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Google Calendar</a>
-            <a class="btn on-panel" id="calIcs" href="apf-2026.ics" hidden><svg aria-hidden="true"><use href="#i-cal"/></svg>Apple / Outlook</a>
-            <a class="btn on-panel" id="calOutlook" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Outlook</a>
+            <p class="cd-msg" id="cdMsg" hidden></p>
           </div>
         </aside>
       </div>
@@ -699,61 +673,8 @@ dialog{overflow:auto;overscroll-behavior:contain}
       </div>
     </section>
 
-    <!-- Venue -->
-    <section id="venue" class="band page" data-name="Venue" data-folio="3">
-      <div class="wrap">
-        <header class="sec-head">
-          <h2>Venue</h2>
-        </header>
-        <div class="venue-grid">
-          <figure class="map-card">
-            <svg id="routeMap" viewBox="0 0 300 430" role="img" aria-label="Route from Thimphu to Phuentsholing via Chuzom, Damchu, Chhukha, Gedu and Kharbandi"></svg>
-            <figcaption>Thimphu to Phuentsholing: about 150 km, around 4 hours by road</figcaption>
-          </figure>
-          <div class="venue-card">
-            <h3 data-bind="venueName">Tashi Namgay Grand</h3>
-            <p class="venue-addr" data-bind="venueAddress">Phuentsholing, Chhukha Dzongkhag</p>
-            <div class="venue-actions">
-              <a class="btn" id="mapLink" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>
-            </div>
-            <dl class="info">
-              <div><dt>Weather</dt><dd>About 25 °C by day, 15 °C at night; little rain</dd></div>
-            </dl>
-          </div>
-        </div>
-        <h3 class="pc-head">Phuentsholing</h3>
-        <div class="cards" id="postcards"></div>
-      </div>
-    </section>
-
-    <!-- Selfie wall -->
-    <section id="selfies" class="band band-alt page" data-name="Selfie wall" data-folio="4">
-      <div class="wrap">
-        <header class="sec-head split">
-          <div>
-            <h2>Selfie wall</h2>
-          </div>
-          <div class="wall-actions">
-            <button type="button" class="btn" id="selfieCamBtn"><svg aria-hidden="true"><use href="#i-cam"/></svg>Take a selfie</button>
-            <button type="button" class="btn ghost" id="selfieFileBtn"><svg aria-hidden="true"><use href="#i-up"/></svg>Upload a photo</button>
-            <a class="btn ghost" id="albumLink" target="_blank" rel="noopener" hidden>Open the shared album</a>
-            <input type="file" id="selfieCam" accept="image/*" capture="user" class="visually-hidden" tabindex="-1">
-            <input type="file" id="selfieFile" accept="image/*" class="visually-hidden" tabindex="-1">
-            <input type="file" id="selfieReplace" accept="image/*" class="visually-hidden" tabindex="-1">
-          </div>
-        </header>
-        <p class="note-inline" id="inAppHint" hidden>Saving not working? Open this page in Chrome or Safari.</p>
-        <p class="status" id="wallState" role="status"></p>
-        <div class="wall" id="wall"></div>
-        <div class="empty" id="wallEmpty">
-          <strong>No selfies yet</strong>
-        </div>
-      </div>
-    </section>
-
-
     <!-- Feedback: open until EVENT.feedbackUntil; replies are shown to everyone below the form -->
-    <section id="feedback" class="band page" data-name="Feedback" data-folio="5">
+    <section id="feedback" class="band page" data-name="Feedback" data-folio="3">
       <div class="wrap">
         <header class="sec-head">
           <h2>Feedback</h2>
@@ -785,7 +706,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
           </div>
           <div class="fb-actions"><button type="submit" class="btn" id="fbSend">Send feedback</button><button type="button" class="btn ghost" id="fbCancel" hidden>Cancel</button><p class="status" id="fbStatus" role="status"></p></div>
         </form>
-        <div class="fb-done" id="fbDone" hidden tabindex="-1"><strong>Thank you</strong><span id="fbDoneMsg">Your feedback has been sent.</span><button type="button" class="link-btn" id="fbEdit" hidden>Edit your reply</button></div>
+        <div class="fb-done" id="fbDone" hidden tabindex="-1"><strong>Thank you</strong><span id="fbDoneMsg">Your feedback has been sent.</span><button type="button" class="btn ghost" id="fbEdit" hidden>Change your feedback</button></div>
         <div class="fb-replies" id="fbReplies" hidden>
           <div class="fb-replies-head">
             <div><h3>What participants said</h3><div class="fb-summary" id="fbSummary"></div></div>
@@ -797,6 +718,59 @@ dialog{overflow:auto;overscroll-behavior:contain}
         <div class="empty" id="fbEmpty" hidden><strong>No feedback yet</strong></div>
       </div>
     </section>
+
+    <!-- Venue -->
+    <section id="venue" class="band page" data-name="Venue" data-folio="4">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>Venue</h2>
+        </header>
+        <div class="venue-grid">
+          <figure class="map-card">
+            <svg id="routeMap" viewBox="0 0 300 430" role="img" aria-label="Route from Thimphu to Phuentsholing via Chuzom, Damchu, Chhukha, Gedu and Kharbandi"></svg>
+            <figcaption>Thimphu to Phuentsholing: about 150 km, around 4 hours by road</figcaption>
+          </figure>
+          <div class="venue-card">
+            <h3 data-bind="venueName">Tashi Namgay Grand</h3>
+            <p class="venue-addr" data-bind="venueAddress">Rinchending, Phuentsholing, Chhukha Dzongkhag</p>
+            <div class="venue-actions">
+              <a class="btn" id="mapLink" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>
+            </div>
+            <dl class="info">
+              <div><dt>Location</dt><dd>About 4 km above the town, near Kharbandi Goenpa</dd></div>
+              <div><dt>Weather</dt><dd>Forecast for 13–15 Dec: 23–24 °C by day, 10–12 °C at night, no rain</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selfie wall -->
+    <section id="selfies" class="band band-alt page" data-name="Selfie wall" data-folio="5">
+      <div class="wrap">
+        <header class="sec-head split">
+          <div>
+            <h2>Selfie wall</h2>
+          </div>
+          <div class="wall-actions">
+            <button type="button" class="btn" id="selfieCamBtn"><svg aria-hidden="true"><use href="#i-cam"/></svg>Take a selfie</button>
+            <button type="button" class="btn ghost" id="selfieFileBtn"><svg aria-hidden="true"><use href="#i-up"/></svg>Upload a photo</button>
+            <a class="btn ghost" id="albumLink" target="_blank" rel="noopener" hidden>Open the shared album</a>
+            <input type="file" id="selfieCam" accept="image/*" capture="user" class="visually-hidden" tabindex="-1">
+            <input type="file" id="selfieFile" accept="image/*" class="visually-hidden" tabindex="-1">
+            <input type="file" id="selfieReplace" accept="image/*" class="visually-hidden" tabindex="-1">
+          </div>
+        </header>
+        <p class="note-inline" id="inAppHint" hidden>Saving not working? Open this page in Chrome or Safari.</p>
+        <p class="status" id="wallState" role="status"></p>
+        <div class="wall" id="wall"></div>
+        <div class="empty" id="wallEmpty">
+          <strong>No selfies yet</strong>
+        </div>
+      </div>
+    </section>
+
+
     <button type="button" class="rb-corner" id="rbCorner" aria-label="Turn to the next page"></button>
     </div>
     <nav class="rb-pager" aria-label="Pages">
@@ -861,7 +835,7 @@ const EVENT = {
   hostLong: 'The Office of Cabinet Affairs and Strategic Coordination (OCASC)',
   hostShort: 'OCASC',
   venueName: 'Tashi Namgay Grand',
-  venueAddress: 'Phuentsholing, Chhukha Dzongkhag',
+  venueAddress: 'Rinchending, Phuentsholing, Chhukha Dzongkhag',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tashi%20Namgay%20Grand%2C%20Phuentsholing%2C%20Bhutan',
   albumUrl: '',                       // optional: a shared photo album link for selfies
   startUtc: '20261213T030000Z',       // 09:00 Bhutan time, Sun 13 Dec
@@ -886,7 +860,7 @@ const AGENDA = [
     ['09:00','09:30','Registration','','Arrival','OCASC / AFD'],
     ['09:30','09:40','Opening of the Forum','Setting expectations and the significance of the Forum.','Ceremony',"Hon'ble Cabinet Secretary"],
     ['09:40','10:00',"Address by Hon'ble Prime Minister",'','Ceremony',''],
-    ['10:00','10:45','Keynote: where the world is headed','Where does Bhutan stand, and are we gearing up to take advantage?','Plenary','Guest speaker, Columbia University'],
+    ['10:00','10:45','Keynote: where the world is headed','Where does Bhutan stand, and are we gearing up to take advantage?','Plenary','Guest speaker: Dr. Jeffrey D. Sachs, Columbia University'],
     ['10:45','11:00','Tea break and group photo','','Break',''],
     ['11:00','11:45','Overview and strategic direction','A recap of the 2025 Forum and what it achieved, and a mid-course reflection on the 13th FYP.','Plenary','DG, OCASC'],
     ['11:45','12:30','Where are we right now?','The current macroeconomic and social status of the nation.','Plenary','SPD, OCASC'],
@@ -904,9 +878,9 @@ const AGENDA = [
     ['09:15','10:00','Building blocks to get there: the PPD skillset we need','The roles and competencies PPDs need to deliver: good plans and policies, financial and HR mobilisation, and discipline of action.','Plenary','DG, OCASC'],
     ['10:00','11:00','Good plans and policies','Relevant and coherent plans, and policy harmonisation that is timely, coherent and conducive.','Plenary','NPCD, OCASC'],
     ['11:00','11:15','Tea break','','Break',''],
-    ['11:15','12:30','Timely and adequate financial resources','Resource mobilisation for an LDC-graduated country. Global: the changing landscape of development finance. Domestic: financing the plan at home. Followed by questions and answers.','Plenary','Guest speakers: Dalberg (global); DMDF, MoF (domestic)'],
+    ['11:15','12:30','Timely and adequate financial resources','Resource mobilisation for an LDC-graduated country. Global: the changing landscape of development finance. Domestic: financing the plan at home. Followed by questions and answers.','Plenary','Guest speakers: Jagjeet Sareen, Dalberg (global); Yeshey Lhendup, DMDF, MoF (domestic)'],
     ['12:30','13:30','Lunch','','Break',''],
-    ['13:30','14:15','Timely and adequate human resources','Workforce planning and the capacity to deliver the plan.','Plenary','RCSC'],
+    ['13:30','14:15','Timely and adequate human resources','Workforce planning and the capacity to deliver the plan.','Plenary',''],
     ['14:15','15:30','Discipline of action to implement','Delivering and monitoring policies and plans: a discussion of the APA guidelines.','Plenary','SED, OCASC'],
     ['15:30','15:45','Tea break','','Break',''],
     ['15:45','16:45','The role of PPDs in all of the above','Aligning to plans, leading resource mobilisation and leading the APA. Open discussion.','Working session','Facilitator: DG, OCASC'],
@@ -915,9 +889,9 @@ const AGENDA = [
   { date:'2026-12-15', dow:'Tue', num:'15', theme:'Clearing the bottlenecks', title:'What are the challenges?',
     about:"Ensuring we get there: new capabilities such as AI, and planning officers' voices on the future of planning.", items:[
     ['09:00','09:15','Recap of Day 2','','Plenary','OCASC'],
-    ['09:15','10:30','AI capability building, part I','AI for planning and policy work: concepts and use cases.','Working session','Guest facilitator, Pelsung'],
+    ['09:15','10:30','AI capability building, part I','AI for planning and policy work: concepts and use cases.','Working session','Guest facilitator: Adrian Kogl, Pelsung'],
     ['10:30','10:45','Tea break','','Break',''],
-    ['10:45','13:00','AI capability building, part II','Hands-on application to PPD tasks.','Working session','Guest facilitator, Pelsung'],
+    ['10:45','13:00','AI capability building, part II','Hands-on application to PPD tasks.','Working session','Guest facilitator: Adrian Kogl, Pelsung'],
     ['13:00','14:00','Lunch','','Break',''],
     ['14:00','14:45','Sensitisation on the draft National Human Capital Development Plan','','Plenary','Bhutan Innovation Lab'],
     ['14:45','15:00','Voices of Planning Officers and the future of planning: fishbowl','The bottlenecks to clear to make sure we get there: an open floor for planning officers.','Working session','OCASC'],
@@ -955,14 +929,7 @@ const fmtDay = t => { try { return new Date(t).toLocaleDateString('en-GB', { day
 /* ---------------- bind event details ---------------- */
 $$('[data-bind]').forEach(n => { const k = n.getAttribute('data-bind'); if (EVENT[k]) n.textContent = EVENT[k]; });
 $('#mapLink').href = EVENT.mapUrl;
-const calTitle = 'Annual Planning Forum 2026';
-const calDetails = 'Annual Planning Forum 2026, 13–15 December 2026, Tashi Namgay Grand, Phuentsholing.';
-const calLoc = EVENT.venueName && !/announced/i.test(EVENT.venueName) ? EVENT.venueName + ', Phuentsholing, Bhutan' : 'Phuentsholing, Bhutan';
-$('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(calTitle) + '&dates=' + EVENT.startUtc + '/' + EVENT.dayEndUtc + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=' + EVENT.days) + '&details=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
-$('#calOutlook').href = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + encodeURIComponent(calTitle) + '&startdt=2026-12-13T03%3A00%3A00Z&enddt=2026-12-15T11%3A30%3A00Z&body=' + encodeURIComponent(calDetails) + '&location=' + encodeURIComponent(calLoc);
 if (EVENT.albumUrl){ const a = $('#albumLink'); a.href = EVENT.albumUrl; a.hidden = false; }
-// The .ics file only exists on the public website (build.py writes it), not on claude.ai.
-if (!(window.claude && typeof window.claude.use === 'function')){ $('#calIcs').hidden = false; $('#calOutlook').hidden = true; }
 
 // Phones and browsers from before late 2022 lack features the book scene is built on
 // (container query units, color-mix). They skip the book and open the invitation directly.
@@ -1230,12 +1197,13 @@ function tick(){
     let m = Math.floor((EVENT.start - now) / 60000);
     const d = Math.floor(m / 1440); m -= d * 1440; const hh = Math.floor(m / 60); m -= hh * 60;
     cells[0].textContent = d; cells[1].textContent = String(hh).padStart(2, '0'); cells[2].textContent = String(m).padStart(2, '0');
-    msg.textContent = 'to go';
+    msg.textContent = '';
   } else {
     $('#countdown').hidden = true;
     if (now <= EVENT.end){ const i = AGENDA.findIndex(d => d.date === bttDate()); msg.textContent = i >= 0 ? 'The Forum is under way: Day ' + (i + 1) + ' of ' + AGENDA.length + '.' : 'The Forum is under way.'; }
     else msg.textContent = 'Thank you for joining the Forum in Phuentsholing.';
   }
+  msg.hidden = !msg.textContent;
   const today = bttDate();
   $$('#weekdays li').forEach(li => li.classList.toggle('is-today', li.dataset.date === today));
 }
@@ -1313,33 +1281,6 @@ tick(); setInterval(tick, 30000);
   });
   s += '<g transform="translate(270 34)"><path class="rm-north" d="M0 -14 L6 4 L0 0 L-6 4 Z"/><text class="rm-sub" x="0" y="18" text-anchor="middle">N</text></g>';
   svg.innerHTML = s;
-})();
-
-/* ---------------- Phuentsholing photos under Venue (free licences, credited; see postcards/CREDITS.json) ---------------- */
-const POSTCARDS = [
-  { title:'Kharbandi Goenpa', src:'postcards/kharbandi-goenpa.jpg', credit:'Bernard Gagnon', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Kharbandi_Gompa,_Phuentsholing_01.jpg' },
-  { title:'Phuentsholing and the Amo Chhu', src:'postcards/town-amo-chhu.jpg', credit:'Christopher J. Fynn', licence:'CC BY 2.5',
-    link:'https://commons.wikimedia.org/wiki/File:Phuentsoling-051215.JPG' },
-  { title:'Chortens at Kharbandi', src:'postcards/kharbandi-chortens.jpg', credit:'Bernard Gagnon', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Stupas_in_Kharbandi_Gompa,_Phuentsholing.jpg' },
-  { title:'The town from the hills', src:'postcards/town-hills.jpg', credit:'Pinakpani', licence:'CC BY-SA 4.0',
-    link:'https://commons.wikimedia.org/wiki/File:Phuntsholing_town,_Bhutan_02.jpg' },
-  { title:'Chhukha, on the way', src:'postcards/chhukha-valley.jpg', credit:'Chris Fynn', licence:'CC BY-SA 3.0',
-    link:'https://commons.wikimedia.org/wiki/File:Chukha_Bhutan-2004-a.JPG' },
-  { title:'The Bhutan Gate at night', src:'postcards/bhutan-gate-night.jpg', credit:'SingyeDzong', licence:'CC0',
-    link:'https://commons.wikimedia.org/wiki/File:Bhutan_Gate.jpg' },
-];
-(function postcards(){
-  const host = $('#postcards');
-  POSTCARDS.forEach(p => {
-    const btn = el('button', { type:'button', class:'pc-frame', 'aria-label':'View larger: ' + p.title },
-      el('img', { src: p.src, alt: p.title, loading:'lazy', decoding:'async', width:'1200', height:'900' }));
-    const credit = 'Photo: ' + p.credit + ', ' + p.licence;
-    btn.addEventListener('click', () => Lightbox.openImg(p.src, p.title, p.title, credit));
-    host.append(el('figure', { class:'pc' }, [ btn, el('figcaption', {}, [ el('b', { text:p.title }),
-      el('a', { class:'pc-credit', href: p.link, target:'_blank', rel:'noopener', text: credit }) ]) ]));
-  });
 })();
 
 /* ---------------- lightbox ---------------- */
@@ -1898,6 +1839,10 @@ const PublicWall = (() => {
   const OWN = 'apf26-feedback-own';
   const own = () => { try { const m = JSON.parse(store.get(OWN) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } };
   const setOwn = m => store.set(OWN, JSON.stringify(m));
+  // A copy of your own answers, so "Change your feedback" works straight away, before the replies load.
+  const MINE = 'apf26-feedback-mine';
+  const mineCopy = () => { try { const r = JSON.parse(store.get(MINE) || 'null'); return r && r.id && own()[r.id] ? r : null; } catch (e) { return null; } };
+  const keepMine = r => store.set(MINE, r ? JSON.stringify(r) : '');
   async function rpc(fn, body){
     const r = await fetch(url + '/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(body), headers: Object.assign({ apikey: key, 'Content-Type': 'application/json' }, auth) });
     if (!r.ok) throw new Error(fn + ' ' + r.status);
@@ -1931,10 +1876,12 @@ const PublicWall = (() => {
     return box;
   }
   let lastRows = [];
-  const myRow = () => { const m = own(); return lastRows.find(r => m[r.id]); };
+  // Your reply as the site shows it; until the replies load, your saved copy (a hidden reply can't be changed).
+  const myRow = () => { const m = own(); return lastRows.find(r => m[r.id]) || (loaded ? null : mineCopy()); };
+  const showEdit = () => { $('#fbEdit').hidden = !(isOpen() && myRow()); };
   function render(rows){
     lastRows = rows;
-    $('#fbEdit').hidden = !(isOpen() && myRow());
+    showEdit();
     wall.replaceChildren(...rows.map(card));
     replies.hidden = !rows.length; empty.hidden = rows.length > 0;
     if (!rows.length) return;
@@ -1975,16 +1922,15 @@ const PublicWall = (() => {
   async function ownRemove(id){
     const m = own();
     if (await rpc('remove_feedback', { p_id: id, p_token: m[id] || '' }) !== true) throw new Error('not removed');
-    delete m[id]; setOwn(m); store.set(SENT, '');
+    delete m[id]; setOwn(m); store.set(SENT, ''); keepMine(null);
     render(lastRows.filter(x => x.id !== id));
     wallState.textContent = 'Your reply was removed.';
     if (isOpen() && !form.dataset.closed){ stopEdit(); done.hidden = true; form.hidden = false; }
   }
 
   if (!isOpen()){ form.dataset.closed = '1'; showNote('Feedback has closed. Thank you.'); return; }
-  $('#fbCta').hidden = false;
   const doneMsg = $('#fbDoneMsg'), cancel = $('#fbCancel');
-  const showDone = (focus, text) => { form.hidden = true; done.hidden = false; doneMsg.textContent = text || 'Your feedback has been sent.'; if (focus){ try { done.focus({ preventScroll: true }); } catch (e) {} } };
+  const showDone = (focus, text) => { form.hidden = true; done.hidden = false; doneMsg.textContent = text || 'Your feedback has been sent.'; showEdit(); if (focus){ try { done.focus({ preventScroll: true }); } catch (e) {} } };
   if (store.get(SENT)) showDone(false); else form.hidden = false;
 
   function starRow(fs, name){
@@ -2056,6 +2002,7 @@ const PublicWall = (() => {
         const ok = await rpc('edit_feedback', { p_id: editing, p_token: own()[editing] || '', p_overall: body.overall, p_ai_rating: body.ai_rating,
           p_sessions_rating: body.sessions_rating, p_ai_apply: body.ai_apply, p_best_session: body.best_session, p_improve: body.improve, p_comment: body.comment });
         if (ok !== true) throw new Error('not saved');
+        keepMine(Object.assign({}, body, { id: editing }));
         stopEdit(); showDone(true, 'Your changes have been saved.'); load();
       } catch (err) {
         status.textContent = 'Not saved. Please check your connection and try again.';
@@ -2076,7 +2023,7 @@ const PublicWall = (() => {
       const r = await fetch(url + '/rest/v1/feedback', { method: 'POST', body: JSON.stringify(body),
         headers: Object.assign({ apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, auth) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      if (hash){ const m = own(); m[id] = token; setOwn(m); }
+      if (hash){ const m = own(); m[id] = token; setOwn(m); keepMine(Object.assign({}, body, { id, device: undefined, owner_hash: undefined })); }
       store.set(SENT, String(Date.now()));
       status.textContent = '';
       showDone(true);
@@ -2097,7 +2044,7 @@ const PublicWall = (() => {
 })();
 
 /* ---------------- boot ---------------- */
-const SECTIONS = ['invitation', 'agenda', 'venue', 'selfies', 'feedback'];
+const SECTIONS = ['invitation', 'agenda', 'feedback', 'venue', 'selfies'];
 function boot(data){
   const h = (location.hash || '').slice(1);
   // The book greets every visit and opens on the Invitation page, even from a link ending in
