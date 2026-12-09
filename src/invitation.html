@@ -91,12 +91,15 @@ button{font:inherit}
   background:repeating-linear-gradient(90deg,#efe6d1 0 .4cqw,#d6c8a6 .4cqw .55cqw);box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.35)}
 .b-page,.b-leaf{position:absolute;inset:0}
 .b-page{z-index:1;border-radius:0 1.4cqw 1.4cqw 0;overflow:hidden;background:linear-gradient(90deg,#d9ccab 0,#efe6d1 4%,#fbf6ea 14%,#f8f1e3 70%,#f1e6cf 100%)}
-.b-leaf{transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.37,0,.63,1)}
+.b-leaf{transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
 .b-ribbon{z-index:3}
 .b-cover{z-index:4}
 .entrance:not(.is-opening) .b-cover{animation:peek 4.4s ease-in-out 1.4s infinite}
 @keyframes peek{0%,74%,100%{transform:rotateY(0deg)}82%{transform:rotateY(-16deg)}90%{transform:rotateY(-5deg)}}
-.is-opening .b-cover{transform:rotateY(-180deg)}
+/* The cover turns as a keyframe animation (not a transition), so the turn always plays from shut,
+   even if the tap lands mid-peek or the browser is busy. */
+.is-opening .b-cover{transform:rotateY(-180deg);animation:coverOpen 1.8s cubic-bezier(.37,0,.63,1) both}
+@keyframes coverOpen{from{transform:rotateY(0deg)}to{transform:rotateY(-180deg)}}
 .b-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .b-front{border-radius:0 1.4cqw 1.4cqw 0}
 .b-back{transform:rotateY(180deg);border-radius:1.4cqw 0 0 1.4cqw}
@@ -498,11 +501,13 @@ dialog{overflow:auto;overscroll-behavior:contain}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
   .b-cover{animation:none!important}
-  .b-leaf{transition:opacity .45s ease}
-  .is-opening .b-cover{transform:none;opacity:0}
-  .b-shade,.b-page::after{animation:none!important}
-  .book-stage{transition:none}
-  .is-opening .book-stage,.is-zooming .book-stage{transform:none}
+  /* Everyone sees the cover turn, with its shading (the owner asked on 2026-12-09: before, devices
+     with animations turned off got no turn at all). Only the zoom into the page is left out. */
+  .is-opening .b-cover{animation:coverOpen 1.8s cubic-bezier(.37,0,.63,1) both!important}
+  .is-opening .b-cover .b-front .b-shade{animation:shadeIn 1.8s cubic-bezier(.37,0,.63,1)!important}
+  .is-opening .b-cover .b-back .b-shade{animation:shadeOut 1.8s cubic-bezier(.37,0,.63,1)!important}
+  .is-opening .b-page::after{animation:castOff 1.9s ease-out!important}
+  .is-zooming .book-stage{transform:translateX(var(--shift));transition:none}
 }
 </style>
 <noscript><style>.entrance{display:none}</style></noscript>
@@ -1074,13 +1079,9 @@ const Entrance = (() => {
     if (state !== 'closed') return; state = 'opening';
     // One tap (2026-12-07, as the owner described it): the small book's cover turns open in place
     // and light blooms from the opened page; the view zooms into the bright page until the screen
-    // is all light; then the site fades and zooms in out of it. With reduced motion it just fades.
+    // is all light; then the site fades and zooms in out of it. Everyone sees the cover turn (the
+    // owner asked on 2026-12-09); with reduced motion only the zoom is left out (CSS), the light fades in.
     Sound.play();
-    if (reduceMotion){
-      ent.classList.add('is-gone');
-      timers.push(setTimeout(() => finish(null, false), 250));
-      return;
-    }
     // Zoom far enough that the bright page covers the whole screen, on phones and wide screens.
     const r = stage.getBoundingClientRect();
     stage.style.setProperty('--zoom', (Math.max(innerWidth / r.width, innerHeight / r.height) * 1.15).toFixed(2));
