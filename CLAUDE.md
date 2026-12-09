@@ -21,9 +21,10 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
 - Host: Office of Cabinet Affairs and Strategic Coordination (OCASC).
 - Opening dinner: Sunday 13 December, 6:30 PM at the venue, for all participants (added
   2026-12-02; in `AGENDA` Day 1 and the details list).
-- Invitation page (2026-12-08, the owner): "The Office of Cabinet Affairs and Strategic Coordination
-  (OCASC) presents" above the title (was "requests your presence at the"), and no "With warm
-  regards" sign-off. The owner also removed the dates-and-venue line under the theme (the details
+- Invitation page (2026-12-08, the owner): no "With warm regards" sign-off. The line above the
+  title ("The Office of Cabinet Affairs and Strategic Coordination (OCASC) presents", earlier
+  "requests your presence at the") was removed on 2026-12-09 at the owner's request; OCASC
+  still shows as Host in the details panel, and `EVENT.hostLong` stays for the calendar file. The owner also removed the dates-and-venue line under the theme (the details
   panel has them), the "to go" under the countdown, the "Give feedback" button and the calendar
   buttons (Google Calendar, Apple / Outlook). `build.py` still writes `apf-2026.ics`, unlinked.
 - Dress: "National dress" only. The organisers asked not to mention kabney or rachu.
