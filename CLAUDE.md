@@ -148,8 +148,11 @@ width (375 px) before asking for review.
   turns open in place (`is-opening`), light blooms from the opened page (`.b-light`, with soft rays
   turning behind the book, `.b-rays`), the view zooms into the bright page until the screen is all
   light (`is-zooming`, `.ent-flash`), then the site fades and zooms in out of it (`.site-in`). The
-  owner turned down a whole-screen page turn and the cover growing straight into the site. With
-  reduced motion the cover just fades. The opened page is blank: the owner removed the "Welcome to
+  owner turned down a whole-screen page turn and the cover growing straight into the site. Everyone
+  sees the cover turn (2026-12-09: the owner saw it open with no turn on some devices; those had
+  animations turned off, which used to skip the turn). The turn is a keyframe animation (`coverOpen`),
+  not a transition, so it always plays from shut; with reduced motion only the zoom is left out and
+  the light fades in. The opened page is blank: the owner removed the "Welcome to
   the Annual Planning Forum 2026" page on 2026-12-07 (restore it from the commit before "Open the
   invitation with one tap").
   The organisers removed an extra "Invitation" title page on 2026-12-02. A maroon ribbon marker hangs from the book. The organisers
