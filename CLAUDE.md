@@ -43,7 +43,14 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   Updated again from the doc on 2026-12-09: Day 1 "Where are we right now?" is the state of the nation
   (Sangay Phuntsho, DMDF, MoF, with SPD, OCASC); the Economic Cluster session adds "10X" and no longer
   names MoICE; Day 2 recap by DG, OCASC; guest speakers' titles added; and an untimed Day 2 item,
-  "Other ongoing initiatives", after the PPD session (shown with no time, as in the doc). Guest speakers are shown by name (see Leads below);
+  "Other ongoing initiatives", after the PPD session.
+  Updated again from the doc on 2026-12-12: sessions now list their parts with start times, one per
+  line in the detail (`.s-detail` has `white-space: pre-line`, so "\n" in a detail starts a line).
+  Day 1 "Where are we right now?" 11:45–13:00 and lunch 13:00–14:00; Day 2 lunch 12:30–14:00, human
+  resources 14:00–14:45, discipline of action 14:45–15:30, role of PPDs 15:45–16:00, other ongoing
+  initiatives 16:00–16:45 (OCASC); Day 3 "Voices of Planning Officers" led by DG, OCASC, no
+  "fishbowl" in the title. The doc's Social Cluster parts are 15:00–15:20 and 15:30–15:45 (shown as
+  given). Guest speakers are shown by name (see Leads below);
   OCASC's own presenters are shown by office, and "TBC" names become the role (e.g. "Guest speaker").
 - Look (2026-12-01): OCASC's logo file sets the theme. Colours navy #14264A, gold #D9A62B and cream
   #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it

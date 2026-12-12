@@ -250,7 +250,7 @@ section{scroll-margin-top:84px}
 .sched li{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:4px 22px;padding:16px 12px;border-bottom:1px solid var(--line);align-items:baseline;margin-inline:-12px}
 .s-time{font:600 17px/1.25 var(--f-display);font-variant-numeric:tabular-nums;color:var(--kemar-text)}
 .s-title{font-weight:600;font-size:17px;line-height:1.35}
-.s-detail{color:var(--muted);font-size:15px;margin-top:3px}
+.s-detail{color:var(--muted);font-size:15px;margin-top:3px;white-space:pre-line}
 .s-time small{display:block;font:500 12px/1.4 var(--f-ui);color:var(--muted);letter-spacing:.02em;margin-top:2px}
 .s-lead{margin-top:6px;font-size:14px;color:var(--ink)}
 .s-lead span{font:700 10px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--kemar-text);margin-right:8px}
@@ -866,12 +866,12 @@ const AGENDA = [
     ['10:00','10:45','Keynote: where the world is headed','Where does Bhutan stand, and are we gearing up to take advantage?','Plenary','Guest speaker: Dr. Jeffrey D. Sachs, Columbia University'],
     ['10:45','11:00','Tea break and group photo','','Break',''],
     ['11:00','11:45','Overview and strategic direction','A recap of the 2025 Forum and what it achieved, and a mid-course reflection on the 13th FYP.','Plenary','DG, OCASC'],
-    ['11:45','12:30','Where are we right now?','The state of the nation: the current macroeconomic situation.','Plenary','Sangay Phuntsho, DMDF, MoF; SPD, OCASC'],
-    ['12:30','14:00','Lunch','','Break',''],
-    ['14:00','15:00','Are we on track? Economic Cluster','Joint agency presentations on the Economic Cluster’s progress, focusing on results and delivery: funding, capacity, and policy and tool gaps; 10X.','Plenary','Economic Cluster lead; OCASC'],
-    ['15:00','15:45','Are we on track? Social Cluster','Joint agency presentations on the Social Cluster’s progress, focusing on results and delivery: funding, capacity, and policy and tool gaps.','Plenary','Social Cluster lead'],
+    ['11:45','13:00','Where are we right now?','11:45 Bhutan’s strategic situation and challenges\n12:00 The current macroeconomic situation\n12:30 Questions and answers','Plenary','Sangay Phuntsho, DMDF, MoF; SPD, OCASC'],
+    ['13:00','14:00','Lunch','','Break',''],
+    ['14:00','15:00','Are we on track? Economic Cluster','14:00 Joint agency presentations on the Economic Cluster’s progress, focusing on results and delivery: funding, capacity, and policy and tool gaps\n14:15 Questions and answers\n14:40 The role of PPDs in achieving 10X','Plenary','Economic Cluster lead; OCASC'],
+    ['15:00','15:45','Are we on track? Social Cluster','15:00 Joint agency presentations on the Social Cluster’s progress, focusing on results and delivery: funding, capacity, and policy and tool gaps\n15:30 Questions and answers','Plenary','Social Cluster lead'],
     ['15:45','16:00','Tea break','','Break',''],
-    ['16:00','17:00','Are we on track? Governance and Security Clusters','Joint agency presentations on the progress of the Governance and Security Clusters, followed by a plenary on gaps common to all clusters.','Plenary','Governance and Security Cluster leads'],
+    ['16:00','17:00','Are we on track? Governance and Security Clusters','16:00 Joint agency presentations on the Governance Cluster’s progress\n16:15 Joint agency presentations on the Security Cluster’s progress\n16:30 Questions and answers','Plenary','Governance and Security Cluster leads'],
     ['17:00','17:15','Day 1 wrap-up: key takeaways','','Plenary','OCASC'],
     ['18:30','','Opening dinner','All participants, at the venue.','Social',''],
   ]},
@@ -879,15 +879,15 @@ const AGENDA = [
     about:'Equipping ourselves to deliver: plans and policies, finance and people, discipline of implementation, and the role of PPDs.', items:[
     ['09:00','09:15','Recap of Day 1','','Plenary','DG, OCASC'],
     ['09:15','10:00','Building blocks to get there: an overview of the PPD skillset we need','The roles and competencies PPDs need to deliver: good plans and policies, financial and HR mobilisation, and discipline of action.','Plenary','DG, OCASC'],
-    ['10:00','11:00','Good plans and policies','Relevant and coherent plans, and policy harmonisation that is timely, coherent and conducive.','Plenary','NPCD, OCASC'],
+    ['10:00','11:00','Good plans and policies','10:00 Relevant and coherent plans, and policy harmonisation that is timely, coherent and conducive\n10:30 Questions and answers','Plenary','NPCD, OCASC'],
     ['11:00','11:15','Tea break','','Break',''],
-    ['11:15','12:30','Timely and adequate financial resources','Resource mobilisation for an LDC-graduated country. Global: the changing landscape of development finance. Domestic: financing the plan at home. Followed by questions and answers.','Plenary','Guest speakers: Jagjeet Sareen, Regional Director for Asia Pacific, Dalberg (global); Yeshey Lhendup, Dy. Chief Program Officer, DMDF, MoF (domestic)'],
-    ['12:30','13:30','Lunch','','Break',''],
-    ['13:30','14:15','Timely and adequate human resources','Workforce planning and the capacity to deliver the plan.','Plenary',''],
-    ['14:15','15:30','Discipline of action to implement','Delivering and monitoring policies and plans: a discussion of the APA guidelines.','Plenary','SED, OCASC'],
+    ['11:15','12:30','Timely and adequate financial resources','Resource mobilisation for an LDC-graduated country.\n11:15 Global: the changing landscape of development finance\n11:35 Questions and answers\n11:50 Domestic: financing the plan at home\n12:10 Questions and answers','Plenary','Guest speakers: Jagjeet Sareen, Regional Director for Asia Pacific, Dalberg (global); Yeshey Lhendup, Dy. Chief Program Officer, DMDF, MoF (domestic)'],
+    ['12:30','14:00','Lunch','','Break',''],
+    ['14:00','14:45','Timely and adequate human resources','14:00 Workforce planning and the capacity to deliver the plan\n14:20 Questions and answers','Plenary',''],
+    ['14:45','15:30','Discipline of action to implement','14:45 Delivering and monitoring policies and plans: a discussion of the APA guidelines\n15:00 Questions and answers','Plenary','SED, OCASC'],
     ['15:30','15:45','Tea break','','Break',''],
-    ['15:45','16:45','The role of PPDs in all of the above','Aligning to plans, leading resource mobilisation and leading the APA. Open discussion.','Working session','Facilitator: DG, OCASC'],
-    ['','','Other ongoing initiatives','National Social Protection Strategy, National Sustainable Population Development Strategy, Happiness Summit and G‑zero.','Plenary',''],
+    ['15:45','16:00','The role of PPDs in all of the above','Aligning to plans, leading resource mobilisation and leading the APA. Open discussion.','Working session','Facilitator: DG, OCASC'],
+    ['16:00','16:45','Other ongoing initiatives','National Social Protection Strategy, National Sustainable Population Development Strategy, Happiness Summit and G‑zero.','Plenary','OCASC'],
     ['16:45','17:00','Day 2 wrap-up: key takeaways','','Plenary','OCASC'],
   ]},
   { date:'2026-12-15', dow:'Tue', num:'15', theme:'Clearing the bottlenecks', title:'What are the challenges?',
@@ -898,9 +898,9 @@ const AGENDA = [
     ['10:45','13:00','AI capability building, part II','Hands-on application to PPD tasks.','Working session','Guest facilitator: Adrian Kogl, Head of Innovation, Pelsung'],
     ['13:00','14:00','Lunch','','Break',''],
     ['14:00','14:45','Sensitisation on the draft National Human Capital Development Plan','','Plenary','Bhutan Innovation Lab'],
-    ['14:45','15:00','Voices of Planning Officers and the future of planning: fishbowl','The bottlenecks to clear to make sure we get there: an open floor for planning officers.','Working session','OCASC'],
+    ['14:45','15:00','Voices of Planning Officers and the future of planning','The bottlenecks to clear to make sure we get there: an open floor for planning officers.','Working session','DG, OCASC'],
     ['15:00','15:15','Tea break','','Break',''],
-    ['15:15','16:30','Voices of Planning Officers and the future of planning: fishbowl (continued)','','Working session','OCASC'],
+    ['15:15','16:30','Voices of Planning Officers and the future of planning (continued)','','Working session','DG, OCASC'],
     ['16:30','16:50','Way forward','Consolidated takeaways and commitments from the three days.','Plenary','OCASC'],
     ['16:50','17:00','Closing remarks','','Ceremony','OCASC'],
   ]},
