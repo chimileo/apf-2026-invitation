@@ -146,7 +146,11 @@ width (375 px) before asking for review.
     guests can keep anyone's photo, not just their own. Since 2026-12-15 (the owner's request) the viewer swipes
     through the whole wall: drag the photo sideways (or use the ‹ › arrows, arrow keys or a two-finger
     trackpad swipe, one photo per swipe) and the next
-    one slides in, with a "2 / 60" count (`Lightbox.openGallery`); it stops at the first and last photo. Right after posting, the status line
+    one slides in, with a "2 / 60" count (`Lightbox.openGallery`); it stops at the first and last photo.
+    Zoom (2026-12-15, the owner's request): pinch with two fingers or double-tap (double-click) to zoom
+    in up to 4x and back; while zoomed, one finger or the mouse moves around the photo instead of
+    swiping; on laptops a trackpad pinch (Safari's gesture events, or Ctrl + scroll) zooms and two
+    fingers move around. A new photo always opens unzoomed. Right after posting, the status line
     offers "Undo"; later, "Remove" sits under the guest's own photos (same browser only,
     because the removal token lives in that browser's storage).
   - "Add a selfie" (the camera button in the header, or a floating button on older browsers)
