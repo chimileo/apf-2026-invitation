@@ -141,7 +141,8 @@ width (375 px) before asking for review.
     and Share is labelled "Save or share".
   - Every photo on the wall opens in a viewer with Save / Share, so
     guests can keep anyone's photo, not just their own. Since 2026-12-15 (the owner's request) the viewer swipes
-    through the whole wall: drag the photo sideways (or use the ‹ › arrows or arrow keys) and the next
+    through the whole wall: drag the photo sideways (or use the ‹ › arrows, arrow keys or a two-finger
+    trackpad swipe, one photo per swipe) and the next
     one slides in, with a "2 / 60" count (`Lightbox.openGallery`); it stops at the first and last photo. Right after posting, the status line
     offers "Undo"; later, "Remove" sits under the guest's own photos (same browser only,
     because the removal token lives in that browser's storage).

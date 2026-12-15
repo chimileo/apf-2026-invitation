@@ -1361,7 +1361,7 @@ const Lightbox = (() => {
       return im;
   }
   /* Swipe between the wall's photos (2026-12-15, the owner's request): drag the photo sideways and
-     the next or previous one slides in; the arrows and the arrow keys do the same. */
+     the next or previous one slides in; the arrows, the arrow keys and a two-finger trackpad swipe do the same. */
   const stage = $('#lbStage'), prevBtn = $('#lbPrev'), nextBtn = $('#lbNext'), count = $('#lbCount');
   let slides = null, idx = 0, sliding = false, drag = null;
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1426,6 +1426,17 @@ const Lightbox = (() => {
   }
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
+  // A two-finger sideways swipe on a laptop trackpad (Mac and others) moves one photo per swipe. The
+  // trackpad keeps sending a slowing stream after the fingers lift, so wait for it to stop before the next.
+  let wheelAcc = 0, wheelLock = false, wheelQuiet = 0;
+  dlg.addEventListener('wheel', e => {
+    if (!slides || slides.length < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();   // also stops the browser treating it as Back / Forward
+    clearTimeout(wheelQuiet); wheelQuiet = setTimeout(() => { wheelAcc = 0; wheelLock = false; }, 220);
+    if (wheelLock) return;
+    wheelAcc += e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX;
+    if (Math.abs(wheelAcc) > 50 && !sliding){ wheelLock = true; step(wheelAcc > 0 ? 1 : -1); }   // mid-slide: try again on the next event
+  }, { passive: false });
   return {
     openSvg(svg, title, text){ single(); current = null; actions.hidden = true; note.textContent = ''; body.innerHTML = svg; setCap(title, text); openDlg(); },
     // A list of photos to swipe through, starting at index i. Each: { src, alt, title, text, saveName }.
