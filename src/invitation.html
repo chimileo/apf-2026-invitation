@@ -312,6 +312,9 @@ section{scroll-margin-top:84px}
 .rm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-inline:4px;font-size:13px}
 .rm button{font:600 12px/1 var(--f-ui);padding:7px 10px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);cursor:pointer;border-radius:2px}
 .rm button.danger{border-color:var(--maroon);color:var(--maroon)}
+/* the owner's Delete on the selfie wall (public site, private owner link) */
+.owner-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 12px;color:var(--maroon);font:600 13px/1.3 var(--f-ui)}
+.owner-bar b{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .rm input{flex:1 1 100%;min-width:0;font:inherit;padding:7px 8px;border:1px solid var(--line-strong);border-radius:2px;background:var(--paper);color:var(--ink)}
 .rm .rm-err{flex-basis:100%;color:var(--maroon)}
 .img-missing{display:grid;place-items:center;aspect-ratio:4/5;background:var(--band);color:var(--muted);font-size:13px;padding:12px;text-align:center}
@@ -766,6 +769,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
         </header>
         <p class="note-inline" id="inAppHint" hidden>Saving not working? Open this page in Chrome or Safari.</p>
         <p class="status" id="wallState" role="status"></p>
+        <p class="owner-bar" id="ownerBar" hidden><b>Owner mode</b><button type="button" class="link-btn" id="ownerOut">Sign out</button></p>
         <div class="wall" id="wall"></div>
         <div class="empty" id="wallEmpty">
           <strong>No selfies yet</strong>
@@ -913,6 +917,13 @@ const store = {
   get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
 };
+// The owner's private link (…/#owner=CODE) signs this device in for Delete on the selfie wall.
+// Read it once and take it out of the address straight away.
+const OWNER_LINK = (() => {
+  const m = /^#owner=([A-Za-z0-9_-]{20,100})$/.exec(location.hash || '');
+  if (m){ try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  return m ? m[1] : '';
+})();
 const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function el(tag, attrs = {}, kids = []){
@@ -1408,14 +1419,15 @@ function imgOrPlaceholder(src, alt, missing = 'This photo is visible to signed-i
   im.addEventListener('error', () => im.replaceWith(el('div', { class:'img-missing', text: missing })), { once:true });
   return im;
 }
-// Remove with a yes/keep check. "extra" buttons (such as Edit) sit beside Remove. Returns the box.
-function confirmRemove(container, onYes, question = 'Remove this photo?', extra = []){
+// Remove (or Delete) with a yes/keep check. "extra" buttons (such as Edit) sit beside it. Returns the box.
+function confirmRemove(container, onYes, question = 'Remove this photo?', extra = [], verb = 'Remove'){
+  const v = verb.toLowerCase(), doing = verb.replace(/e$/, '') + 'ing…';
   const box = el('div', { class:'rm' });
-  const ask = el('button', { type:'button', text:'Remove' });
+  const ask = el('button', { type:'button', text: verb });
   ask.addEventListener('click', () => {
-    const yes = el('button', { type:'button', class:'danger', text:'Yes, remove' }), no = el('button', { type:'button', text:'Keep' });
+    const yes = el('button', { type:'button', class:'danger', text:'Yes, ' + v }), no = el('button', { type:'button', text:'Keep' });
     no.addEventListener('click', () => box.replaceChildren(...extra, ask));
-    yes.addEventListener('click', async () => { yes.disabled = no.disabled = true; yes.textContent = 'Removing…'; try { await onYes(); } catch (e) { box.replaceChildren(el('span', { text:'Could not remove. Try again.' }), ...extra, ask); } });
+    yes.addEventListener('click', async () => { yes.disabled = no.disabled = true; yes.textContent = doing; try { await onYes(); } catch (e) { box.replaceChildren(el('span', { text:'Could not ' + v + '. Try again.' }), ...extra, ask); } });
     box.replaceChildren(el('span', { text: question }), yes, no);
   });
   box.append(...extra, ask); container.append(box);
@@ -1541,7 +1553,7 @@ const PublicWall = (() => {
     const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
     const h = hex(b); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
   };
-  let items = [], loaded = false, note = '', started = false, editing = false;
+  let items = [], loaded = false, note = '', started = false, editing = false, ownerMsg = '';
   const setNote = t => { note = t; if (Caps.ready) $('#wallState').textContent = t; };
 
   async function refresh(){
@@ -1550,7 +1562,7 @@ const PublicWall = (() => {
       if (!r.ok) throw new Error('list ' + r.status);
       const rows = await r.json();
       items = Array.isArray(rows) ? rows.filter(x => x && typeof x.id === 'string' && PATH.test(x.path) && PATH.test(x.thumb_path)) : [];
-      loaded = true; setNote(''); if (!editing) render();
+      loaded = true; setNote(ownerMsg); ownerMsg = ''; if (!editing) render();
     } catch (e) {
       if (!loaded) setNote('Couldn’t load the wall. Retrying shortly.');
     }
@@ -1572,6 +1584,8 @@ const PublicWall = (() => {
         swap.addEventListener('click', () => { SelfieReplace.target = { id: it.id, caption }; $('#selfieReplace').click(); });
         edit.addEventListener('click', () => editCaption(box, it, caption));
       }
+      // The owner (signed in with their private link) can delete anyone's photo.
+      else if (ownerCode) confirmRemove(fig, () => ownerDelete(it.id), 'Delete this photo?', [], 'Delete');
       return fig;
     }));
     $('#wallEmpty').hidden = items.length > 0;
@@ -1640,6 +1654,42 @@ const PublicWall = (() => {
     if (!r.ok) throw new Error('remove ' + r.status);
     const m = tokens(); delete m[id]; setTokens(m);
     items = items.filter(x => x.id !== id); render();
+  }
+  /* The owner's Delete (2026-12-15, the owner's request: only they can delete). The owner opens their
+     private link (…/#owner=CODE, kept in a file on their computer) once on each device; the database
+     checks the code (supabase/owner-delete.sql), which it stores only as a fingerprint. Delete hides
+     the photo for everyone; Undo, or the Supabase dashboard, brings it back. Participants never see
+     Delete and make no extra requests. */
+  const OWNER = 'apf26-owner';
+  let ownerCode = on ? String(store.get(OWNER) || '') : '';
+  async function rpc(fn, body){
+    const r = await fetch(url + '/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(body), headers: headers({ 'Content-Type': 'application/json' }) });
+    if (!r.ok) throw new Error(fn + ' ' + r.status);
+    return r.json();
+  }
+  function setOwner(c){ ownerCode = c; store.set(OWNER, c); $('#ownerBar').hidden = !c; if (loaded && !editing) render(); }
+  async function ownerHide(id, hidden){
+    if (await rpc('owner_hide_selfie', { p_code: ownerCode, p_id: id, p_hidden: hidden }) !== true) throw new Error('not changed');
+  }
+  async function ownerDelete(id){
+    await ownerHide(id, true);
+    items = items.filter(x => x.id !== id); render();
+    const s = $('#wallState'), undo = el('button', { type:'button', class:'link-btn', text:'Undo' });
+    s.replaceChildren('Deleted. ', undo);
+    undo.addEventListener('click', async () => {
+      undo.disabled = true;
+      try { await ownerHide(id, false); s.textContent = ''; refresh(); } catch (e) { s.textContent = 'Could not undo. Try again.'; }
+    });
+  }
+  if (on){
+    $('#ownerBar').hidden = !ownerCode;
+    $('#ownerOut').addEventListener('click', () => setOwner(''));
+    // Check a new link, and check a saved code again on each visit (a withdrawn code stops working).
+    const c = OWNER_LINK || ownerCode;
+    if (c) rpc('is_wall_owner', { p_code: c }).then(ok => {
+      if (ok === true) setOwner(c);
+      else { setOwner(''); if (OWNER_LINK) setNote(ownerMsg = 'That owner link is not valid.'); }
+    }).catch(() => {});
   }
   function start(){
     if (!on || started) return; started = true;

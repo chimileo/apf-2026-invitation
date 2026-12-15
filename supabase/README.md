@@ -56,6 +56,11 @@ There is no moderator code any more (`remove-moderator.sql`, run on 2026-12-04, 
 a photo or feedback reply off the site, tick `hidden` on its row in Table Editor → `selfies` or
 `feedback`; untick it to bring it back.
 
+Since 2026-12-15 the owner can also delete photos from the selfie wall itself: `owner-delete.sql`
+adds `wall_owner` (code fingerprints only) and the `is_wall_owner` / `owner_hide_selfie` functions.
+The owner's private link (…/#owner=CODE) is kept only in a file on the owner's computer; add its
+fingerprint in the SQL editor as the file explains, never in this repository. Delete hides the row.
+
 ## Own posts
 
 `own-edits.sql` (run on 2026-12-04) lets each participant change or remove their own feedback reply
