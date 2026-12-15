@@ -224,6 +224,13 @@ width (375 px) before asking for review.
   reversible; do not delete rows unless the owner asks.
   `supabase/remove-moderator.sql` (run 2026-12-04) dropped the `moderators` table and the
   `is_moderator` / `moderate` functions; the page clears a code saved as `apf26-moderator`.
+- Owner Delete on the selfie wall (2026-12-15, the owner: "delete buttons on the wall but others
+  shouldn't be able to delete, only me"). The owner opens a private link (`…/#owner=CODE`, kept only
+  in a file on the owner's computer, never in this repository or a chat) once per device; the page
+  reads `OWNER_LINK`, takes it out of the address, checks it with `is_wall_owner`
+  (`supabase/owner-delete.sql`) and keeps it as `apf26-owner`. That device then shows "Owner mode ·
+  Sign out" above the wall and Delete under every photo; Delete hides the row for everyone
+  (`owner_hide_selfie`), with Undo. Selfies only, not feedback replies. Participants see nothing new.
 - Venue facts (checked 2026-12-02): Thimphu to Phuentsholing is about 150 km and around 4 hours by
   road since the Damchu–Chhukha bypass opened in July 2018 (the route map shows Chuzom, Damchu,
   Chhukha, Gedu and Kharbandi). The hotel's own website gives its address as Rinchending,
