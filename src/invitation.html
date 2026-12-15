@@ -495,6 +495,13 @@ dialog{overflow:auto;overscroll-behavior:contain}
 .lb-actions .lb-ghost{background:transparent;color:#f1efe8;border-color:rgba(255,255,255,.35)}
 .lb-note{margin:0;font-size:14px;color:#c9c6bd}
 .lb-note:empty{display:none}
+/* swipe between photos in the viewer (selfie wall) */
+.lb-stage{position:relative;overflow:hidden;touch-action:pan-y}
+#lbBody{user-select:none;-webkit-user-select:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;padding:0 0 3px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(11,19,36,.6);color:#fff;font:400 28px/1 var(--f-ui);cursor:pointer}
+.lb-prev{left:6px}
+.lb-next{right:6px}
+.lb-count{font:600 12px/1 var(--f-ui);letter-spacing:.12em;color:#bbb}
 .fab{position:fixed;z-index:8;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;background:var(--kemar-bg);color:var(--on-kemar);font:600 14px/1 var(--f-ui);letter-spacing:.03em;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s ease,transform .25s ease}
 .fab svg{width:18px;height:18px}
 .fab.is-away{opacity:0;transform:translateY(12px);pointer-events:none}
@@ -821,8 +828,12 @@ dialog{overflow:auto;overscroll-behavior:contain}
 
 <dialog id="lightbox" aria-label="Photo viewer">
   <div class="dlg-in">
-    <div class="dlg-head"><span></span><button type="button" class="x" id="lbClose" aria-label="Close">×</button></div>
-    <div id="lbBody"></div>
+    <div class="dlg-head"><span class="lb-count" id="lbCount"></span><button type="button" class="x" id="lbClose" aria-label="Close">×</button></div>
+    <div class="lb-stage" id="lbStage">
+      <div id="lbBody"></div>
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo" hidden>‹</button>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo" hidden>›</button>
+    </div>
     <p class="lb-cap" id="lbCap"></p>
     <div class="lb-actions" id="lbActions" hidden>
       <button type="button" class="btn" id="lbShare" hidden>Share</button>
@@ -1338,11 +1349,8 @@ const Lightbox = (() => {
       note.textContent = 'Opened in a new tab.';
     }
   });
-  return {
-    openSvg(svg, title, text){ current = null; actions.hidden = true; note.textContent = ''; body.innerHTML = svg; setCap(title, text); openDlg(); },
-    // saveName: offer Save/Share for this photo (selfies).
-    openImg(src, alt, title, text, saveName){
-      const im = el('img', { src, alt: alt || '' }); body.replaceChildren(im); setCap(title, text); note.textContent = '';
+  function showImg(src, alt, title, text, saveName){
+      const im = el('img', { src, alt: alt || '', draggable: 'false' }); body.replaceChildren(im); setCap(title, text); note.textContent = '';
       const iosWeb = IS_IOS && !IN_VIEWER;
       actions.hidden = !saveName; shareBtn.hidden = true;
       shareBtn.textContent = iosWeb ? 'Save or share' : 'Share';
@@ -1350,6 +1358,81 @@ const Lightbox = (() => {
       saveBtn.textContent = 'Save';
       if (saveName) prepare(src, saveName); else current = null;
       if (saveName && iosWeb) note.textContent = 'Press and hold the photo to save it.';
+      return im;
+  }
+  /* Swipe between the wall's photos (2026-12-15, the owner's request): drag the photo sideways and
+     the next or previous one slides in; the arrows and the arrow keys do the same. */
+  const stage = $('#lbStage'), prevBtn = $('#lbPrev'), nextBtn = $('#lbNext'), count = $('#lbCount');
+  let slides = null, idx = 0, sliding = false, drag = null;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function single(){ slides = null; prevBtn.hidden = nextBtn.hidden = true; count.textContent = ''; body.style.transform = ''; }
+  function show(i){
+    idx = i; const s = slides[i];
+    const im = showImg(s.src, s.alt, s.title, s.text, s.saveName);
+    count.textContent = slides.length > 1 ? (i + 1) + ' / ' + slides.length : '';
+    prevBtn.hidden = i === 0; nextBtn.hidden = i === slides.length - 1;
+    [i - 1, i + 1].forEach(j => { if (slides[j]) new Image().src = slides[j].src; });   // ready before the next swipe
+    return im;
+  }
+  const move = x => { body.style.transform = x ? 'translateX(' + x + 'px)' : ''; };
+  function settle(from){
+    move(0);
+    if (from && !reduceMotion) body.animate([{ transform: 'translateX(' + from + 'px)' }, { transform: 'translateX(0)' }], { duration: 200, easing: 'ease-out' });
+  }
+  async function step(dir, from = 0){
+    if (!slides || sliding) return;
+    const j = idx + dir;
+    if (j < 0 || j >= slides.length){ settle(from); return; }
+    sliding = true;
+    const w = stage.clientWidth || 300;
+    if (!reduceMotion){
+      const out = body.animate([{ transform: 'translateX(' + from + 'px)', opacity: 1 }, { transform: 'translateX(' + (-dir * w) + 'px)', opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' });
+      await Promise.race([out.finished.catch(() => {}), wait(400)]);   // never stuck if the page is hidden mid-swipe
+      move(0); const im = show(j); out.cancel();
+      body.style.opacity = '0';
+      await Promise.race([im.decode ? im.decode().catch(() => {}) : null, wait(600)]);
+      body.style.opacity = '';
+      const inn = body.animate([{ transform: 'translateX(' + (dir * w * 0.5) + 'px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 230, easing: 'ease-out' });
+      await Promise.race([inn.finished.catch(() => {}), wait(450)]);
+    } else { move(0); show(j); }
+    sliding = false;
+  }
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
+  dlg.addEventListener('keydown', e => {
+    if (!slides || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  stage.addEventListener('pointerdown', e => {
+    if (!slides || slides.length < 2 || sliding || e.button > 0 || (e.target.closest && e.target.closest('.lb-nav'))) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), on: false, dx: 0 };
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on){
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)){ drag = null; return; }   // up/down: leave it to scrolling
+      drag.on = true; try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    const atEnd = (idx === 0 && dx > 0) || (idx === slides.length - 1 && dx < 0);
+    drag.dx = atEnd ? dx / 3 : dx; move(drag.dx);
+  });
+  function endDrag(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; if (!d.on) return;
+    const dx = e.clientX - d.x, flick = Math.abs(dx) > 30 && Date.now() - d.t < 300;
+    if (e.type === 'pointerup' && (Math.abs(dx) > stage.clientWidth * 0.2 || flick)) step(dx < 0 ? 1 : -1, d.dx); else settle(d.dx);
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  return {
+    openSvg(svg, title, text){ single(); current = null; actions.hidden = true; note.textContent = ''; body.innerHTML = svg; setCap(title, text); openDlg(); },
+    // A list of photos to swipe through, starting at index i. Each: { src, alt, title, text, saveName }.
+    openGallery(list, i){ if (!list || !list[i]) return; slides = list; body.style.transform = ''; show(i); openDlg(); },
+    // saveName: offer Save/Share for this photo (selfies).
+    openImg(src, alt, title, text, saveName){
+      single(); showImg(src, alt, title, text, saveName);
       openDlg();
     },
   };
@@ -1443,10 +1526,12 @@ async function renderWall(){
   if (Caps.user && list.length){ try { names = await Caps.user.profiles([...new Set(list.map(x => x.uid))]); } catch (e) {} }
   if (token !== wallToken) return;
   const grid = $('#wall');
+  const nameOf = x => (names[x.uid] && names[x.uid].name) || (x.uid === Caps.uid ? 'You' : 'A participant');
+  const slideOf = x => ({ src: blobUrl(x.a), alt: 'Selfie posted by ' + nameOf(x), title: x.c || 'Forum selfie', text: nameOf(x) + ' · ' + fmtDay(x.t), saveName: 'APF-2026-selfie.jpg' });
   grid.replaceChildren(...list.map(item => {
-    const name = (names[item.uid] && names[item.uid].name) || (item.uid === Caps.uid ? 'You' : 'A participant');
+    const name = nameOf(item);
     const view = el('button', { type:'button', class:'view', 'aria-label':'View larger' }, imgOrPlaceholder(blobUrl(item.a), 'Selfie posted by ' + name));
-    view.addEventListener('click', () => Lightbox.openImg(blobUrl(item.a), 'Selfie posted by ' + name, item.c || 'Forum selfie', name + ' · ' + fmtDay(item.t), 'APF-2026-selfie.jpg'));
+    view.addEventListener('click', () => Lightbox.openGallery(list.map(slideOf), list.indexOf(item)));
     const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ item.c ? el('span', { class:'shot-cap', text:item.c }) : null, el('span', { class:'shot-by', text: name + ' · ' + fmtDay(item.t) }) ]) ]);
     if (Caps.db && (item.uid === Caps.uid || Caps.canEdit)) confirmRemove(fig, () => removeShot(item));
     return fig;
@@ -1569,13 +1654,18 @@ const PublicWall = (() => {
   }
   function render(){
     const mine = tokens();
+    // The viewer swipes through the whole wall, newest first, as shown.
+    const slideOf = x => {
+      const c = typeof x.caption === 'string' ? x.caption.slice(0, 100) : '';
+      return { src: imgUrl(x.path), alt: c || 'Forum selfie', title: c || 'Forum selfie', text: (mine[x.id] ? 'You · ' : '') + fmtDay(Date.parse(x.created_at)), saveName: 'APF-2026-selfie.jpg' };
+    };
     $('#wall').hidden = false;
     $('#wall').replaceChildren(...items.map(it => {
       const caption = typeof it.caption === 'string' ? it.caption.slice(0, 100) : '';
       const own = !!mine[it.id], when = (own ? 'You · ' : '') + fmtDay(Date.parse(it.created_at));
       const view = el('button', { type:'button', class:'view', 'aria-label':'View larger, save or share' },
         imgOrPlaceholder(imgUrl(it.thumb_path), caption ? 'Forum selfie: ' + caption : 'Forum selfie', 'This photo could not be loaded.'));
-      view.addEventListener('click', () => Lightbox.openImg(imgUrl(it.path), caption || 'Forum selfie', caption || 'Forum selfie', when, 'APF-2026-selfie.jpg'));
+      view.addEventListener('click', () => Lightbox.openGallery(items.map(slideOf), items.indexOf(it)));
       const fig = el('figure', { class:'shot' }, [ view, el('figcaption', {}, [ caption ? el('span', { class:'shot-cap', text: caption }) : null, el('span', { class:'shot-by' + (own ? ' shot-mine' : ''), text: when }) ]) ]);
       // Only the person who posted a photo can change its photo or caption, or remove it.
       if (own){
