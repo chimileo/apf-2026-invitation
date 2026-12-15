@@ -50,7 +50,10 @@ forwarding page (`build.py --forward-to`, run by `.github/workflows/pages.yml`) 
   resources 14:00–14:45, discipline of action 14:45–15:30, role of PPDs 15:45–16:00, other ongoing
   initiatives 16:00–16:45 (OCASC); Day 3 "Voices of Planning Officers" led by DG, OCASC, no
   "fishbowl" in the title. The doc's Social Cluster parts are 15:00–15:20 and 15:30–15:45 (shown as
-  given). Guest speakers are shown by name (see Leads below);
+  given).
+  Updated again from the doc on 2026-12-15: the Prime Minister's address moved from Day 1 (09:40–10:00)
+  to Day 3, 14:00–14:30, and the human capital plan session is now 14:30–14:45. Day 1 now has no item
+  between the opening (09:30–09:40) and the keynote (10:00), as in the doc. Guest speakers are shown by name (see Leads below);
   OCASC's own presenters are shown by office, and "TBC" names become the role (e.g. "Guest speaker").
 - Look (2026-12-01): OCASC's logo file sets the theme. Colours navy #14264A, gold #D9A62B and cream
   #F8F1E3, type Montserrat, gold cloud scrolls; a little maroon and green from the emblem keep it
