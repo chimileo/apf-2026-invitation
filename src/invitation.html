@@ -502,6 +502,11 @@ dialog{overflow:auto;overscroll-behavior:contain}
 .lb-prev{left:6px}
 .lb-next{right:6px}
 .lb-count{font:600 12px/1 var(--f-ui);letter-spacing:.12em;color:#bbb}
+/* zoom in the viewer: pinch, double-tap, trackpad pinch */
+.lb-stage img{transform-origin:50% 50%;will-change:transform;cursor:zoom-in}
+.lb-stage.is-zoomed{touch-action:none}
+.lb-stage.is-zoomed img{cursor:grab}
+.lb-stage.is-zoomed .lb-nav{opacity:.35}
 .fab{position:fixed;z-index:8;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;background:var(--kemar-bg);color:var(--on-kemar);font:600 14px/1 var(--f-ui);letter-spacing:.03em;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s ease,transform .25s ease}
 .fab svg{width:18px;height:18px}
 .fab.is-away{opacity:0;transform:translateY(12px);pointer-events:none}
@@ -1350,7 +1355,9 @@ const Lightbox = (() => {
     }
   });
   function showImg(src, alt, title, text, saveName){
+      if (typeof resetZoom === 'function') resetZoom();
       const im = el('img', { src, alt: alt || '', draggable: 'false' }); body.replaceChildren(im); setCap(title, text); note.textContent = '';
+      stage.classList.remove('is-zoomed');
       const iosWeb = IS_IOS && !IN_VIEWER;
       actions.hidden = !saveName; shareBtn.hidden = true;
       shareBtn.textContent = iosWeb ? 'Save or share' : 'Share';
@@ -1403,11 +1410,70 @@ const Lightbox = (() => {
     if (!slides || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
     e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1);
   });
+  /* Zoom (2026-12-15, the owner's request: zoom in and out with two fingers, as in a phone's photo
+     viewer). Pinch with two fingers, or double-tap (double-click) to zoom in and back out. While
+     zoomed in, one finger (or the mouse) moves around the photo instead of swiping to the next one.
+     On a laptop, pinch on the trackpad (or Ctrl + scroll) zooms and two fingers move around. */
+  const MAX_ZOOM = 4, pts = new Map();
+  let zs = 1, zx = 0, zy = 0, pinch = null, pan = null, tap = null;
+  const zimg = () => body.querySelector('img');
+  const zoomed = () => zs > 1.01;
+  function paintZoom(animate){
+    const im = zimg(); if (!im) return;
+    im.style.transition = animate && !reduceMotion ? 'transform .22s ease-out' : '';
+    im.style.transform = zoomed() ? 'translate(' + zx + 'px,' + zy + 'px) scale(' + zs + ')' : '';
+    stage.classList.toggle('is-zoomed', zoomed());
+  }
+  function clampPan(){
+    const im = zimg(); if (!im) return;
+    const mx = (im.offsetWidth * zs - im.offsetWidth) / 2, my = (im.offsetHeight * zs - im.offsetHeight) / 2;
+    zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy));
+  }
+  // Zoom to scale s, keeping the point under (x, y) on the screen where it is.
+  function zoomTo(s, x, y, animate){
+    const im = zimg(); if (!im) return;
+    s = Math.max(1, Math.min(MAX_ZOOM, s));
+    const r = im.getBoundingClientRect(), cx = r.left + r.width / 2 - zx, cy = r.top + r.height / 2 - zy;
+    const px = x - cx, py = y - cy;
+    zx = px - (px - zx) * s / zs; zy = py - (py - zy) * s / zs; zs = s;
+    if (!zoomed()){ zs = 1; zx = zy = 0; }
+    clampPan(); paintZoom(animate);
+  }
+  function resetZoom(){ zs = 1; zx = zy = 0; pinch = pan = null; paintZoom(false); }
+  const twoPts = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+
   stage.addEventListener('pointerdown', e => {
-    if (!slides || slides.length < 2 || sliding || e.button > 0 || (e.target.closest && e.target.closest('.lb-nav'))) return;
+    if (sliding || e.button > 0 || (e.target.closest && e.target.closest('.lb-nav')) || !zimg()) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2){
+      // A second finger: stop any swipe and start pinching.
+      if (drag && drag.on) settle(drag.dx);
+      drag = null; pan = null; tap = null;
+      const m = twoPts(); pinch = { d: m.d, s: zs, x: m.x, y: m.y };
+      for (const id of pts.keys()){ try { stage.setPointerCapture(id); } catch (_) {} }
+      return;
+    }
+    if (pts.size > 2) return;
+    tap = { x: e.clientX, y: e.clientY, t: Date.now() };
+    if (zoomed()){ pan = { id: e.pointerId, x: e.clientX, y: e.clientY, zx, zy }; try { stage.setPointerCapture(e.pointerId); } catch (_) {} return; }
+    if (!slides || slides.length < 2) return;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), on: false, dx: 0 };
   });
   stage.addEventListener('pointermove', e => {
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
+    if (pinch && pts.size === 2){
+      const m = twoPts();
+      zoomTo(pinch.s * m.d / pinch.d, m.x, m.y, false);
+      zx += m.x - pinch.x; zy += m.y - pinch.y; pinch.x = m.x; pinch.y = m.y;
+      pinch.s = zs; pinch.d = m.d;
+      clampPan(); paintZoom(false);
+      return;
+    }
+    if (pan && e.pointerId === pan.id){
+      zx = pan.zx + e.clientX - pan.x; zy = pan.zy + e.clientY - pan.y; clampPan(); paintZoom(false);
+      return;
+    }
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.on){
@@ -1418,23 +1484,53 @@ const Lightbox = (() => {
     const atEnd = (idx === 0 && dx > 0) || (idx === slides.length - 1 && dx < 0);
     drag.dx = atEnd ? dx / 3 : dx; move(drag.dx);
   });
-  function endDrag(e){
+  let lastTap = null;
+  function endPointer(e){
+    pts.delete(e.pointerId);
+    if (pinch){
+      if (pts.size < 2) pinch = null;
+      if (pts.size === 1 && zoomed()){ const [id, p] = [...pts.entries()][0]; pan = { id, x: p.x, y: p.y, zx, zy }; }
+      if (!zoomed()) resetZoom();
+      return;
+    }
+    if (pan && e.pointerId === pan.id) pan = null;
+    // Double-tap (or double-click): zoom in on that spot, or back out.
+    if (tap && e.type === 'pointerup' && Date.now() - tap.t < 300){
+      const now = { x: e.clientX, y: e.clientY, t: Date.now() };
+      if (lastTap && now.t - lastTap.t < 320 && Math.hypot(now.x - lastTap.x, now.y - lastTap.y) < 30){
+        lastTap = null; drag = null;
+        if (zoomed()){ zs = 1; zx = zy = 0; paintZoom(true); } else zoomTo(2.5, now.x, now.y, true);
+        return;
+      }
+      lastTap = now;
+    }
+    tap = null;
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null; if (!d.on) return;
     const dx = e.clientX - d.x, flick = Math.abs(dx) > 30 && Date.now() - d.t < 300;
     if (e.type === 'pointerup' && (Math.abs(dx) > stage.clientWidth * 0.2 || flick)) step(dx < 0 ? 1 : -1, d.dx); else settle(d.dx);
   }
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  // Safari on a Mac sends a trackpad pinch as "gesture" events; iPhones send them too, but there the
+  // fingers are already handled above.
+  let gest = null;
+  dlg.addEventListener('gesturestart', e => { e.preventDefault(); gest = (pts.size || !zimg()) ? null : { s: zs }; });
+  dlg.addEventListener('gesturechange', e => { e.preventDefault(); if (gest) zoomTo(gest.s * e.scale, e.clientX, e.clientY, false); });
+  dlg.addEventListener('gestureend', e => { e.preventDefault(); gest = null; });
   // A two-finger sideways swipe on a laptop trackpad (Mac and others) moves one photo per swipe. The
   // trackpad keeps sending a slowing stream after the fingers lift, so wait for it to stop before the next.
+  // A trackpad pinch (or Ctrl + scroll) zooms; while zoomed in, two fingers move around the photo.
   let wheelAcc = 0, wheelLock = false, wheelQuiet = 0;
   dlg.addEventListener('wheel', e => {
+    const unit = e.deltaMode === 1 ? 16 : 1;
+    if (e.ctrlKey && zimg()){ e.preventDefault(); zoomTo(zs * Math.exp(-e.deltaY * unit / 100), e.clientX, e.clientY, false); return; }
+    if (zoomed() && zimg()){ e.preventDefault(); zx -= e.deltaX * unit; zy -= e.deltaY * unit; clampPan(); paintZoom(false); return; }
     if (!slides || slides.length < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();   // also stops the browser treating it as Back / Forward
     clearTimeout(wheelQuiet); wheelQuiet = setTimeout(() => { wheelAcc = 0; wheelLock = false; }, 220);
     if (wheelLock) return;
-    wheelAcc += e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX;
+    wheelAcc += e.deltaX * unit;
     if (Math.abs(wheelAcc) > 50 && !sliding){ wheelLock = true; step(wheelAcc > 0 ? 1 : -1); }   // mid-slide: try again on the next event
   }, { passive: false });
   return {
