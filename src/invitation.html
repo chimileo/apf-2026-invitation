@@ -301,6 +301,7 @@ section{scroll-margin-top:84px}
 
 /* selfie wall */
 .wall-actions{display:flex;flex-wrap:wrap;gap:8px}
+.uploads-closed #headSelfie,.uploads-closed #fabSelfie,.uploads-closed #selfieCamBtn,.uploads-closed #selfieFileBtn{display:none!important}
 .selfie-how{margin:28px 0 0;max-width:62ch;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);font-size:15.5px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px;margin-top:28px}
 .shot{margin:0;background:var(--paper);border:1px solid var(--line);padding:8px 8px 12px;box-shadow:var(--shadow);display:grid;gap:10px;align-content:start;min-width:0}
@@ -779,6 +780,7 @@ dialog{overflow:auto;overscroll-behavior:contain}
             <input type="file" id="selfieReplace" accept="image/*" class="visually-hidden" tabindex="-1">
           </div>
         </header>
+        <p class="note-inline" id="uploadsClosed" hidden>Photo uploads have closed. Thank you.</p>
         <p class="note-inline" id="inAppHint" hidden>Saving not working? Open this page in Chrome or Safari.</p>
         <p class="status" id="wallState" role="status"></p>
         <p class="owner-bar" id="ownerBar" hidden><b>Owner mode</b><button type="button" class="link-btn" id="ownerOut">Sign out</button></p>
@@ -873,7 +875,12 @@ const EVENT = {
   // Feedback is open now and closes at the end of December, Bhutan time
   // (supabase/feedback.sql stops accepting replies at the same moment).
   feedbackUntil: Date.parse('2027-01-01T00:00:00+06:00'),
+  // Photo uploads closed after the Forum (the owner's request, 18 Dec): the buttons are hidden and the
+  // wall stays up to view and save. The database itself still accepts photos (no rule there).
+  selfiesUntil: Date.parse('2026-12-18T00:00:00+06:00'),
 };
+const UPLOADS_OPEN = Date.now() < EVENT.selfiesUntil;
+if (!UPLOADS_OPEN) document.documentElement.classList.add('uploads-closed');
 
 /* From OCASC's draft agenda. Leads are offices only: no personal names, nothing TBC.
    Item: [start, end, title, detail, type, lead] */
@@ -1777,7 +1784,7 @@ const PublicWall = (() => {
       // Only the person who posted a photo can change its photo or caption, or remove it.
       if (own){
         const swap = el('button', { type:'button', text:'Change photo' }), edit = el('button', { type:'button', text:'Edit caption' });
-        const box = confirmRemove(fig, () => remove(it.id), undefined, [swap, edit]);
+        const box = confirmRemove(fig, () => remove(it.id), undefined, UPLOADS_OPEN ? [swap, edit] : [edit]);
         swap.addEventListener('click', () => { SelfieReplace.target = { id: it.id, caption }; $('#selfieReplace').click(); });
         edit.addEventListener('click', () => editCaption(box, it, caption));
       }
@@ -1957,6 +1964,7 @@ const PublicWall = (() => {
 
   async function choose(input){
     const f = input.files && input.files[0]; input.value = '';
+    if (!UPLOADS_OPEN) return;
     // "Change photo" under your own post: the new photo replaces that post's photo.
     const rep = input.id === 'selfieReplace' ? SelfieReplace.target : null;
     SelfieReplace.target = null;
@@ -1980,6 +1988,7 @@ const PublicWall = (() => {
     if (Caps.inViewer && !t) status.textContent = 'Posting isn’t available for your account here.';
     openDlg();
   }
+  $('#uploadsClosed').hidden = UPLOADS_OPEN;
   $('#selfieCamBtn').addEventListener('click', () => $('#selfieCam').click());
   $('#selfieFileBtn').addEventListener('click', () => $('#selfieFile').click());
   $('#selfieCam').addEventListener('change', e => choose(e.target));
