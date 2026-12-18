@@ -150,7 +150,11 @@ width (375 px) before asking for review.
     Zoom (2026-12-15, the owner's request): pinch with two fingers or double-tap (double-click) to zoom
     in up to 4x and back; while zoomed, one finger or the mouse moves around the photo instead of
     swiping; on laptops a trackpad pinch (Safari's gesture events, or Ctrl + scroll) zooms and two
-    fingers move around. A new photo always opens unzoomed. Right after posting, the status line
+    fingers move around. A new photo always opens unzoomed.
+    Uploads closed (2026-12-18, the owner's request): after `EVENT.selfiesUntil` the site hides Take a
+    selfie, Upload a photo, the header camera, the floating Add a selfie button and Change photo, and
+    shows "Photo uploads have closed. Thank you." Viewing, saving, Edit caption and Remove still work.
+    Site only: the database still accepts photos (the owner chose not to add a rule). Right after posting, the status line
     offers "Undo"; later, "Remove" sits under the guest's own photos (same browser only,
     because the removal token lives in that browser's storage).
   - "Add a selfie" (the camera button in the header, or a floating button on older browsers)
